@@ -1,3 +1,26 @@
+---
+name: Dylan Rakotonarivo
+description: Portfolio éditorial de réalisations web
+colors:
+  paper: "#f5f5f0"
+  ink: "#18201f"
+  muted: "#616762"
+  blue: "#2449d8"
+  dark: "#121918"
+  line: "#d3d6cf"
+typography:
+  body:
+    fontFamily: "TikTok, Arial, sans-serif"
+    fontSize: "18px"
+    lineHeight: 1.5
+  display:
+    fontFamily: "TikTok, Arial, sans-serif"
+    fontWeight: 500
+    letterSpacing: "-0.04em"
+spacing:
+  edge: "clamp(24px,3.9vw,72px)"
+---
+
 # Reference lock — delivered work first
 
 Primary: PORTO ROCHA, via Refero https://styles.refero.design/style/701c8312-5e98-49a8-b2c4-25f1cb66de15

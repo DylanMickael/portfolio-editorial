@@ -1,17 +1,23 @@
 # Dylan Rakotonarivo — Portfolio
 
-Portfolio personnel en français, construit en HTML/CSS/JS sans étape de compilation. GSAP anime l’entrée du hero et l’illustration centrale. Le site reste lisible sans JavaScript et respecte `prefers-reduced-motion`.
+[Voir le portfolio](https://dylanmickael.github.io/portfolio-editorial/)
 
-## Ouvrir
+Portfolio éditorial en français : MIEL Corporate, JK Glow et Association Gazela au premier plan, puis le parcours ENI/ADES et les explorations LOVA et Haj’aina. Captures réelles, photographies personnelles, animations GSAP et navigation accessible avec respect de la réduction des mouvements.
 
-Ouvrir `index.html` dans un navigateur, ou lancer un serveur statique depuis ce dossier :
+## Développement
 
 ```sh
-python3 -m http.server 4173
+npm ci
+npm run build
+python3 -m http.server --directory dist 4173
 ```
 
-Puis visiter `http://localhost:4173`.
+Ouvrir http://localhost:4173. Le build génère `dist/` et `docs/`. GitHub Pages publie `main`, dossier `/docs`. Après une modification, reconstruire puis committer les sources et `docs/`.
 
-## Contenu et liens
+Les sources des visuels sont dans [ASSETS.md](ASSETS.md), les choix visuels dans [DESIGN.md](DESIGN.md). Les descriptions des sites n’attribuent aucun résultat commercial ni périmètre contractuel non confirmé.
 
-Le récit et les projets s’appuient sur l’ancien portfolio de Dylan, son profil LinkedIn public et les pages de projets qui y sont liées. Le profil Facebook est celui indiqué dans cet ancien portfolio. Les visuels sont des compositions originales pour cette page, pas des captures d’écran des produits.
+## Vérifications
+
+Contrôles dans Playwright : largeurs 320, 390, 768, 1024 et 1440 px, absence de débordement et d’erreur console, images chargées, ancres présentes, menu mobile et détails fonctionnels. Revue visuelle ordinateur/mobile ; contraste des focus corrigé. Contrôle rédactionnel : aucune erreur ni alerte.
+
+Le contrôle automatique Taste n’a pas pu s’exécuter faute de Chrome local ; les captures et vérifications navigateur ont été réalisées dans le conteneur Playwright ADES.
