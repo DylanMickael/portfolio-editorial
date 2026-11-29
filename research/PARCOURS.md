@@ -22,3 +22,24 @@ Deux façons de donner forme à une idée : le code et la voix. Relier interface
 
 ## Détails vérifiés dans les publications développées
 Post Facebook20novembre : deux minutes avant la soutenance, 7h28 ; ordinateur impossible à connecter à l’écran la veille, câbles testés avec sa mère ; endormi vers3h après six heures de préparation des scénarios ; souvenir du professeur de philosophie ; note19/20. Le texte du site est une reformulation. Post LinkedIn Artceni : « plus de12lycées de la ville », présidence cette année dans le post2025, adhésion FCAO et coorganisation Volamena. Ne pas confondre avec un poste actuel.
+
+## Complément officiel ENI — recherche Facebook demandée
+
+Requête : Dylan Mickaël ENI, puis Dylan Mickaël Gamejam. Publications développées dans le navigateur connecté.
+
+- February 9 : https://www.facebook.com/permalink.php?story_fbid=pfbid0cnyq7tfqEunGCkmNRJX73j5qcEtoDiuQcAkseTgEuqEiXtgxRdJX28XZ7Zs4gtwEl&id=100089657602413
+- September 16 : https://www.facebook.com/permalink.php?story_fbid=pfbid0XnbEEzq6hyVrPic83qSetdEfQr4rToxiwQ2gc5BZbEz4nadSY97FnE2fVA4762wNl&id=100089657602413
+- April 22 : https://www.facebook.com/permalink.php?story_fbid=pfbid02tiTeeRov6sCdNU4vzxP3jDBBM2RmoFuV1iNtwRggfaadNgoYK36pkrqtrbxxJoHAl&id=100089657602413
+- March 12, 2025 : https://www.facebook.com/permalink.php?story_fbid=pfbid0WsJ7zrsypbskZr284RPKeRK6zqJ4PBiCZ5PPbWt9EcErPNDvqZgWVTAAkeRuLs4jl&id=100089657602413
+- April 7, 2025 : https://www.facebook.com/permalink.php?story_fbid=pfbid02xSG14uAaZXgKmgTM7K8Gi8CGfVUWH7HDzx8JBiaBXzgP5erakw5QPatKnguzijthl&id=100089657602413
+- May 1 : https://www.facebook.com/permalink.php?story_fbid=pfbid033zsBsaepxvYjLTQphnsnrkZi7XziKod2EhktbCmd5XSVWHkznj18QU3zUpYj3FyYl&id=100089657602413
+- December 31, 2025 : https://www.facebook.com/permalink.php?story_fbid=pfbid023Niddijb7CVZqGxmky9D13gUN4Qo6RS8NKKS1G6WExQd1AeoenvRastoYFzXKXtfl&id=100089657602413
+- March 27 : https://www.facebook.com/permalink.php?story_fbid=pfbid0poXGeWNQP8d8vd5JR3u3ZpYCP1uHzsQt7We6sCaHP1nq8HksF1ukreFL1paN5ypPl&id=100092845862254
+- June 26 : https://www.facebook.com/permalink.php?story_fbid=pfbid028dXM3NCaBnpQEvUfVCiqpy5NnhPEXqLmMdzyQu3gcNRLDNGdCy6VmVZkEJWWZMhFl&id=61590194142435
+- June 25 : https://www.facebook.com/permalink.php?story_fbid=pfbid02B216SMCoMohvdCjeoytXWTM7SaRS48S9zHzneDyiJwadPcZhcXFeZdumSadv4YRLl&id=100089657602413
+
+ENI16sept2026 : SIGNALER-O remporte le1erprix FoundersSprint, Dylan nommé dans l’équipe. ENI25juin2026 : ARO, équipe Sfyrisec, première place symposium cybersécurité, Dylan nommé Designer&Marketer. ENI22avril2026 : DSKT(Dylan) grand gagnant Hermès slam/éloquence. ENI12mars2025 : cinquième finaleSMATCHIN. ENI1mai2026 : VERTEX domine compétition interne avant finaleHIU ; LinkedIn confirme1erinterne et2enational. GameJam : ENI7avril2025 confirme participation Dylan en équipe ; troisième place Gameload confirmée par profilLinkedIn et explicitement par l’utilisateur. Ne pas inventer l’année de cette troisième place.
+
+Correction de date : Haj’aina est daté2025 par LinkedIn, mais ENI publie la victoire en février2026. Le site affiche le premier prix sans année en attendant une source concordante.
+
+Demande utilisateur : photo portrait retirée du modeCode au hero ; suppression complète du récit et de l’animation07:28/19sur20 au profit de l’objet du mémoire, stack, périmètre et évaluation. Ajout d’une demande de devis préparant un e-mail relisible ; aucun envoi prétendument réussi ni données stockées.

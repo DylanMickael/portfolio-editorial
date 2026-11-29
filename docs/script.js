@@ -24,6 +24,34 @@
     try {await navigator.clipboard.writeText('mickaelrakotonarivo@gmail.com');status.textContent='Adresse copiée.';}
     catch {status.textContent='Cliquez sur l’adresse pour écrire, ou sélectionnez-la pour la copier.';}
   });
+
+  const quoteForm = document.querySelector('.quote-form');
+  let quoteBrief = '';
+  quoteForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!quoteForm.reportValidity()) return;
+    const fields = new FormData(quoteForm);
+    quoteBrief = `Bonjour Dylan,
+
+Je souhaite obtenir un devis.
+
+Nom : ${fields.get('name').trim()}
+E-mail : ${fields.get('email').trim()}
+Besoin : ${fields.get('type')}
+Échéance : ${fields.get('deadline').trim() || 'À définir'}
+
+Le projet :
+${fields.get('brief').trim()}`;
+    const link = document.querySelector('.quote-email-link');
+    link.href = 'mailto:mickaelrakotonarivo@gmail.com?subject=' + encodeURIComponent('Demande de devis — ' + fields.get('type')) + '&body=' + encodeURIComponent(quoteBrief);
+    document.querySelector('.quote-result').hidden = false;
+    link.focus();
+  });
+  document.querySelector('.copy-brief').addEventListener('click', async () => {
+    const status = document.querySelector('.brief-status');
+    try {await navigator.clipboard.writeText(quoteBrief);status.textContent = 'Brief copié.';}
+    catch {status.textContent = 'La copie n’est pas disponible. Utilisez le lien pour ouvrir votre messagerie.';}
+  });
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
@@ -31,9 +59,6 @@
       .from('.hero-line',{y:70,opacity:.1,duration:1.2,stagger:.12})
       .from('.hero-person',{y:70,duration:1.3},.15)
       .from('.hero-side,.hero-cta,.hero-bottom',{opacity:0,y:18,duration:.8,stagger:.1},.55);
-    gsap.timeline({scrollTrigger:{trigger:'.defense',start:'top 55%',end:'center 40%',scrub:1}})
-      .to('.time-before',{opacity:0,y:-35,duration:1})
-      .fromTo('.time-after',{opacity:0,y:35},{opacity:1,y:0,duration:1},0);
     if(matchMedia('(min-width:1000px)').matches) {
       gsap.to('.hero-line:first-child',{x:-100,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
       gsap.to('.hero-line.second',{x:80,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});

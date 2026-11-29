@@ -17,3 +17,6 @@ User cannot answer clarifying questions and explicitly delegates all decisions. 
 
 ## Redesign V3 demandé
 L’utilisateur rejette la V2 comme trop sobre et exige une landing page expressive avec recherche personnelle approfondie, surtout Facebook. Décisions déléguées, pas de questions. Recherche maintenue dans research/PARCOURS.md, direction « Du code. De la voix. » dans DESIGN.md.
+
+## Corrections V4
+L’utilisateur rejette sa photo sur le modeCode du hero et l’animation07:28/19sur20. Priorité au périmètre concret du mémoire, au palmarès complet et à un parcours de devis. Recherche Facebook « DylanMickaëlENI » inclut désormais les publications officielles de l’école, sources listées dans research/PARCOURS.md. SkillCopywriting installé pour les prochaines sessions.

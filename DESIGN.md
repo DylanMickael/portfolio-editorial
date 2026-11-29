@@ -13,3 +13,6 @@ Hero plein écran : DU CODE / DE LA VOIX avec portrait détouré et panneau phot
 
 ## Mouvement
 Entrée GSAP orchestrée, transition de portrait par masque, lettres héro décalées au scroll desktop, panneaux projet sticky, récit07:28 vers19/20 animé au scroll. Pas de scroll forcé, pas de boucle incessante ; aucun contenu caché par défaut. Reduced-motion : tout visible et statique, sticky désactivé. Sur mobile composition empilée et animations simplifiées.
+
+## Ajustements V4
+Le modeCode du hero montre le siteMIEL, sans portrait personnel. Le modeVoix conserve la photographie de prise de parole. Suppression de la scène07:28/19sur20 et de son animation. Le mémoire est décrit par son périmètre, stack et évaluation statique. Palmarès étendu, source officielle ENI et classements interne/national distingués. Contact remplacé par formulaire de brief nom/e-mail/besoin/échéance/description. Envoi par ouverture volontaire de la messagerie ; aucune promesse d’envoi côté serveur.
