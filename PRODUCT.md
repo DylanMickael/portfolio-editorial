@@ -1,22 +1,18 @@
 # Dylan Mickaël Rakotonarivo — portfolio
 
-## Platform and stack
-Web; existing static HTML/CSS/JavaScript, GSAP animation. Public hosting on GitHub Pages as requested. No backend or contact-data collection.
+## Plateforme et stack
+Site statique HTML/CSS/JavaScript, GSAP, hébergé sur GitHub Pages. Backend Supabase autorisé explicitement : projet dédié `portfolio-dylan`, Edge Function Groq et réception des demandes. Pas de compte visiteur. Français/anglais, modes clair/sombre.
 
-## Confirmed brief
-Personal, inspiring editorial portfolio with agency-level presentation and real visuals. Emphasize the user's concrete projects: mielcorporate.com, jk-glow.com, association-gazela.com. LOVA and other experiments are secondary. Use Refero as the visual reference authority. Existing version explicitly rejected by user. Folder name corrected to portfolio. Version with Git.
+## Brief confirmé
+Page personnelle, inspirante, expressive, avec des visuels réels et une composition soignée. Trois réalisations web principales : MIEL Corporate, JK Glow, Association Gazela. Les applications et automatisations apportent le versant interne ; les sites apportent le versant externe, à faire comprendre par les preuves plutôt que par un slogan direct. Offres : présence en ligne, digitalisation, automatisation/IA, formation en entreprise. Référence utilisateur Kaznarah, recherche Refero conservée.
 
-## Audience and action
-Inferred audience: prospective clients and collaborators assessing delivered web work. Primary action: email Dylan about a project. Secondary: visit real project sites.
+L’utilisateur délègue les décisions. Il a rejeté les versions trop sages, sa première photo dans le hero, l’image client MIEL dans le hero et l’anecdote animée07:28/19sur20. Utiliser la nouvelle photo envoyée dans Messenger pour le présenter. Le mémoire se décrit par son projet, ses fonctions et sa stack, avec la note en simple preuve.
 
-## Evidence
-Three production sites inspected in the authenticated Docker Playwright browser, November 28 2026. Screenshots show actual public pages. Existing portfolio supplies portrait, licence defense photographs and contact email. Public LinkedIn supplies ENI/ADES and association history. LOVA already deployed on GitHub Pages.
+## Contenu et sources
+[research/PARCOURS.md](research/PARCOURS.md) : ancien portfolio, publications publiques Facebook personnelles et officielles ENI, LinkedIn, sites en ligne. [ASSETS.md](ASSETS.md) : provenance des photographies et captures réelles du mémoire ADES sur données fictives. Les périodes et niveaux de compétition sont distingués. Les rôles contractuels exacts par site et les résultats commerciaux non confirmés ne sont pas inventés.
 
-## Open facts
-User cannot answer clarifying questions and explicitly delegates all decisions. Exact role per client project remains unconfirmed. Do not invent scope, client testimonials, business results or conversion metrics. Site descriptions describe observable capabilities, not contractual authorship details.
+## Action principale
+Présenter un projet en trois étapes. La demande est enregistrée de façon privée dans Supabase et consultable par Dylan dans son tableau de bord. Aucun envoi d’e-mail n’est promis automatiquement.
 
-## Redesign V3 demandé
-L’utilisateur rejette la V2 comme trop sobre et exige une landing page expressive avec recherche personnelle approfondie, surtout Facebook. Décisions déléguées, pas de questions. Recherche maintenue dans research/PARCOURS.md, direction « Du code. De la voix. » dans DESIGN.md.
-
-## Corrections V4
-L’utilisateur rejette sa photo sur le modeCode du hero et l’animation07:28/19sur20. Priorité au périmètre concret du mémoire, au palmarès complet et à un parcours de devis. Recherche Facebook « DylanMickaëlENI » inclut désormais les publications officielles de l’école, sources listées dans research/PARCOURS.md. SkillCopywriting installé pour les prochaines sessions.
+## Assistant
+Base publique Markdown bilingue avec recherche lexicale puis génération Groq côté serveur. Réponses sourcées, inconnues explicites, aucun accès aux données ADES. Clé privée hors du frontend et du dépôt. Validation, restrictions d’origines, quotas, RLS et idempotence pour les demandes.

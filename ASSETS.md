@@ -19,3 +19,12 @@ Les images ont été converties en WebP. Aucun visuel de projet ni portrait n’
 - `anton.ttf` : police Anton via Google Fonts. Licence SIL OFL incluse (`OFL-anton.txt`).
 
 Les photographies de soutenance de licence de janvier2025 et de master sont distinctes. Seuls les faits publics et pertinents de Facebook sont repris dans la page.
+
+## Version avec backend, thèmes et deux langues
+
+- `dylan-at-work.webp` : photographie 1600×1066 envoyée par Dylan dans sa conversation Messenger avec lui-même, récupérée avec son autorisation. Conversion WebP uniquement, crédit photographique visible conservé.
+- `ades-workbench.webp` : `memoire-m2/memoire/media/m2/screens/22-agents-chat.png`.
+- `ades-knowledge.webp` : même dépôt, `14-agents-graphe.png`.
+- `ades-terminal.webp` : même dépôt, `23-adescode-tui.png`.
+
+Les captures ADES proviennent du mémoire de Dylan. `memoire/build/captures/README.md` et la section interfaces de `CONTENT-M2.md` précisent que les données de la pile de démonstration sont fictives. Les captures ont été inspectées avant publication ; aucun accès ou secret n’y est affiché. Elles ne proviennent pas de la production courante. Les ressources privées originales ne sont pas copiées dans ce dépôt, seuls les trois visuels sélectionnés sont publiés.

@@ -6,3 +6,7 @@ dist/
 shots/
 assets/*.png
 assets/*.jpg
+.env*
+!.env.example
+supabase/.temp/
+supabase/.branches/
