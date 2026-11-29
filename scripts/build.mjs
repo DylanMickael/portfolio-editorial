@@ -1,0 +1,11 @@
+import {mkdir,cp,rm,writeFile} from 'node:fs/promises';
+await rm('dist',{recursive:true,force:true});
+await mkdir('dist/assets',{recursive:true});
+for (const name of ['index.html','styles.css','script.js','favicon.svg']) await cp(name,`dist/${name}`);
+for (const name of ['portrait.webp','news2.webp','miel-desktop.webp','jk-desktop.webp','gazela-desktop.webp','lova.webp','project2.webp','tiktok-sans.woff2','OFL-tiktoksans.txt']) await cp(`assets/${name}`,`dist/assets/${name}`);
+await cp('node_modules/gsap/dist/gsap.min.js','dist/assets/gsap.min.js');
+await cp('node_modules/gsap/dist/ScrollTrigger.min.js','dist/assets/ScrollTrigger.min.js');
+await writeFile('dist/.nojekyll','');
+await rm('docs',{recursive:true,force:true});
+await cp('dist','docs',{recursive:true});
+console.log('Built static portfolio in dist/ and docs/ (GitHub Pages)');

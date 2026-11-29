@@ -1,1 +1,8 @@
+node_modules/
 .taste-skill/
+.impeccable/
+.openai/
+dist/
+shots/
+assets/*.png
+assets/*.jpg
