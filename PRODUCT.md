@@ -14,3 +14,6 @@ Three production sites inspected in the authenticated Docker Playwright browser,
 
 ## Open facts
 User cannot answer clarifying questions and explicitly delegates all decisions. Exact role per client project remains unconfirmed. Do not invent scope, client testimonials, business results or conversion metrics. Site descriptions describe observable capabilities, not contractual authorship details.
+
+## Redesign V3 demandé
+L’utilisateur rejette la V2 comme trop sobre et exige une landing page expressive avec recherche personnelle approfondie, surtout Facebook. Décisions déléguées, pas de questions. Recherche maintenue dans research/PARCOURS.md, direction « Du code. De la voix. » dans DESIGN.md.

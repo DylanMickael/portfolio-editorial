@@ -1,39 +1,15 @@
----
-name: Dylan Rakotonarivo
-description: Portfolio éditorial de réalisations web
-colors:
-  paper: "#f5f5f0"
-  ink: "#18201f"
-  muted: "#616762"
-  blue: "#2449d8"
-  dark: "#121918"
-  line: "#d3d6cf"
-typography:
-  body:
-    fontFamily: "TikTok, Arial, sans-serif"
-    fontSize: "18px"
-    lineHeight: 1.5
-  display:
-    fontFamily: "TikTok, Arial, sans-serif"
-    fontWeight: 500
-    letterSpacing: "-0.04em"
-spacing:
-  edge: "clamp(24px,3.9vw,72px)"
----
+# Direction — Le code et la voix
 
-# Reference lock — delivered work first
+Redesign intégral demandé après rejet de la galerie trop sage. L’utilisateur délègue les décisions.
 
-Primary: PORTO ROCHA, via Refero https://styles.refero.design/style/701c8312-5e98-49a8-b2c4-25f1cb66de15
-Preserve: white gallery, outsized sans serif typography, work as the dominant media, sharp edges, lean metadata, no decorative panels. Secondary: Studio Oker https://styles.refero.design/style/e045b276-ae8d-442e-98de-fa8650e284de — borrow the dark project gallery and photographic pacing only.
+## Références verrouillées
+Duties.xyz via Refero : https://styles.refero.design/style/e75b3106-fc5b-4bb8-8d7d-a7ab224fd27d — typographie condensée monumentale et surfaces franches. Active Theory via Refero : https://styles.refero.design/style/3416bd14-96bb-4c23-bd01-b2ea178ba5ce — média occupant la scène et interface discrète ; emprunt du principe de scène immersive, pas du WebGL cosmique. Le corail est un choix propre au portrait et à la personnalité publique de Dylan, pas une couleur attribuée à ces références.
 
-## Tokens
-Canvas #f5f5f0; ink #18201f; gallery #121918; paper #fff; link/action #2449d8; muted #616762. TikTok Sans variable, self hosted, weights 400,500,600. Headline clamp 64–136px; section 48–96px; project 40–64px; body 18px/1.55. Edges 56px desktop, 24px mobile; content max 1600px. Square media. No shadows, gradients, ornamental grain or rounded card grid. Controls may be circular, outline or solid blue.
+## Tokens livrés
+Fond #151515, texte #f2efe7, accent #ff7654 ; sections papier #f2efe7, encre #151515. Anton400 pour les grandes lettres, TikTok Sans400/500/600 pour tout le contenu. Échelle display clamp(90px,15vw,230px), section clamp(56px,8vw,120px), corps18px/1.6, métadonnées12px. Bordures1px ; images carrées aux bords nets. Contrôles44px minimum. Focus corail sur sombre, encre sur papier.
 
-## Surface path
-Experience/persuade: masthead → huge plain promise + three real-site previews → dark gallery with three substantial case studies → personal portrait and ENI story → real defense photo → secondary LOVA/Haj’aina explorations → blue email close.
+## Composition
+Hero plein écran : DU CODE / DE LA VOIX avec portrait détouré et panneau photo alternatif, nom immense au bas de la composition. Boutons Code/Voix qui changent réellement le média et le texte. Manifeste court, puis trois projets majeurs en panneaux de couleurs avec captures et scène sticky sur desktop. Chapitre07:28 : récit de soutenance et vraie photo master. Chapitre parole avec photo AFT. Explorations LOVA/Haj’aina puis distinctions vérifiées et contact.
 
-## Motion
-One GSAP hero entrance (type, previews, metadata), one portrait-image reveal triggered once. Project image zoom on hover, arrow movement, native details expansion. Never hide body sections awaiting scroll. No scroll-jacking. Reduced-motion disables animation.
-
-## Content boundaries
-Use real contact address because user requests a public professional portfolio. No fabricated role, outcome or claim. Only verified dates. Licence photograph explicitly dated January 17, 2025, not attributed to Master's defense. Personal photos and project captures only; no generated images.
+## Mouvement
+Entrée GSAP orchestrée, transition de portrait par masque, lettres héro décalées au scroll desktop, panneaux projet sticky, récit07:28 vers19/20 animé au scroll. Pas de scroll forcé, pas de boucle incessante ; aucun contenu caché par défaut. Reduced-motion : tout visible et statique, sticky désactivé. Sur mobile composition empilée et animations simplifiées.

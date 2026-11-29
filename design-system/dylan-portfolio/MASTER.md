@@ -1,3 +1,3 @@
-# Système visuel actuel
+# Direction actuelle
 
-La source maintenue est [DESIGN.md](../../DESIGN.md). La version précédente beige/serif est remplacée par une galerie éditoriale avec TikTok Sans, fond papier, galerie sombre et contact bleu. Les trois réalisations principales sont MIEL Corporate, JK Glow et Association Gazela.
+Voir [DESIGN.md](../../DESIGN.md) : landing page « Du code. De la voix. », typographie Anton monumentale, fond #151515, papier #f2efe7, corail #ff7654. Les faits et limites éditoriales sont maintenus dans [research/PARCOURS.md](../../research/PARCOURS.md).
