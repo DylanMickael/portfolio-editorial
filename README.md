@@ -24,19 +24,19 @@ Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dic
 ## Prix, offres et textes
 
 - `pricing.json` : seul fichier à modifier pour changer les prix et le taux EUR. `npm run build` met à jour la page, l'estimateur, les données structurées et la base de l'assistant.
-- `business.css` : navigation, offres, estimateur, méthode, formation, parcours, FAQ.
+- `site.css` : styles. `motion.js` : animations GSAP (ScrollSmoother, ScrollTrigger, SplitText, DrawSVG). `points.js` : portrait WebGL du hero. `features.js` : formules, formulaire, chatbot.
 - `npm test` vérifie aussi que chaque texte français a sa traduction anglaise (`node scripts/i18n-check.mjs` liste les manques).
 
 ## Mise en ligne (dans cet ordre)
 
 ```sh
 npm run build && npm test
-supabase db push --linked                 # migration 202611300001, colonnes ajoutées seulement
-supabase functions deploy portfolio-api   # accepte la 5e offre, budget, organisation, téléphone
+supabase db push --linked                 # migration 202611300002, nouveaux choix de budget
+supabase functions deploy portfolio-api   # budgets et prix de la nouvelle grille
 git add -A && git commit -m "feat: business layer" && git push origin main
 ```
 
-Publier la page avant la fonction ferait échouer les demandes « Accompagnement business ».
+Publier la page avant la fonction ferait perdre le budget choisi et laisserait l'assistant citer les anciens prix.
 
 ## Backend Supabase
 

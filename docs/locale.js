@@ -8,10 +8,11 @@
  window.t=s=>window.portfolioLang==='en'?(dictionary[s]||s):nb(s);
  const metaDescription=document.querySelector('meta[name="description"]').content;
  const spoken=document.querySelector('.spoken');spoken.dataset.source=spoken.textContent.trim();
+ const titles=[...document.querySelectorAll('h1,h2')];titles.forEach(el=>el.dataset.fr=el.textContent.trim());
  const texts=[];const attrs=[];
  const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
-  const node=walker.currentNode;if(node.parentElement?.closest('script,style,.language-toggle,.theme-toggle,[data-price],.est-scopes,.est-value,.est-other,.spoken'))continue;
+  const node=walker.currentNode;if(node.parentElement?.closest('script,style,.language-toggle,.theme-toggle,[data-price],.spoken,.points-caption,h1,h2'))continue;
   const value=node.textContent.trim();if(value&&dictionary[value])texts.push({node,original:node.textContent,key:value});
  }
  document.querySelectorAll('[alt],[aria-label],[placeholder]').forEach(el=>{
@@ -25,17 +26,18 @@
   const light=value==='light';themeButton.setAttribute('aria-pressed',String(light));
   themeButton.setAttribute('aria-label',window.t(light?'Passer en mode sombre':'Passer en mode clair'));
   themeButton.querySelector('span').textContent=window.t(light?'Sombre':'Clair');
-  document.querySelector('meta[name="theme-color"]').content=light?'#f2efe7':'#151515';
+  document.querySelector('meta[name="theme-color"]').content=light?'#ffffff':'#081027';
  }
  window.setPortfolioLanguage=lang=>{
   window.portfolioLang=lang;document.documentElement.lang=lang;save('portfolio-language',lang);
   for(const {node,original,key} of texts)if(node.isConnected)node.textContent=lang==='en'?original.replace(key,dictionary[key]):nb(original);
   for(const {el,name,original} of attrs)el.setAttribute(name,lang==='en'?dictionary[original]:original);
   spoken.textContent=window.t(spoken.dataset.source);
+  titles.forEach(el=>el.textContent=window.t(el.dataset.fr));
   languageButton.textContent=lang==='en'?'FR':'EN';languageButton.setAttribute('aria-label',lang==='en'?'Passer en français':'Switch to English');
   document.querySelector('meta[property="og:locale"]').content=lang==='en'?'en_GB':'fr_FR';
   document.querySelector('meta[name="description"]').content=lang==='en'?(dictionary[metaDescription]||metaDescription):metaDescription;
-  theme(document.documentElement.dataset.theme||'dark');
+  theme(document.documentElement.dataset.theme||'light');
   const url=new URL(location.href);if(lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');history.replaceState(null,'',url);
   document.dispatchEvent(new CustomEvent('portfolio:language'));
   requestAnimationFrame(()=>window.ScrollTrigger?.refresh());

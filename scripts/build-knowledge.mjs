@@ -1,9 +1,9 @@
 import {readdir,readFile,writeFile} from 'node:fs/promises';
-import {formatRange,fullRange} from './pricing.mjs';
+import {formatPrice} from './pricing.mjs';
 
-// {{price:service}} in the Markdown base is replaced from pricing.json, so prices live in one place.
+// {{prices:service}} in the Markdown base is replaced from pricing.json, so prices live in one place.
 const {rate,services}=JSON.parse(await readFile('pricing.json','utf8'));
-const prices=(text,lang)=>text.replace(/\{\{price:(\w+)\}\}/g,(_,k)=>{const r=fullRange(services[k].scopes);return `${formatRange(r,lang,'MGA',rate)} (${formatRange(r,lang,'EUR',rate)})`;});
+const prices=(text,lang)=>text.replace(/\{\{prices:(\w+)\}\}/g,(_,k)=>services[k].packs.map(v=>formatPrice(v,lang,'MGA',rate)).join(', '));
 const docs=[];
 for(const file of (await readdir('knowledge')).filter(f=>f.endsWith('.md')).sort()){
  const raw=await readFile(`knowledge/${file}`,'utf8');

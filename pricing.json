@@ -1,11 +1,11 @@
 {
   "rate": 5050,
-  "note": "Montants en ariary (MGA). Seul fichier à modifier pour changer les prix, puis npm run build. Le taux EUR est indicatif (novembre 2026).",
+  "note": "Prix de départ en ariary. Seul fichier à modifier pour changer les prix, puis npm run build. Le taux EUR est indicatif (novembre 2026).",
   "services": {
-    "presence": {"scopes": [[2500000, 3500000], [3500000, 5500000], [5500000, 8000000]]},
-    "digital": {"scopes": [[6000000, 9000000], [9000000, 14000000], [14000000, 20000000]]},
-    "automation": {"scopes": [[3000000, 4500000], [4500000, 8000000], [8000000, 12000000]]},
-    "training": {"scopes": [[800000, 1200000], [1500000, 2500000], [4000000, 6000000]]},
-    "advisory": {"scopes": [[500000, 900000], [1200000, 2000000], [600000, 1500000]], "monthly": 2}
+    "presence": {"packs": [699000, 1200000, 2000000]},
+    "digital": {"packs": [990000, 1500000, 2000000]},
+    "automation": {"packs": [699000, 1100000, 1800000]},
+    "training": {"packs": [149000, 299000, 499000]},
+    "advisory": {"packs": [699000, 990000, 1900000]}
   }
 }

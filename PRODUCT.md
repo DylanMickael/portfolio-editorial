@@ -17,6 +17,6 @@ Présenter un projet en trois étapes. La demande est enregistrée de façon pri
 ## Assistant
 Base publique Markdown bilingue avec recherche lexicale puis génération Groq côté serveur. Réponses sourcées, inconnues explicites, aucun accès aux données ADES. Clé privée hors du frontend et du dépôt. Validation, restrictions d’origines, quotas, RLS et idempotence pour les demandes.
 
-## Objectif business (30 novembre 2026)
+## Objectif business (30 novembre 2026, version 2)
 
-Raconter Dylan (ingénieur logiciel, solution designer, change maker), vendre cinq offres avec fourchettes, former les équipes, recueillir des demandes qualifiées. Prix et modalités proposés, à valider par Dylan : `pricing.json`, ateliers et FAQ. Aucun témoignage ni résultat chiffré inventé.
+Vendre aux entreprises et associations malgaches. Prix demandés par Dylan : de 699 000 Ar à 2 M Ar, formations moins chères (149 000, 299 000, 499 000 Ar par groupe, proposées par Claude). Contenu réécrit de zéro. Les vidéos Laverta et Deda's restent à fournir.
