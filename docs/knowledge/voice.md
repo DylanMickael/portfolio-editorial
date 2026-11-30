@@ -1,7 +1,4 @@
 # Slam, Artceni et prise de parole / Slam and public speaking
-id: voice
-source: https://www.facebook.com/dylan.mickael.58
-tags: voix voice slam artceni éloquence eloquence formation parler speaking hermes aft poésie poetry
 
 ## fr
 Dylan a cofondé Artceni, club d’art oratoire de l’ENI, puis en a assuré la présidence. En 2025, le club a rejoint la FCAO et coorganisé Volamena, concours de débat rassemblant plus de douze lycées. Dylan a pris la parole sur l’IA et la créativité à l’Alliance française d’Antananarivo pendant le Novembre Numérique 2026. Il est aussi présenté comme coach en art oratoire dans des publications Artceni. Ses activités associent développement informatique, slam, éloquence et transmission. Ses fonctions associatives datées ne doivent pas être présentées comme nécessairement actuelles.

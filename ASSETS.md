@@ -28,3 +28,12 @@ Les photographies de soutenance de licence de janvier2025 et de master sont dist
 - `ades-terminal.webp` : même dépôt, `23-adescode-tui.png`.
 
 Les captures ADES proviennent du mémoire de Dylan. `memoire/build/captures/README.md` et la section interfaces de `CONTENT-M2.md` précisent que les données de la pile de démonstration sont fictives. Les captures ont été inspectées avant publication ; aucun accès ou secret n’y est affiché. Elles ne proviennent pas de la production courante. Les ressources privées originales ne sont pas copiées dans ce dépôt, seuls les trois visuels sélectionnés sont publiés.
+
+## Version business, 30 novembre 2026
+
+- `miel-desktop.webp`, `miel-mobile.webp` : captures de https://mielcorporate.com/fr/, bannière de cookies masquée.
+- `jk-desktop.webp`, `jk-mobile.webp` : captures de https://jk-glow.com/.
+- `gazela-desktop.webp` : capture du 28 novembre recadrée. Le site demande une vérification anti-robot, non contournée.
+- `hajaina.webp` : capture de https://haj-aina.vercel.app/.
+- `cyber.webp`, `slam.webp`, `gameload.webp` : photos publiées par Dylan sur son profil Facebook ; `cyber` recadrée sur Dylan.
+- `og.jpg` : image de partage composée avec `dylan-at-work.webp` et Anton.

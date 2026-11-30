@@ -21,6 +21,23 @@ Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dic
 - `public-config.js` : adresse publique de l’API, sans clé privée.
 - [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [recherche](research/PARCOURS.md) : direction, provenance et preuves.
 
+## Prix, offres et textes
+
+- `pricing.json` : seul fichier à modifier pour changer les prix et le taux EUR. `npm run build` met à jour la page, l'estimateur, les données structurées et la base de l'assistant.
+- `business.css` : navigation, offres, estimateur, méthode, formation, parcours, FAQ.
+- `npm test` vérifie aussi que chaque texte français a sa traduction anglaise (`node scripts/i18n-check.mjs` liste les manques).
+
+## Mise en ligne (dans cet ordre)
+
+```sh
+npm run build && npm test
+supabase db push --linked                 # migration 202611300001, colonnes ajoutées seulement
+supabase functions deploy portfolio-api   # accepte la 5e offre, budget, organisation, téléphone
+git add -A && git commit -m "feat: business layer" && git push origin main
+```
+
+Publier la page avant la fonction ferait échouer les demandes « Accompagnement business ».
+
 ## Backend Supabase
 
 Projet `portfolio-dylan`, référence `ubocmvvgozuzmigwjoga`, région Paris.

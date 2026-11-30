@@ -1,7 +1,4 @@
 # Concours et projets collectifs / Awards and team projects
-id: awards
-source: https://www.facebook.com/search/posts/?q=Dylan%20Micka%C3%ABl%20ENI
-tags: prix concours distinctions palmares victoire gagnant award winner hackathon hiu gamejam devfest hajaina lova signaler aro hermes smatchin
 
 ## fr
 Palmarès vérifié : Founders Sprint 2026, premier prix avec SIGNALER-O ; symposium national de cybersécurité 2026, première place avec ARO (équipe Sfyrisec, rôle de Dylan : Designer & Marketer) ; HIU 2026, première place à la sélection interne ENI avec VERTEX puis deuxième place en finale nationale ; DevFest Antananarivo 2026, troisième place en équipe ; GameJam Interuniversitaire Gameload, troisième place ; Haj’aina, premier prix au hackathon mode éthique et durable IFM (année non affichée car les sources divergent) ; ENI DevHunt 2025, deuxième place ; concours Hermès 2026, grand gagnant slam et éloquence ; SMATCHIN Slam Poetry 2025, cinquième place en finale. LOVA est un concept de valorisation du patrimoine malgache présenté dans un pitch interactif au DevFest 2026. Les distinctions techniques sont collectives. Le portfolio ne revendique pas une victoire nationale HIU : la première place est interne ENI, la finale nationale est une deuxième place.

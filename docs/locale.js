@@ -4,11 +4,14 @@
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
  window.portfolioLang=new URLSearchParams(location.search).get('lang')||stored('portfolio-language')||'fr';
  if(!['fr','en'].includes(window.portfolioLang))window.portfolioLang='fr';
- window.t=s=>window.portfolioLang==='en'?(dictionary[s]||s):s;
+ const nb=s=>s.replace(/ ([:;?!»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/(\d) (M Ar|Ar|€|000)/g,'$1\u00a0$2');
+ window.t=s=>window.portfolioLang==='en'?(dictionary[s]||s):nb(s);
+ const metaDescription=document.querySelector('meta[name="description"]').content;
+ const spoken=document.querySelector('.spoken');spoken.dataset.source=spoken.textContent.trim();
  const texts=[];const attrs=[];
  const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
-  const node=walker.currentNode;if(node.parentElement?.closest('script,style,.language-toggle,.theme-toggle'))continue;
+  const node=walker.currentNode;if(node.parentElement?.closest('script,style,.language-toggle,.theme-toggle,[data-price],.est-scopes,.est-value,.est-other,.spoken'))continue;
   const value=node.textContent.trim();if(value&&dictionary[value])texts.push({node,original:node.textContent,key:value});
  }
  document.querySelectorAll('[alt],[aria-label],[placeholder]').forEach(el=>{
@@ -26,11 +29,12 @@
  }
  window.setPortfolioLanguage=lang=>{
   window.portfolioLang=lang;document.documentElement.lang=lang;save('portfolio-language',lang);
-  for(const {node,original,key} of texts)if(node.isConnected)node.textContent=original.replace(key,lang==='en'?dictionary[key]:key);
+  for(const {node,original,key} of texts)if(node.isConnected)node.textContent=lang==='en'?original.replace(key,dictionary[key]):nb(original);
   for(const {el,name,original} of attrs)el.setAttribute(name,lang==='en'?dictionary[original]:original);
+  spoken.textContent=window.t(spoken.dataset.source);
   languageButton.textContent=lang==='en'?'FR':'EN';languageButton.setAttribute('aria-label',lang==='en'?'Passer en français':'Switch to English');
   document.querySelector('meta[property="og:locale"]').content=lang==='en'?'en_GB':'fr_FR';
-  document.querySelector('meta[name="description"]').content=lang==='en'?'Dylan Rakotonarivo builds websites, business applications and automation tools. Explore his work, background and team training services.':'Dylan Rakotonarivo conçoit des sites web, des applications métier et des automatisations. Découvrez ses réalisations, son parcours et ses formations en entreprise.';
+  document.querySelector('meta[name="description"]').content=lang==='en'?(dictionary[metaDescription]||metaDescription):metaDescription;
   theme(document.documentElement.dataset.theme||'dark');
   const url=new URL(location.href);if(lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');history.replaceState(null,'',url);
   document.dispatchEvent(new CustomEvent('portfolio:language'));

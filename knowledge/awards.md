@@ -1,0 +1,10 @@
+# Concours et projets collectifs / Awards and team projects
+id: awards
+source: https://www.facebook.com/search/posts/?q=Dylan%20Micka%C3%ABl%20ENI
+tags: prix concours distinctions palmares victoire gagnant award winner hackathon hiu gamejam devfest hajaina lova signaler aro hermes smatchin
+
+## fr
+Palmarès vérifié : Founders Sprint 2026, premier prix avec SIGNALER-O ; symposium national de cybersécurité 2026, première place avec ARO (équipe Sfyrisec, rôle de Dylan : Designer & Marketer) ; HIU 2026, première place à la sélection interne ENI avec VERTEX puis deuxième place en finale nationale ; DevFest Antananarivo 2026, troisième place en équipe ; GameJam Interuniversitaire Gameload, troisième place ; Haj’aina, premier prix au hackathon mode éthique et durable IFM (année non affichée car les sources divergent) ; ENI DevHunt 2025, deuxième place ; concours Hermès 2026, grand gagnant slam et éloquence ; SMATCHIN Slam Poetry 2025, cinquième place en finale. LOVA est un concept de valorisation du patrimoine malgache présenté dans un pitch interactif au DevFest 2026. Les distinctions techniques sont collectives. Le portfolio ne revendique pas une victoire nationale HIU : la première place est interne ENI, la finale nationale est une deuxième place.
+
+## en
+Verified results: Founders Sprint 2026, first prize with SIGNALER-O; national cybersecurity symposium 2026, first place with ARO (Sfyrisec team; Dylan's role: Designer & Marketer); HIU 2026, first place in ENI's internal selection with VERTEX, then second place in the national final; DevFest Antananarivo 2026, third place as a team; Gameload Interuniversity GameJam, third place; Haj’aina, first prize at IFM's ethical and sustainable fashion hackathon (year omitted because sources differ); ENI DevHunt 2025, second place; Hermès 2026, overall winner in slam and public speaking; SMATCHIN Slam Poetry 2025, fifth place in the final. LOVA is a Malagasy heritage concept presented through an interactive pitch at DevFest 2026. Technical awards are team achievements. The HIU first place was ENI's internal selection; the national final result was second place.

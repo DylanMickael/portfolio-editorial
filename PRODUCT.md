@@ -16,3 +16,7 @@ Présenter un projet en trois étapes. La demande est enregistrée de façon pri
 
 ## Assistant
 Base publique Markdown bilingue avec recherche lexicale puis génération Groq côté serveur. Réponses sourcées, inconnues explicites, aucun accès aux données ADES. Clé privée hors du frontend et du dépôt. Validation, restrictions d’origines, quotas, RLS et idempotence pour les demandes.
+
+## Objectif business (30 novembre 2026)
+
+Raconter Dylan (ingénieur logiciel, solution designer, change maker), vendre cinq offres avec fourchettes, former les équipes, recueillir des demandes qualifiées. Prix et modalités proposés, à valider par Dylan : `pricing.json`, ateliers et FAQ. Aucun témoignage ni résultat chiffré inventé.

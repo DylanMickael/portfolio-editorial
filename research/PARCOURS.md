@@ -43,3 +43,7 @@ ENI16sept2026 : SIGNALER-O remporte le1erprix FoundersSprint, Dylan nommé dans 
 Correction de date : Haj’aina est daté2025 par LinkedIn, mais ENI publie la victoire en février2026. Le site affiche le premier prix sans année en attendant une source concordante.
 
 Demande utilisateur : photo portrait retirée du modeCode au hero ; suppression complète du récit et de l’animation07:28/19sur20 au profit de l’objet du mémoire, stack, périmètre et évaluation. Ajout d’une demande de devis préparant un e-mail relisible ; aucun envoi prétendument réussi ni données stockées.
+
+## Complément du 30 novembre 2026 (profil LinkedIn de Dylan, lecture seule)
+
+ADES Madagascar, Salesforce & AI Developer depuis juin 2026 ; MIEL, Web Developer & IT Department Lead depuis janvier 2026 ; Gazela, décembre 2025 à mars 2026 ; stage Tao Fy, juillet à octobre 2024 ; stage ONG Habaka, août à octobre 2023. Aucune recommandation reçue. Taux EUR/MGA relevé autour de 5 050.

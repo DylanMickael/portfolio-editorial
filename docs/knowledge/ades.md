@@ -1,7 +1,4 @@
 # ADES — Écosystème applicatif multi-agent
-id: ades
-source: https://mg.linkedin.com/in/dylan-rakotonarivo
-tags: ades agents agent harnais harness ia ai rag llm mcp docker salesforce automatisation automation interne internal mémoire master thesis
 
 ## fr
 Chez ADES, Dylan a conçu et réalisé un écosystème applicatif multi-agent pour assister les activités d’un département informatique : gestion de projets, support et documentation. Le travail comprend orchestration d’agents, mémoire documentaire, intégration d’outils métier, supervision humaine et traçabilité. LLM, MCP, Salesforce et Docker font partie de la stack. Le mémoire de master à l’ENI a reçu 19/20. L’objectif est de relier le travail des agents aux processus et aux connaissances de l’équipe, sous contrôle humain. Les données de production, accès et détails internes ne sont pas publics. Le chatbot du portfolio utilise une petite base Markdown de faits publics et une recherche lexicale avant génération par Groq ; il ne donne aucun accès au système ADES.
