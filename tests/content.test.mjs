@@ -11,3 +11,4 @@ test('formats prices in both languages and currencies',()=>{
 });
 test('the published page has no unresolved token',()=>assert.doesNotMatch(readFileSync('docs/index.html','utf8'),/\{\{/));
 test('the assistant base carries the prices of pricing.json',()=>{const d=JSON.parse(readFileSync('supabase/functions/portfolio-api/knowledge.json','utf8')).find(d=>d.id==='services');for(const s of Object.values(pricing.services))for(const v of s.packs)assert.ok(d.fr.includes(formatPrice(v,'fr')))});
+test('every page anchor cited by the assistant exists',()=>{const html=readFileSync('index.html','utf8');for(const d of JSON.parse(readFileSync('supabase/functions/portfolio-api/knowledge.json','utf8'))){const id=d.url.match(/portfolio-editorial\/#(.+)$/)?.[1];if(id)assert.ok(html.includes(`id="${id}"`),`${d.id}: #${id}`);}});
