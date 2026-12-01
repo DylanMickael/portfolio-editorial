@@ -3,7 +3,7 @@
 - `miel-desktop.webp` : capture du site https://mielcorporate.com/, 28 novembre 2026.
 - `jk-desktop.webp` : capture du site https://jk-glow.com/, 28 novembre 2026.
 - `gazela-desktop.webp` : capture du site https://association-gazela.com/, 28 novembre 2026.
-- `portrait-pro.webp` : le même portrait en costume, posé sur un fond sable. Photo provisoire de « Qui travaille avec vous », à remplacer par la photo fournie par Dylan.
+- `profil-dylan.webp`, `soutenance.webp`, `soutenance-portrait.webp` : photos envoyées par Dylan le 1er décembre 2026, recadrées. `portrait-pro.webp` et `facebook-1.webp` ne sont plus affichées.
 - `portrait.webp` : portrait fourni par le portfolio existant, https://dylan-rakotonarivo.vercel.app/assets/img/hero/heroBlue.png.
 - `news2.webp` : photographie de la soutenance de licence du 17 janvier 2025, ancien portfolio, `/assets/img/news/news2.jfif`.
 - `project2.webp` : aperçu de Haj’aina provenant de l’ancien portfolio de Dylan.

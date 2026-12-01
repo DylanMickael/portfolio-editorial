@@ -227,7 +227,7 @@ html:not(.points-on) .points{display:none}
 @media(hover:hover){.doubts a:hover{color:var(--accent)}}
 .training-list{margin-top:28px;display:grid}.training-list li{padding:14px 0;border-top:.5px solid #857d6f}.training-list h3{font-size:24px}.training-list p{margin:4px 0 0;font-size:17px}
 .training-media{max-width:720px}
-.mine{align-items:center}.mine h2{font-size:clamp(40px,4.8vw,84px);margin-bottom:24px}.mine .about-intro p+p{margin-top:14px}.mine .button{margin-top:36px}.mine .about-photo img{aspect-ratio:4/5;object-position:52% 40%}
+.mine{align-items:center}.mine h2{font-size:clamp(40px,4.8vw,84px);margin-bottom:24px}.mine .about-intro p+p{margin-top:14px}.mine .button{margin-top:36px}.mine .about-photo img{aspect-ratio:4/5;object-position:50% 30%}
 .offer-price{color:var(--text)!important}.offer-price strong{font-weight:600;font-size:26px;letter-spacing:-.02em;white-space:nowrap}
 .after{margin-top:34px}.offer-body>p{color:var(--muted);max-width:46ch}
 .rows p{max-width:42ch;margin-top:6px;font-size:17px;line-height:1.4}
