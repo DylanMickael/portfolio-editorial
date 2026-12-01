@@ -394,5 +394,28 @@ window.PORTFOLIO_EN={
   "Je n’arrive pas à répondre pour l’instant. Réessayez ou laissez un message à Dylan.": "I can’t answer right now. Try again or leave Dylan a message.",
   "C’est envoyé. Dylan a reçu votre message et vous répond par e-mail.": "Sent. Dylan has received your message and will reply by email.",
   "Vous": "You",
-  "Assistant": "Assistant"
-};
+  "Assistant": "Assistant",
+  "Des sites, des outils et des formations, faits à Madagascar.": "Websites, tools and training, made in Madagascar.",
+  "L’outil le plus simple qui règle le problème.": "The simplest tool that solves the problem.",
+  "Prix de départ. Devis gratuit.": "Starting prices. Free quote.",
+  "Premier échange gratuit.": "The first conversation is free.",
+  "Ingénieur logiciel, concepteur de solutions, acteur du changement.": "Software engineer, solution designer, change maker.",
+  "Je code, et je prends la parole.": "I write code, and I speak in public.",
+  "L’assistant répond au reste.": "The assistant answers the rest.",
+  "Une page Facebook pour seule vitrine.": "A Facebook page as your only shopfront.",
+  "Un site, mais aucun message.": "A website, but no messages.",
+  "Dix fois la même question par jour.": "The same question ten times a day.",
+  "Quatre versions du même fichier.": "Four versions of the same file.",
+  "Un dossier introuvable sans appeler.": "A case nobody can find without calling.",
+  "Deux jours pour le rapport du mois.": "Two days for the monthly report.",
+  "Les mêmes données, recopiées partout.": "The same data, copied everywhere.",
+  "Des demandes qui se perdent.": "Requests that get lost.",
+  "L’IA, mais pas n’importe comment.": "AI, but not just anyhow.",
+  "L’IA, on en parle sans l’utiliser.": "AI: talked about, never used.",
+  "Les mêmes gestes chaque semaine.": "The same manual steps every week.",
+  "De bonnes idées mal présentées.": "Good ideas, poorly presented.",
+  "Changer, mais par où commencer ?": "Change, but where to start?",
+  "Des offres impossibles à comparer.": "Offers you cannot compare.",
+  "Un projet qui n’avance plus.": "A project that has stalled."
+}
+;

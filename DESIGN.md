@@ -7,3 +7,4 @@ Demandes de Dylan : style éditorial, aucun arrondi, site de plusieurs pages, me
 - Filets : 0,5 px, ton adouci. Messagerie : un D en points, jamais une photo. Noms des services en orange sur l’accueil.
 - Composition : filets et colonnes plutôt que des cartes, titres larges, textes courts, grandes images.
 - Mouvement : titres par lignes masquées, listes qui se déplient, images découvertes, transitions entre pages. Mouvement réduit : tout est visible et immobile.
+- Plus d'images, moins de mots (demande de Dylan, 1er décembre) : une idée par écran. `motifs.js` dessine en points un motif par service et par étape, et trame les photos. Barres de prix à la même échelle (0 à 2 000 000 Ar). Les captures longues défilent dans leur cadre. Un test plafonne chaque page à 215 mots. Structure inspirée de kaznarah.com, sans son collage, ses mots surlignés, son flou ni son portrait détouré.

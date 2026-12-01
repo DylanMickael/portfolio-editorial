@@ -47,13 +47,17 @@
   }
 
   // Lists unfold like a table of contents
-  $$('.rows, .packs, .jobs, .awards, .steps, .when ul, .columns, .footer-grid').forEach(list => gsap.from(list.children, {clipPath: 'inset(0 0 100% 0)', y: 24, duration: .9, stagger: .07, ease: 'expo.out', clearProps: 'clipPath,transform', scrollTrigger: seen(list, 'top 86%')}));
+  $$('.rows, .packs, .jobs, .awards, .steps, .when ul, .columns, .gains, .footer-grid').forEach(list => gsap.from(list.children, {clipPath: 'inset(0 0 100% 0)', y: 24, duration: .9, stagger: .07, ease: 'expo.out', clearProps: 'clipPath,transform', scrollTrigger: seen(list, 'top 86%')}));
   // Pictures are uncovered, then breathe with the scroll
-  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .plates .frame, .training-media, .wide-photo img, .about-photo img').forEach(m => gsap.from(m, {clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: seen(m, 'top 92%')}));
-  $$('.case-row .frame img, .training-media img').forEach(i => gsap.fromTo(i, {scale: 1.14}, {scale: 1, ease: 'none', scrollTrigger: {trigger: i, start: 'top bottom', end: 'bottom top', scrub: true}}));
+  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .moments .frame, .about-photo img').forEach(m => gsap.from(m, {clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: seen(m, 'top 92%')}));
+  $$('.case-row .frame img').forEach(i => gsap.fromTo(i, {scale: 1.14}, {scale: 1, ease: 'none', scrollTrigger: {trigger: i, start: 'top bottom', end: 'bottom top', scrub: true}}));
   if ($('.method-line')) gsap.from('.method-line path', {drawSVG: '0%', ease: 'none', scrollTrigger: {trigger: '.method-body', start: 'top 75%', end: 'bottom 60%', scrub: .5}});
   $$('[data-count]').forEach(el => { const o = {v: 0}; gsap.to(o, {v: +el.dataset.count, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); }, scrollTrigger: seen(el, 'top 92%')}); });
   gsap.from('.footer-name', {yPercent: 50, ease: 'none', scrollTrigger: {trigger: '.site-footer', start: 'top bottom', end: 'bottom bottom', scrub: true}});
+
+  // Prices draw their own bar, long captures scroll inside their window
+  $$('.bar').forEach(b => gsap.from(b, {scaleX: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform', scrollTrigger: seen(b, 'top 96%')}));
+  $$('.scroller').forEach(f => { const img = $('img', f); gsap.fromTo(img, {y: 0}, {y: () => -Math.max(0, img.offsetHeight - f.clientHeight), ease: 'none', scrollTrigger: {trigger: f, start: 'clamp(top 60%)', end: 'bottom 20%', scrub: true, invalidateOnRefresh: true}}); });
 
   // Works travel sideways while the home page stays pinned
   if ($('.works-track')) mm.add(wide, () => {

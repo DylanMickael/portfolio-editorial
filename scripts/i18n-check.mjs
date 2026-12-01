@@ -9,7 +9,7 @@ export async function audit() {
   for (const m of html.matchAll(/>([^<]+)</g)) strings.add(decode(m[1]).trim());
   for (const m of html.matchAll(/\s(?:alt|aria-label|placeholder)="([^"]+)"/g)) strings.add(decode(m[1]));
   for (const m of html.matchAll(/<meta name="description" content="([^"]+)"/g)) strings.add(decode(m[1]));
-  const js = (await Promise.all(['features.js', 'chat.js', 'motion.js', 'points.js', 'locale.js'].map(f => readFile(f, 'utf8')))).join('\n');
+  const js = (await Promise.all(['features.js', 'chat.js', 'motion.js', 'points.js', 'motifs.js', 'locale.js'].map(f => readFile(f, 'utf8')))).join('\n');
   for (const m of js.matchAll(/\bt\('([^']+)'\)/g)) strings.add(m[1]);
   for (const m of js.matchAll(/\bt\((?:[^'()]|\([^()]*\))*\?'([^']+)':'([^']+)'\)/g)) { strings.add(m[1]); strings.add(m[2]); }
   for (const block of [js.match(/packNames=\{[\s\S]*?\};/)?.[0], js.match(/stepNames=\[[^\]]+\]/)?.[0]]) for (const m of (block || '').matchAll(/'([^']+)'/g)) strings.add(m[1]);
@@ -18,7 +18,7 @@ export async function audit() {
   for (const s of ['Ouvrir le menu', 'Fermer le menu', 'Vous', 'Assistant']) strings.add(s);
   // Chat: quick replies (label, question) and messages stored by key.
   for (const m of js.matchAll(/\['([^']+)', '([^'@]+|@[^']+)'\]/g)) if (!/^(site|tool|flow|voice)$/.test(m[2])) { strings.add(m[1]); if (!m[2].startsWith('@')) strings.add(m[2]); }
-  for (const m of js.matchAll(/(?:key: |\? |: )'([^']{12,})'/g)) if (/[ ]/.test(m[1]) && /[a-zé]/.test(m[1]) && !/^(\(|inset|bottom|top|\[)|[{=]/.test(m[1])) strings.add(m[1]);
+  for (const m of js.matchAll(/(?:key: |\? |: )'([^']{12,})'/g)) if (/[ ]/.test(m[1]) && /[a-zé]/.test(m[1]) && !/^(\(|inset|bottom|top|clamp|\[)|[{=]/.test(m[1])) strings.add(m[1]);
   const dict = JSON.parse(await readFile('locales/en.json', 'utf8'));
   const ignore = /^(\{\{.*\}\}|[\d\s/+©↗.:]+|[\d\s\u00a0\u202f]+ Ar|EN|GitHub ↗|LinkedIn ↗|Facebook ↗|.+@.+\..+|Website)$/;
   const needed = [...strings].filter(s => s && !ignore.test(s));
