@@ -417,13 +417,9 @@ window.PORTFOLIO_EN={
   "Changer, mais par où commencer ?": "Change, but where to start?",
   "Des offres impossibles à comparer.": "Offers you cannot compare.",
   "Un projet qui n’avance plus.": "A project that has stalled.",
-  "Site web, à partir de": "Website, from",
-  "Formation, à partir de": "Training, from",
   "Votre part": "Your part",
   "Vous recevez": "You receive",
   "Ingénieur et orateur, j’explique simplement et je fais pratiquer. Vos documents servent d’exercices, et l’équipe repart avec quelque chose qui marche.": "An engineer and a speaker, I explain simply and let people practise. Your documents become the exercises, and the team leaves with something that works.",
-  "Les prix, à la même échelle": "Prices, on one scale",
-  "Comparer les services": "Compare services",
   "Qui travaille avec vous": "Who you work with",
   "Voir mon parcours": "See my background",
   "Dylan avec le prix de la troisième place au DevFest": "Dylan with the third-place prize at DevFest",
@@ -445,6 +441,8 @@ window.PORTFOLIO_EN={
   "Prendre l’outil en main avec votre équipe.": "Get to know the tool with your team.",
   "Les accès, les contenus et le code.": "Access, content and code.",
   "Voir toutes les réalisations": "See all work",
-  "Je code, et je prends la parole : c’est ce qui m’aide à expliquer un outil jusqu’à ce qu’il soit adopté.": "I write code and I speak in public: that is how I explain a tool until people adopt it."
+  "Je code, et je prends la parole : c’est ce qui m’aide à expliquer un outil jusqu’à ce qu’il soit adopté.": "I write code and I speak in public: that is how I explain a tool until people adopt it.",
+  "Douze personnes au maximum par groupe.": "Twelve people maximum per group.",
+  "Le détail des formules est sur la page de chaque service.": "Each service page lists its packs."
 }
 ;
