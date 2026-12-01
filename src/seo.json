@@ -1,11 +1,11 @@
 {
  "": {
   "title": "Dylan Rakotonarivo, ingénieur logiciel à Madagascar",
-  "description": "Sites web, applications métier, automatisation IA et formation pour les entreprises et associations de Madagascar. Devis et premier échange gratuits."
+  "description": "Sites web, applications métier, automatisation IA et formations pour les entreprises et associations de Madagascar. Devis et premier échange gratuits."
  },
  "services/": {
   "title": "Services et prix : sites, outils, IA | Dylan Rakotonarivo",
-  "description": "Site web, application métier, automatisation et IA, formation, accompagnement : comparez les cinq services de Dylan, avec un prix de départ pour chacun."
+  "description": "Site web, application métier, automatisation et IA, formations, accompagnement : comparez les cinq services de Dylan, avec un prix de départ pour chacun."
  },
  "services/site-web/": {
   "title": "Création de site web à Madagascar | Dylan Rakotonarivo",
@@ -20,8 +20,8 @@
   "description": "Reliez vos outils, automatisez vos rapports et encadrez des agents IA, avec une personne qui valide. Trois formules, premier échange et devis gratuits."
  },
  "formation/": {
-  "title": "Formation IA et prise de parole | Dylan Rakotonarivo",
-  "description": "Ateliers en entreprise à Madagascar : l’IA au travail, automatiser sans coder, prendre la parole. Douze personnes par groupe, sur vos propres documents."
+  "title": "Formations IA, WordPress et pitch | Dylan Rakotonarivo",
+  "description": "Trois formations à Madagascar : site WordPress avec Claude, agents IA, pitch produit. Cours complet en PDF, séance en présentiel ou accompagnement."
  },
  "services/accompagnement/": {
   "title": "Accompagnement numérique | Dylan Rakotonarivo",

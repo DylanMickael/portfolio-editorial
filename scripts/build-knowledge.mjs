@@ -3,7 +3,8 @@ import {formatPrice} from './pricing.mjs';
 
 // {{prices:service}} in the Markdown base is replaced from pricing.json, so prices live in one place.
 const {rate,services}=JSON.parse(await readFile('pricing.json','utf8'));
-const prices=(text,lang)=>text.replace(/\{\{prices:(\w+)\}\}/g,(_,k)=>services[k].packs.map(v=>formatPrice(v,lang,'MGA',rate)).join(', ')).replace(/\{\{price:(\w+):(\d)\}\}/g,(_,k,i)=>formatPrice(services[k].packs[i],lang,'MGA',rate));
+const both=(v,lang)=>`${formatPrice(v,lang,'EUR',rate)} (${formatPrice(v,lang,'MGA',rate)})`;
+const prices=(text,lang)=>text.replace(/\{\{prices:(\w+)\}\}/g,(_,k)=>services[k].packs.map(v=>both(v,lang)).join(', ')).replace(/\{\{price:(\w+):(\d)\}\}/g,(_,k,i)=>both(services[k].packs[i],lang));
 const docs=[];
 for(const file of (await readdir('knowledge')).filter(f=>f.endsWith('.md')).sort()){
  const raw=await readFile(`knowledge/${file}`,'utf8');

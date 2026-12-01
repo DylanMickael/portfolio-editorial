@@ -1,6 +1,6 @@
 // E-mail to Dylan when an enquiry arrives. Off until RESEND_API_KEY and NOTIFY_EMAIL are set as Supabase secrets.
 // Only what is needed to decide to open it: no visitor name, address, phone or message leaves the database.
-const names:Record<string,string>={presence:'Site web',digital:'Application métier',automation:'Automatisation et IA',training:'Formation',advisory:'Accompagnement'};
+const names:Record<string,string>={presence:'Site web',digital:'Application métier',automation:'Automatisation et IA',training:'Formations',advisory:'Accompagnement'};
 const budgets:Record<string,string>={lt700k:'Moins de 700 000 Ar','700k-1m':'De 700 000 Ar à 1 M Ar','1m-2m':'De 1 à 2 M Ar',gt2m:'Plus de 2 M Ar'};
 export function notification(e:{service:string;budget:string;locale:string},id:string,project:string){
  const name=names[e.service]||e.service;

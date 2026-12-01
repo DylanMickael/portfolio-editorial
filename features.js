@@ -7,8 +7,8 @@
  }
  window.portfolioApi=api;
  const pricing=window.PORTFOLIO_PRICING;
- const money=v=>window.formatPrice(v,window.portfolioLang,'MGA',pricing.rate);
- function renderPrices(){document.querySelectorAll('[data-price]').forEach(el=>{const [k,i]=el.dataset.price.split(':');el.textContent=money(pricing.services[k].packs[i]);});}
+ const money=(v,cur='EUR')=>window.formatPrice(v,window.portfolioLang,cur,pricing.rate);
+ function renderPrices(){document.querySelectorAll('[data-price]').forEach(el=>{const [k,i]=el.dataset.price.split(':');el.textContent=money(pricing.services[k].packs[i],el.dataset.cur);});}
  document.addEventListener('portfolio:language',renderPrices);renderPrices();
  const form=document.querySelector('.project-wizard');
  if(!form)return;
@@ -16,7 +16,7 @@
  const next=form.querySelector('.wizard-next'),back=form.querySelector('.wizard-back'),submit=form.querySelector('.wizard-submit'),error=form.querySelector('.wizard-error');
  const packNames=window.PORTFOLIO_PACKS;
  let estimate='';
- function renderEstimateNote(){const p=document.querySelector('.wizard-estimate');p.hidden=!estimate;if(estimate){const [s,i]=estimate.split(':');p.textContent=t('Votre choix :')+' '+t(packNames[s][i])+', '+t('à partir de')+' '+money(pricing.services[s].packs[i]);}}
+ function renderEstimateNote(){const p=document.querySelector('.wizard-estimate');p.hidden=!estimate;if(estimate){const [s,i]=estimate.split(':');p.textContent=t('Votre choix :')+' '+t(packNames[s][i])+', '+t('à partir de')+' '+money(pricing.services[s].packs[i])+' ('+money(pricing.services[s].packs[i],'MGA')+')';}}
  document.addEventListener('portfolio:language',renderEstimateNote);
  const stepNames=['Votre besoin','Le contexte','Vos coordonnées'];let step=0,requestId=crypto.randomUUID(),pending=false,lastPayload=null;
  function showStep(value,focus=false){

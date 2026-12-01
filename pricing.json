@@ -1,11 +1,11 @@
 {
-  "rate": 5050,
-  "note": "Prix de départ en ariary. Seul fichier à modifier pour changer les prix, puis npm run build. Le taux EUR est indicatif (novembre 2026).",
+  "rate": 4980,
+  "note": "Prix de départ en ariary. Seul fichier à modifier pour changer les prix, puis npm run build. Le taux EUR est indicatif (4 979 Ar le 1er décembre 2026).",
   "services": {
     "presence": {"packs": [699000, 1200000, 2000000]},
     "digital": {"packs": [990000, 1500000, 2000000]},
     "automation": {"packs": [699000, 1100000, 1800000]},
-    "training": {"packs": [149000, 299000, 499000]},
+    "training": {"packs": [49000, 179000, 399000]},
     "advisory": {"packs": [699000, 990000, 1900000]}
   }
 }

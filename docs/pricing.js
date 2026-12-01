@@ -6,6 +6,6 @@ function formatPrice(value, lang = 'fr', currency = 'MGA', rate = 5050) {
   if (currency === 'EUR') { const e = Math.round(value / rate / 5) * 5; return fr ? `${n(e)} €` : `€${n(e)}`; }
   return fr ? `${n(value)} Ar` : `MGA ${n(value)}`;
 }
-window.formatPrice=formatPrice;window.PORTFOLIO_PRICING={"rate":5050,"services":{"presence":{"packs":[699000,1200000,2000000]},"digital":{"packs":[990000,1500000,2000000]},"automation":{"packs":[699000,1100000,1800000]},"training":{"packs":[149000,299000,499000]},"advisory":{"packs":[699000,990000,1900000]}}};
-window.PORTFOLIO_PACKS={"presence":["Essentiel","Complet","Sur mesure"],"digital":["Un processus","Un service","Plusieurs services"],"automation":["Une tâche","Un flux complet","Agents IA"],"training":["Deux heures","Une demi-journée","Une journée"],"advisory":["Diagnostic","Un mois","Trois mois"]};
+window.formatPrice=formatPrice;window.PORTFOLIO_PRICING={"rate":4980,"services":{"presence":{"packs":[699000,1200000,2000000]},"digital":{"packs":[990000,1500000,2000000]},"automation":{"packs":[699000,1100000,1800000]},"training":{"packs":[49000,179000,399000]},"advisory":{"packs":[699000,990000,1900000]}}};
+window.PORTFOLIO_PACKS={"presence":["Essentiel","Complet","Sur mesure"],"digital":["Un processus","Un service","Plusieurs services"],"automation":["Une tâche","Un flux complet","Agents IA"],"training":["Contenu","Contenu + cours présentiel","Contenu + accompagnement"],"advisory":["Diagnostic","Un mois","Trois mois"]};
 })();

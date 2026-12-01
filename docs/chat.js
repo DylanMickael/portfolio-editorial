@@ -58,8 +58,23 @@
     finally { button.disabled = false; }
   });
 
+  // The keyboard hides part of the screen without changing the height of the page: the panel follows what is really visible.
+  const eye = window.visualViewport, touch = matchMedia('(pointer: coarse)').matches;
+  const fit = () => {
+    if (panel.hidden || !eye || eye.scale > 1.05) return;
+    const hidden = Math.max(0, Math.round(innerHeight - eye.height - eye.offsetTop)), up = innerHeight - eye.height > 120;
+    panel.style.setProperty('--seen', Math.round(eye.height) + 'px');
+    panel.style.setProperty('--from', Math.round(eye.offsetTop) + 'px');
+    panel.style.setProperty('--under', hidden + 'px');
+    if (chat.classList.contains('chat-typing-on') !== up) { chat.classList.toggle('chat-typing-on', up); if (!lead.hidden) document.activeElement?.scrollIntoView?.({block: 'nearest'}); else end(); }
+  };
+  eye?.addEventListener('resize', fit); eye?.addEventListener('scroll', fit); addEventListener('resize', fit);
+  // Some keyboards settle after the focus, without any event.
+  panel.addEventListener('focusin', () => [60, 250, 500].forEach(ms => setTimeout(fit, ms)));
+  panel.addEventListener('focusout', () => setTimeout(fit, 250));
+
   // Window
-  const setChat = (open, focus = true) => { panel.hidden = !open; chat.classList.toggle('chat-open', open); launcher.setAttribute('aria-expanded', String(open)); store.set('open', open); if (open) { hideTeaser(); badge.hidden = true; end(); if (focus) input.focus({preventScroll: true}); } else if (focus) launcher.focus({preventScroll: true}); };
+  const setChat = (open, focus = true) => { panel.hidden = !open; chat.classList.toggle('chat-open', open); launcher.setAttribute('aria-expanded', String(open)); store.set('open', open); document.documentElement.classList.toggle('chat-covers', open && matchMedia('(max-width: 640px)').matches); if (open) { hideTeaser(); badge.hidden = true; fit(); end(); if (focus) (touch ? panel : input).focus({preventScroll: true}); } else if (focus) launcher.focus({preventScroll: true}); };
   const hideTeaser = () => { teaser.hidden = true; badge.hidden = true; store.set('teased', true); };
   launcher.addEventListener('click', () => setChat(panel.hidden));
   $('.chat-close').addEventListener('click', () => setChat(false));

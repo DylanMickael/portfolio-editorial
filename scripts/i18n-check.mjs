@@ -20,7 +20,7 @@ export async function audit() {
   for (const m of js.matchAll(/\['([^']+)', '([^'@]+|@[^']+)'\]/g)) if (!/^(site|tool|flow|voice)$/.test(m[2])) { strings.add(m[1]); if (!m[2].startsWith('@')) strings.add(m[2]); }
   for (const m of js.matchAll(/(?:key: |\? |: )'([^']{12,})'/g)) if (/[ ]/.test(m[1]) && /[a-zé]/.test(m[1]) && !/^(\(|inset|bottom|top|clamp|-\d|\[)|[{=]/.test(m[1])) strings.add(m[1]);
   const dict = JSON.parse(await readFile('locales/en.json', 'utf8'));
-  const ignore = /^(\{\{.*\}\}|[\d\s/+©↗.:]+|[\d\s\u00a0\u202f]+ Ar|EN|GitHub ↗|LinkedIn ↗|Facebook ↗|.+@.+\..+|Website)$/;
+  const ignore = /^(\{\{.*\}\}|[\d\s/+©↗.:]+|[\d\s\u00a0\u202f]+ Ar|[\d\s\u00a0\u202f]+ €|EN|GitHub ↗|LinkedIn ↗|Facebook ↗|.+@.+\..+|Website)$/;
   const needed = [...strings].filter(s => s && !ignore.test(s));
   return {missing: needed.filter(s => !(s in dict)), unused: Object.keys(dict).filter(k => !strings.has(k)), needed, dict};
 }
