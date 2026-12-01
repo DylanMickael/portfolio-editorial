@@ -39,3 +39,5 @@ Les captures ADES proviennent du mémoire de Dylan. `memoire/build/captures/READ
 - `hajaina.webp` : capture de https://haj-aina.vercel.app/.
 - `cyber.webp`, `slam.webp`, `gameload.webp` : photos publiées par Dylan sur son profil Facebook ; `cyber` recadrée sur Dylan.
 - `og.jpg` : image de partage composée avec `dylan-at-work.webp` et Anton.
+
+- `gazela-mobile.webp` : site de Gazela servi localement depuis le dépôt de Dylan (1er décembre 2026). `ades-mobile.webp` : tableau de bord ADES sur une base de démonstration jetable, données fictives.

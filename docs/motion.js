@@ -20,6 +20,10 @@
     strip.addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(where); } }, {passive: true}); where();
   }
 
+  // What a service includes, in a window of the page
+  $$('[data-dialog]').forEach(b => b.addEventListener('click', () => { $('#' + b.dataset.dialog).showModal(); lenis?.stop(); }));
+  $$('dialog.included').forEach(d => { $('.included-close', d).addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => lenis?.start()); });
+
   let lenis;
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, {offset: -70}) : window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 70, behavior: motionOk ? 'smooth' : 'instant'}); if (a.classList.contains('skip-link')) { el.tabIndex = -1; el.focus({preventScroll: true}); } }));
   if (!window.gsap || !motionOk) { document.documentElement.classList.add('ready'); return; }
@@ -45,7 +49,7 @@
     gsap.from(h.lines, {yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', onComplete: () => { settle(h, title); ScrollTrigger.refresh(); }});
     gsap.from($$('.hero-lead, .hero-actions > *, .page-lead > *, .contact-intro > :not(h1), .project-wizard'), {y: 26, autoAlpha: 0, duration: .9, stagger: .07, delay: .35, ease: 'expo.out', clearProps: 'transform,opacity,visibility'});
     // Titles are split only when they arrive, so the page opens without measuring them all.
-    $$('h2', $('main')).filter(el => el.closest('section') && !el.closest('.project-wizard,.case-story')).forEach(el => ScrollTrigger.create({trigger: el, start: 'top 98%', once: true, onEnter: () => { const s = SplitText.create(el, {type: 'lines', mask: 'lines'}); gsap.from(s.lines, {yPercent: 105, duration: .9, ease: 'power4.out', stagger: .08, onComplete: () => settle(s, el)}); }}));
+    $$('h2', $('main')).filter(el => !el.closest('dialog') && el.closest('section') && !el.closest('.project-wizard,.case-story')).forEach(el => ScrollTrigger.create({trigger: el, start: 'top 98%', once: true, onEnter: () => { const s = SplitText.create(el, {type: 'lines', mask: 'lines'}); gsap.from(s.lines, {yPercent: 105, duration: .9, ease: 'power4.out', stagger: .08, onComplete: () => settle(s, el)}); }}));
   }).finally(() => document.documentElement.classList.add('ready'));
 
   // Home opening: the points disperse as the reader leaves
@@ -67,16 +71,16 @@
   }
 
   // Lists unfold like a table of contents
-  $$('.rows, .packs, .jobs, .awards, .steps, .when ul, .columns, .gains, .doubts ul, .training-list, .footer-grid').forEach(list => gsap.from(list.children, {y: 26, opacity: 0, duration: .7, stagger: .05, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(list, 'top 88%')}));
+  $$('.rows, section .packs, .jobs, .awards, .steps, .when ul, .columns, .gains, .doubts ul, .training-list, .footer-grid').forEach(list => gsap.from(list.children, {y: 26, opacity: 0, duration: .7, stagger: .05, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(list, 'top 88%')}));
   // Pictures are uncovered, then breathe with the scroll
-  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .page-a-propos .moments .frame, .training-media, .about-photo img').forEach(m => gsap.from(m, {y: 40, opacity: 0, duration: .9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(m, 'top 94%')}));
+  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .training-media, .about-photo img').forEach(m => gsap.from(m, {y: 40, opacity: 0, duration: .9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(m, 'top 94%')}));
   $$('.case-row .frame img').forEach(i => gsap.fromTo(i, {scale: 1.14}, {scale: 1, ease: 'none', scrollTrigger: {trigger: i, start: 'top bottom', end: 'bottom top', scrub: true}}));
   if ($('.method-line')) gsap.from('.method-line path', {drawSVG: '0%', ease: 'none', scrollTrigger: {trigger: '.method-body', start: 'top 75%', end: 'bottom 60%', scrub: .5}});
   $$('[data-count]').forEach(el => { const o = {v: 0}; gsap.to(o, {v: +el.dataset.count, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); }, scrollTrigger: seen(el, 'top 92%')}); });
   gsap.from('.footer-name', {yPercent: 50, ease: 'none', scrollTrigger: {trigger: '.site-footer', start: 'top bottom', end: 'bottom bottom', scrub: true}});
 
   // Prices draw their own bar, long captures scroll inside their window
-  $$('.bar').forEach(b => gsap.from(b, {scaleX: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform', scrollTrigger: seen(b, 'top 96%')}));
+  $$('section .bar').forEach(b => gsap.from(b, {scaleX: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform', scrollTrigger: seen(b, 'top 96%')}));
   $$('.scroller').forEach(f => { const img = $('img', f); gsap.fromTo(img, {y: 0}, {y: () => -Math.max(0, img.offsetHeight - f.clientHeight), ease: 'none', scrollTrigger: {trigger: f, start: 'clamp(top 60%)', end: 'bottom 20%', scrub: true, invalidateOnRefresh: true}}); });
 
   // Works travel sideways while the home page stays pinned
@@ -92,7 +96,7 @@
   });
 
   // Photographs: a sticky screen, the page scroll drives the strip. Sticky is held by the browser, so touch stays smooth.
-  const run = $('.page-accueil .moments');
+  const run = $('.moments');
   if (run) {
     const view = $('.moments-view', run), track = $('.moments-track', run), label = $('.moments-count span', run), bar = $('.moments-count i', run), total = track.children.length;
     run.classList.add('run');

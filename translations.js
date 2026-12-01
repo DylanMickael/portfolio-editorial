@@ -82,7 +82,6 @@ window.PORTFOLIO_EN={
   "Bonjour. Je réponds sur les services, les prix, les projets et le parcours de Dylan.": "Hello. I answer questions about Dylan’s services, prices, projects and background.",
   "Le prix d’un site": "The price of a website",
   "Ses réalisations": "Work delivered",
-  "Le numérique qui fait avancer votre entreprise.": "Digital tools that move your business forward.",
   "Je suis Dylan, ingénieur logiciel à Madagascar. Je crée votre site, vos outils et vos automatisations, puis je forme votre équipe.": "I’m Dylan, a software engineer in Madagascar. I build your website, your tools and your automations, then I train your team.",
   "Demander un devis gratuit": "Request a free quote",
   "Voir les prix": "See the prices",
@@ -256,7 +255,6 @@ window.PORTFOLIO_EN={
   "Contact": "Contact",
   "Suivre": "Follow",
   "Services et prix, Dylan Rakotonarivo": "Services and prices, Dylan Rakotonarivo",
-  "Voir ce service": "See this service",
   "Site web : être trouvé et contacté, Dylan Rakotonarivo": "Website: be found and contacted, Dylan Rakotonarivo",
   "Vous vous reconnaissez ?": "Does this sound familiar?",
   "Vos clients vous cherchent et tombent sur une page Facebook.": "Your customers look for you and land on a Facebook page.",
@@ -443,7 +441,6 @@ window.PORTFOLIO_EN={
   "Voir toutes les réalisations": "See all work",
   "Je code, et je prends la parole : c’est ce qui m’aide à expliquer un outil jusqu’à ce qu’il soit adopté.": "I write code and I speak in public: that is how I explain a tool until people adopt it.",
   "Douze personnes au maximum par groupe.": "Twelve people maximum per group.",
-  "Le détail des formules est sur la page de chaque service.": "Each service page lists its packs.",
   "Prendre contact": "Get in touch",
   "Première place en équipe": "First place, as a team",
   "Troisième place en équipe": "Third place, as a team",
@@ -526,5 +523,9 @@ window.PORTFOLIO_EN={
   "Le PDF et cinq heures en individuel, sur votre projet": "The PDF and five one-to-one hours, on your project",
   "De 5 à 12 personnes par groupe en présentiel. Le prix est par personne.": "In-person groups of 5 to 12. The price is per person.",
   "Assistant IA": "AI assistant",
-  "Dylan présentant son travail devant le jury, ENI Fianarantsoa": "Dylan presenting his work to the jury, ENI Fianarantsoa"
-};
+  "Dylan présentant son travail devant le jury, ENI Fianarantsoa": "Dylan presenting his work to the jury, ENI Fianarantsoa",
+  "Le numérique au service de votre entreprise.": "Digital tools at the service of your business.",
+  "Ce sont des prix de départ. Ouvrez un service pour voir ce qu’il comprend.": "These are starting prices. Open a service to see what it includes.",
+  "Ce qui est inclus": "What is included"
+}
+;
