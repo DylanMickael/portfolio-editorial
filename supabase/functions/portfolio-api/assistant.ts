@@ -71,3 +71,14 @@ export function split(raw:string,passages:Knowledge[]){
 export function sourcesOf(passages:Knowledge[],locale:Locale){
  return [...new Map(passages.map(d=>[d.url,{id:d.id,title:d.title.split(' / ')[locale==='en'?1:0]||d.title,url:d.url}])).values()];
 }
+// A question about another currency gets the published ariary prices, read from the base, without the model.
+export function currencyAnswer(question:string,docs:Knowledge[],locale:Locale):string|null{
+ const q=plain(question);
+ if(!(/[€$]/.test(question)||/\b(euros?|eur|dollars?|usd)\b/.test(q))||!/\b(combien|cout\w*|prix|tarif\w*|how much|price\w*|cost\w*)\b/.test(q))return null;
+ const fr=locale==='fr',list=docs.filter(d=>d.id.startsWith('offer-')).map(d=>{const m=d[locale].match(fr?/à partir de (\d[\d\s\u00a0\u202f]* Ar)/:/from (MGA [\d,]+\d)/);return m?`• ${d.title.split(' / ')[fr?0:1]} : ${fr?'à partir de':'from'} ${m[1]}`:''}).filter(Boolean);
+ return (fr?'Les prix sont publiés en ariary, sans conversion officielle :':'Prices are published in ariary, with no official conversion:')+'\n'+(fr?list:list.map(l=>l.replace(' : ',': '))).join('\n')+'\n'+(fr?'Dylan peut préciser le montant dans une autre devise dans le devis.':'Dylan can give the amount in another currency in the quote.');
+}
+// A bare refusal always says what the assistant can do.
+export function finish(answer:string,locale:Locale):string{
+ return answer.length<110&&!/Dylan|\d/.test(answer)?answer+(locale==='en'?' I can help with Dylan’s services, prices, projects and background.':' Je peux vous renseigner sur les services, les prix, les projets et le parcours de Dylan.'):answer;
+}
