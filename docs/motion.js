@@ -42,7 +42,7 @@
   const title = $('h1');
   (document.fonts?.ready || Promise.resolve()).then(() => {
     const h = SplitText.create(title, {type: 'lines', mask: 'lines', linesClass: 'line'});
-    gsap.from(h.lines, {yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', onComplete: () => settle(h, title)});
+    gsap.from(h.lines, {yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', onComplete: () => { settle(h, title); ScrollTrigger.refresh(); }});
     gsap.from($$('.hero-lead, .hero-actions > *, .page-lead > *, .contact-intro > :not(h1), .project-wizard'), {y: 26, autoAlpha: 0, duration: .9, stagger: .07, delay: .35, ease: 'expo.out', clearProps: 'transform,opacity,visibility'});
     // Titles are split only when they arrive, so the page opens without measuring them all.
     $$('h2', $('main')).filter(el => el.closest('section') && !el.closest('.project-wizard,.case-story')).forEach(el => ScrollTrigger.create({trigger: el, start: 'top 98%', once: true, onEnter: () => { const s = SplitText.create(el, {type: 'lines', mask: 'lines'}); gsap.from(s.lines, {yPercent: 105, duration: .9, ease: 'power4.out', stagger: .08, onComplete: () => settle(s, el)}); }}));
@@ -101,7 +101,7 @@
     fit(); ScrollTrigger.addEventListener('refreshInit', fit);
     let shown = 0;
     const move = s => { bar.style.transform = `scaleX(${(1 + s.progress * (total - 1)) / total})`; const n = Math.round(s.progress * (total - 1)) + 1; if (n !== shown) { shown = n; label.textContent = `${n} / ${total}`; } };
-    gsap.fromTo(track, {x: 0}, {x: () => -dist(), ease: 'none', force3D: true, scrollTrigger: {id: 'moments', trigger: run, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true, refreshPriority: -1, onUpdate: move}});
+    gsap.fromTo(track, {x: 0}, {x: () => -dist(), ease: 'none', force3D: true, scrollTrigger: {id: 'moments', trigger: run, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true, refreshPriority: -1, onUpdate: move, onRefresh: move}});
   }
 
   // Pointer details, only where a real pointer exists

@@ -480,6 +480,12 @@ window.PORTFOLIO_EN={
   "Décrivez votre projet en trois étapes et deux minutes, ou écrivez directement à Dylan. Premier échange et devis gratuits, réponse par e-mail.": "Describe your project in three steps and two minutes, or write to Dylan directly. Free first conversation and quote, reply by e-mail.",
   "Voir tous les services": "See all services",
   "Portrait de Dylan Rakotonarivo en costume": "Portrait of Dylan Rakotonarivo in a suit",
-  "Dylan Rakotonarivo en pleine présentation": "Dylan Rakotonarivo giving a presentation"
+  "Dylan Rakotonarivo en pleine présentation": "Dylan Rakotonarivo giving a presentation",
+  "Ce mémoire a été noté 19/20. Je code, et je prends la parole. J’ai cofondé Artceni, le club d’art oratoire de l’ENI, je pratique le slam, et j’ai parlé d’IA et de créativité à l’Alliance française d’Antananarivo. C’est ce qui m’aide à expliquer un outil jusqu’à ce qu’il soit adopté.": "That thesis was graded 19/20. I write code, and I speak in public. I co-founded Artceni, ENI’s public-speaking club, I practise slam poetry, and I spoke about AI and creativity at Alliance Française Antananarivo. That is what helps me explain a tool until it is adopted.",
+  "Formé au génie logiciel à l’ENI de Fianarantsoa, j’ai conçu pour mon mémoire de master un écosystème d’agents IA mis en service chez ADES.": "Trained in software engineering at ENI Fianarantsoa, I designed for my master’s thesis an ecosystem of AI agents put into service at ADES.",
+  "Soutenance de master": "Master’s thesis defence",
+  "ENI Fianarantsoa": "ENI Fianarantsoa",
+  "sites clients en ligne": "client websites online",
+  "distinctions en concours, dont 4 premières places": "contest awards, including 4 first places"
 }
 ;
