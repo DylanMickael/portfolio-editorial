@@ -69,7 +69,7 @@
   // Lists unfold like a table of contents
   $$('.rows, .packs, .jobs, .awards, .steps, .when ul, .columns, .gains, .doubts ul, .training-list, .footer-grid').forEach(list => gsap.from(list.children, {y: 26, opacity: 0, duration: .7, stagger: .05, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(list, 'top 88%')}));
   // Pictures are uncovered, then breathe with the scroll
-  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .moments .frame, .training-media, .about-photo img').forEach(m => gsap.from(m, {y: 40, opacity: 0, duration: .9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(m, 'top 94%')}));
+  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .page-a-propos .moments .frame, .training-media, .about-photo img').forEach(m => gsap.from(m, {y: 40, opacity: 0, duration: .9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(m, 'top 94%')}));
   $$('.case-row .frame img').forEach(i => gsap.fromTo(i, {scale: 1.14}, {scale: 1, ease: 'none', scrollTrigger: {trigger: i, start: 'top bottom', end: 'bottom top', scrub: true}}));
   if ($('.method-line')) gsap.from('.method-line path', {drawSVG: '0%', ease: 'none', scrollTrigger: {trigger: '.method-body', start: 'top 75%', end: 'bottom 60%', scrub: .5}});
   $$('[data-count]').forEach(el => { const o = {v: 0}; gsap.to(o, {v: +el.dataset.count, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); }, scrollTrigger: seen(el, 'top 92%')}); });
@@ -90,6 +90,19 @@
     // Keyboard users reach every project
     $$('.work-media').forEach(a => a.addEventListener('focus', () => { const st = slide.scrollTrigger, x = a.closest('.work').offsetLeft - innerWidth * .06, to = st.start + gsap.utils.clamp(0, dist(), x); lenis ? lenis.scrollTo(to, {immediate: true, force: true}) : scrollTo(0, to); }));
   });
+
+  // Photographs: a sticky screen, the page scroll drives the strip. Sticky is held by the browser, so touch stays smooth.
+  const run = $('.page-accueil .moments');
+  if (run) {
+    const view = $('.moments-view', run), track = $('.moments-track', run), label = $('.moments-count span', run), bar = $('.moments-count i', run), total = track.children.length;
+    run.classList.add('run');
+    const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
+    const fit = () => { run.style.height = `calc(100svh + ${Math.round(dist() * (innerWidth < 1001 ? 1.25 : 1))}px)`; };
+    fit(); ScrollTrigger.addEventListener('refreshInit', fit);
+    let shown = 0;
+    const move = s => { bar.style.transform = `scaleX(${(1 + s.progress * (total - 1)) / total})`; const n = Math.round(s.progress * (total - 1)) + 1; if (n !== shown) { shown = n; label.textContent = `${n} / ${total}`; } };
+    gsap.fromTo(track, {x: 0}, {x: () => -dist(), ease: 'none', force3D: true, scrollTrigger: {id: 'moments', trigger: run, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true, refreshPriority: -1, onUpdate: move}});
+  }
 
   // Pointer details, only where a real pointer exists
   mm.add(wide, () => {

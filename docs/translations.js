@@ -478,6 +478,7 @@ window.PORTFOLIO_EN={
   "Prix, délais, propriété du code, déplacement, formation, IA : les réponses aux questions que l’on pose avant de demander un devis à Dylan.": "Prices, timing, code ownership, travel, training, AI: answers to the questions people ask before requesting a quote from Dylan.",
   "Demander un devis gratuit | Dylan Rakotonarivo": "Request a free quote | Dylan Rakotonarivo",
   "Décrivez votre projet en trois étapes et deux minutes, ou écrivez directement à Dylan. Premier échange et devis gratuits, réponse par e-mail.": "Describe your project in three steps and two minutes, or write to Dylan directly. Free first conversation and quote, reply by e-mail.",
-  "Voir tous les services": "See all services"
+  "Voir tous les services": "See all services",
+  "Portrait de Dylan Rakotonarivo en costume": "Portrait of Dylan Rakotonarivo in a suit"
 }
 ;
