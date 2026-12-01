@@ -1,6 +1,7 @@
 import docs from './knowledge.json' with {type:'json'};
 import {smallTalk,turns,passagesFor,prompt,clean,pricesAreSourced,safePrice,split,sourcesOf,currencyAnswer,finish} from './assistant.ts';
 import {notify} from './notify.ts';
+import {sendProspect} from './prospect.ts';
 const allowed=new Set(['https://dylanmickael.github.io','http://localhost:4173','http://127.0.0.1:4174']);
 const db=Deno.env.get('SUPABASE_URL')!;
 const service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -39,7 +40,7 @@ Deno.serve(async req=>{
    const row={name,email,brief,service:serviceName,timeline:short(b.timeline,120),budget:['lt700k','700k-1m','1m-2m','gt2m'].includes(b.budget)?b.budget:'',organisation:short(b.organisation,160),phone:short(b.phone,40),estimate:/^(presence|digital|automation|training|advisory):[0-2]$/.test(b.estimate||'')?b.estimate:'',locale,idempotency_key:b.requestId};
    const result=await database('project_enquiries?on_conflict=idempotency_key&select=id',row,{Prefer:'resolution=ignore-duplicates,return=representation'});
    // Only a newly stored enquiry notifies; the visitor never waits for the e-mail nor depends on it.
-   if(result?.[0]?.id)EdgeRuntime.waitUntil(notify(row,result[0].id));
+   if(result?.[0]?.id)EdgeRuntime.waitUntil(Promise.all([notify(row,result[0].id),sendProspect(row,result[0].id)]));
    return reply(200,{ok:true,reference:result?.[0]?.id||b.requestId});
   }
   if(typeof b.question!=='string'||!b.question.trim()||b.question.length>1000)return reply(400,{error:'invalid_question'});

@@ -73,6 +73,32 @@
   panel.addEventListener('focusin', () => [60, 250, 500].forEach(ms => setTimeout(fit, ms)));
   panel.addEventListener('focusout', () => setTimeout(fit, 250));
 
+  // With a mouse, a field of dots wakes up around the pointer. It draws only while the mouse is here, never on a phone or with reduced motion.
+  const field = $('.chat-dots'), pen = field.getContext('2d');
+  if (pen && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const GAP = 22, REACH = 130, at = {x: 0, y: 0, tx: 0, ty: 0};
+    let dots = [], w = 0, h = 0, inside = false, frame = 0, still = 0;
+    const size = () => { const k = Math.min(devicePixelRatio, 2); w = panel.clientWidth; h = panel.clientHeight; field.width = w * k; field.height = h * k; pen.setTransform(k, 0, 0, k, 0, 0); dots = []; for (let y = GAP / 2; y < h; y += GAP) for (let x = GAP / 2; x < w; x += GAP) dots.push({x, y, px: x, py: y, vx: 0, vy: 0}); };
+    const draw = () => {
+      let moving = 0;
+      at.x += (at.tx - at.x) * .16; at.y += (at.ty - at.y) * .16; pen.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        const dx = d.x - at.x, dy = d.y - at.y, far = Math.hypot(dx, dy) || 1, near = inside ? Math.max(0, 1 - far / REACH) : 0;
+        d.vx = (d.vx + (d.x + dx / far * near * 14 - d.px) * .12) * .78; d.vy = (d.vy + (d.y + dy / far * near * 14 - d.py) * .12) * .78;
+        d.px += d.vx; d.py += d.vy; moving = Math.max(moving, Math.abs(d.vx), Math.abs(d.vy));
+        if (near < .02 && Math.abs(d.px - d.x) < .3 && Math.abs(d.py - d.y) < .3) continue;
+        pen.globalAlpha = .12 + near * .55; pen.fillStyle = near > .62 ? '#ff4a12' : '#15130f';
+        pen.beginPath(); pen.arc(d.px, d.py, 1 + near * 1.9, 0, 7); pen.fill();
+      }
+      still = moving < .02 && Math.hypot(at.tx - at.x, at.ty - at.y) < .3 ? still + 1 : 0;
+      frame = panel.hidden || still > 20 ? 0 : requestAnimationFrame(draw);
+    };
+    const wake = () => { still = 0; frame ||= requestAnimationFrame(draw); };
+    panel.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = panel.getBoundingClientRect(); at.tx = e.clientX - r.left; at.ty = e.clientY - r.top; if (!inside) { if (w !== panel.clientWidth || h !== panel.clientHeight) size(); at.x = at.tx; at.y = at.ty; inside = true; field.classList.add('on'); } wake(); });
+    panel.addEventListener('pointerleave', () => { inside = false; field.classList.remove('on'); wake(); });
+    addEventListener('resize', () => { w = 0; inside = false; });
+  }
+
   // Window
   const setChat = (open, focus = true) => { panel.hidden = !open; chat.classList.toggle('chat-open', open); launcher.setAttribute('aria-expanded', String(open)); store.set('open', open); document.documentElement.classList.toggle('chat-covers', open && matchMedia('(max-width: 640px)').matches); if (open) { hideTeaser(); badge.hidden = true; fit(); end(); if (focus) (touch ? panel : input).focus({preventScroll: true}); } else if (focus) launcher.focus({preventScroll: true}); };
   const hideTeaser = () => { teaser.hidden = true; badge.hidden = true; store.set('teased', true); };
