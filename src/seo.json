@@ -1,0 +1,62 @@
+{
+ "": {
+  "title": "Dylan Rakotonarivo, ingénieur logiciel à Madagascar",
+  "description": "Sites web, applications métier, automatisation IA et formation pour les entreprises et associations de Madagascar. Devis et premier échange gratuits."
+ },
+ "services/": {
+  "title": "Services et prix : sites, outils, IA | Dylan Rakotonarivo",
+  "description": "Site web, application métier, automatisation et IA, formation, accompagnement : comparez les cinq services de Dylan, avec un prix de départ pour chacun."
+ },
+ "services/site-web/": {
+  "title": "Création de site web à Madagascar | Dylan Rakotonarivo",
+  "description": "Un site clair, rapide et beau sur téléphone, qui explique votre activité et amène des demandes. Trois formules, de 5 pages au sur-mesure. Devis gratuit."
+ },
+ "services/application-metier/": {
+  "title": "Application métier à Madagascar | Dylan Rakotonarivo",
+  "description": "Vos ventes, vos stocks ou vos dossiers au même endroit, avec un accès par personne. Une application métier pour remplacer vos fichiers Excel. Devis gratuit."
+ },
+ "services/automatisation-ia/": {
+  "title": "Automatisation et IA à Madagascar | Dylan Rakotonarivo",
+  "description": "Reliez vos outils, automatisez vos rapports et encadrez des agents IA, avec une personne qui valide. Trois formules, premier échange et devis gratuits."
+ },
+ "formation/": {
+  "title": "Formation IA et prise de parole | Dylan Rakotonarivo",
+  "description": "Ateliers en entreprise à Madagascar : l’IA au travail, automatiser sans coder, prendre la parole. Douze personnes par groupe, sur vos propres documents."
+ },
+ "services/accompagnement/": {
+  "title": "Accompagnement numérique | Dylan Rakotonarivo",
+  "description": "Un regard extérieur pour choisir quoi faire, dans quel ordre et avec quel budget. Diagnostic, suivi d’un mois ou de trois mois. Premier échange gratuit."
+ },
+ "realisations/": {
+  "title": "Réalisations web et IA | Dylan Rakotonarivo",
+  "description": "MIEL, JK Glow, Association Gazela et ADES : trois sites web et un système d’agents IA. Le besoin, la réponse et le rôle de Dylan dans chaque projet."
+ },
+ "realisations/miel/": {
+  "title": "Site de MIEL, études à l’étranger | Dylan Rakotonarivo",
+  "description": "MIEL aide les familles à étudier à l’étranger. Le site réunit destinations, programmes et bourses dans un parcours qui mène jusqu’à la candidature."
+ },
+ "realisations/jk/": {
+  "title": "Site de JK Glow, beauté coréenne | Dylan Rakotonarivo",
+  "description": "JK Glow distribue des marques de beauté coréennes à Madagascar. Une vitrine de marque, un catalogue et un accès pour les professionnels, sur WordPress."
+ },
+ "realisations/gazela/": {
+  "title": "Site de l’Association Gazela | Dylan Rakotonarivo",
+  "description": "L’Association Gazela mène des actions éducatives. Son site réunit les projets, les témoignages et trois façons de s’engager. Design et développement."
+ },
+ "realisations/ades/": {
+  "title": "Agents IA chez ADES | Dylan Rakotonarivo",
+  "description": "Des agents IA qui assistent les projets, le support et la documentation d’un département informatique, sous contrôle humain et avec une trace de chaque action."
+ },
+ "a-propos/": {
+  "title": "À propos, ingénieur logiciel | Dylan Rakotonarivo",
+  "description": "Dylan Rakotonarivo, ingénieur logiciel formé à l’ENI de Fianarantsoa. Parcours, projets, concours, slam et prise de parole : qui travaille avec vous."
+ },
+ "questions/": {
+  "title": "Questions fréquentes | Dylan Rakotonarivo",
+  "description": "Prix, délais, propriété du code, déplacement, formation, IA : les réponses aux questions que l’on pose avant de demander un devis à Dylan."
+ },
+ "contact/": {
+  "title": "Demander un devis gratuit | Dylan Rakotonarivo",
+  "description": "Décrivez votre projet en trois étapes et deux minutes, ou écrivez directement à Dylan. Premier échange et devis gratuits, réponse par e-mail."
+ }
+}

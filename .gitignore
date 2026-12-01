@@ -6,6 +6,8 @@ dist/
 shots/
 assets/*.png
 assets/*.jpg
+!assets/og*.jpg
+!assets/icon-*.png
 .env*
 !.env.example
 supabase/.temp/

@@ -70,5 +70,8 @@
   document.addEventListener('portfolio:language', () => { if (!busy) draw(); });
   draw();
   if (store.get('open', false) && matchMedia('(min-width: 1001px)').matches) setChat(true, false);
-  else if (!store.get('teased', false) && !document.body.classList.contains('page-contact')) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; badge.hidden = false; store.set('teased', true); } }, 6000);
+  else if (!store.get('teased', false) && !document.body.classList.contains('page-contact')) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; badge.hidden = false; store.set('teased', true);
+    // On a phone the invitation never stays over the text: it leaves after 6 s or as soon as the reader scrolls. The badge remains.
+    if (matchMedia('(max-width: 640px)').matches) { const y = scrollY, leave = () => { if (document.activeElement && teaser.contains(document.activeElement)) return; teaser.hidden = true; removeEventListener('scroll', moved); }, moved = () => { if (Math.abs(scrollY - y) > 60) leave(); }; addEventListener('scroll', moved, {passive: true}); setTimeout(leave, 6000); }
+  } }, 6000);
 })();

@@ -12,12 +12,29 @@
   // Copy e-mail
   $('.copy-email')?.addEventListener('click', async () => { const s = $('.copy-status'); try { await navigator.clipboard.writeText($('.contact-bottom a').textContent.trim()); s.textContent = window.t('Adresse copiée.'); } catch { s.textContent = window.t('Cliquez sur l’adresse pour écrire, ou sélectionnez-la pour la copier.'); } });
 
-  let smoother;
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); smoother ? smoother.scrollTo(el, true, 'top 70px') : window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 70, behavior: motionOk ? 'smooth' : 'instant'}); if (a.classList.contains('skip-link')) { el.tabIndex = -1; el.focus({preventScroll: true}); } }));
+  // Touch gallery: where am I, how many are left
+  const strip = $('.works-track'), count = $('.works-count');
+  if (strip && count) {
+    const cards = $$('.work', strip); let asked = false;
+    const where = () => { asked = false; const x = strip.scrollLeft, max = strip.scrollWidth - strip.clientWidth, i = max > 4 && x > max - 4 ? cards.length - 1 : cards.reduce((b, c, k) => Math.abs(c.offsetLeft - cards[0].offsetLeft - x) < Math.abs(cards[b].offsetLeft - cards[0].offsetLeft - x) ? k : b, 0); $('span', count).textContent = `${i + 1} / ${cards.length}`; $('i', count).style.transform = `scaleX(${(i + 1) / cards.length})`; };
+    strip.addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(where); } }, {passive: true}); where();
+  }
+
+  let lenis;
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, {offset: -70}) : window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 70, behavior: motionOk ? 'smooth' : 'instant'}); if (a.classList.contains('skip-link')) { el.tabIndex = -1; el.focus({preventScroll: true}); } }));
   if (!window.gsap || !motionOk) { document.documentElement.classList.add('ready'); return; }
-  gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, DrawSVGPlugin);
+  gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
+  ScrollTrigger.config({ignoreMobileResize: true});
   const mm = gsap.matchMedia(), wide = '(min-width: 1001px) and (hover: hover)';
-  mm.add(wide, () => { smoother = ScrollSmoother.create({wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, effects: false}); return () => { smoother?.kill(); smoother = null; }; });
+  // Lenis smooths the wheel and the trackpad, one clock for everything. Touch keeps the native inertia of the phone.
+  if (window.Lenis) {
+    lenis = window.lenis = new Lenis({lerp: .12, smoothWheel: true, syncTouch: false, autoRaf: false, prevent: node => !!node.closest?.('.chat-panel')});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.documentElement.classList.add('lenis-on');
+    document.querySelector('.chat-panel')?.setAttribute('data-lenis-prevent', '');
+  }
   const settle = (split, el) => { split.revert(); el.textContent = window.t(el.dataset.fr); };
   const seen = (trigger, start = 'top 88%') => ({trigger, start, once: true});
 
@@ -27,7 +44,8 @@
     const h = SplitText.create(title, {type: 'lines', mask: 'lines', linesClass: 'line'});
     gsap.from(h.lines, {yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', onComplete: () => settle(h, title)});
     gsap.from($$('.hero-lead, .hero-actions > *, .page-lead > *, .contact-intro > :not(h1), .project-wizard'), {y: 26, autoAlpha: 0, duration: .9, stagger: .07, delay: .35, ease: 'expo.out', clearProps: 'transform,opacity,visibility'});
-    $$('h2', $('main')).filter(el => el.closest('section') && !el.closest('.project-wizard,.case-story')).forEach(el => { const s = SplitText.create(el, {type: 'lines', mask: 'lines'}); gsap.from(s.lines, {yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: seen(el), onComplete: () => settle(s, el)}); });
+    // Titles are split only when they arrive, so the page opens without measuring them all.
+    $$('h2', $('main')).filter(el => el.closest('section') && !el.closest('.project-wizard,.case-story')).forEach(el => ScrollTrigger.create({trigger: el, start: 'top 98%', once: true, onEnter: () => { const s = SplitText.create(el, {type: 'lines', mask: 'lines'}); gsap.from(s.lines, {yPercent: 105, duration: .9, ease: 'power4.out', stagger: .08, onComplete: () => settle(s, el)}); }}));
   }).finally(() => document.documentElement.classList.add('ready'));
 
   // Home opening: the points disperse as the reader leaves
@@ -37,7 +55,9 @@
   }
   if ($('.marquee-track')) {
     const loop = gsap.to('.marquee-track', {xPercent: -50, duration: 26, ease: 'none', repeat: -1});
-    ScrollTrigger.create({onUpdate: s => { const v = s.getVelocity(); gsap.to(loop, {timeScale: gsap.utils.clamp(-5, 5, v / 260) || 1, duration: .2, overwrite: true}); gsap.to(loop, {timeScale: v < 0 ? -1 : 1, duration: 1.2, delay: .25}); }});
+    let speed = 1, dir = 1;
+    const ease = () => { speed += (dir - speed) * .05; loop.timeScale(speed || .01); };
+    ScrollTrigger.create({trigger: '.trust', start: 'top bottom', end: 'bottom top', onToggle: s => { loop.paused(!s.isActive); gsap.ticker[s.isActive ? 'add' : 'remove'](ease); }, onUpdate: s => { const v = s.getVelocity(); dir = v < 0 ? -1 : 1; speed = gsap.utils.clamp(-4, 4, dir + v / 500); }});
   }
   const spoken = $('.spoken');
   if (spoken) {
@@ -47,9 +67,9 @@
   }
 
   // Lists unfold like a table of contents
-  $$('.rows, .packs, .jobs, .awards, .steps, .when ul, .columns, .gains, .doubts ul, .training-list, .footer-grid').forEach(list => gsap.from(list.children, {clipPath: 'inset(0 0 100% 0)', y: 24, duration: .9, stagger: .07, ease: 'expo.out', clearProps: 'clipPath,transform', scrollTrigger: seen(list, 'top 86%')}));
+  $$('.rows, .packs, .jobs, .awards, .steps, .when ul, .columns, .gains, .doubts ul, .training-list, .footer-grid').forEach(list => gsap.from(list.children, {y: 26, opacity: 0, duration: .7, stagger: .05, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(list, 'top 88%')}));
   // Pictures are uncovered, then breathe with the scroll
-  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .moments .frame, .training-media, .about-photo img').forEach(m => gsap.from(m, {clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: seen(m, 'top 92%')}));
+  $$('.case-row .frame, .case-cover .frame, .case-plates .frame, .proof-grid .frame, .moments .frame, .training-media, .about-photo img').forEach(m => gsap.from(m, {y: 40, opacity: 0, duration: .9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: seen(m, 'top 94%')}));
   $$('.case-row .frame img').forEach(i => gsap.fromTo(i, {scale: 1.14}, {scale: 1, ease: 'none', scrollTrigger: {trigger: i, start: 'top bottom', end: 'bottom top', scrub: true}}));
   if ($('.method-line')) gsap.from('.method-line path', {drawSVG: '0%', ease: 'none', scrollTrigger: {trigger: '.method-body', start: 'top 75%', end: 'bottom 60%', scrub: .5}});
   $$('[data-count]').forEach(el => { const o = {v: 0}; gsap.to(o, {v: +el.dataset.count, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); }, scrollTrigger: seen(el, 'top 92%')}); });
@@ -68,7 +88,7 @@
       const phone = $('.phone', w); if (phone) gsap.fromTo(phone, {y: 80}, {y: -20, ease: 'none', scrollTrigger: {trigger: w, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true}});
     });
     // Keyboard users reach every project
-    $$('.work-media').forEach(a => a.addEventListener('focus', () => { const st = slide.scrollTrigger, x = a.closest('.work').offsetLeft - innerWidth * .06, to = st.start + gsap.utils.clamp(0, dist(), x); smoother ? smoother.scrollTo(to, false) : scrollTo(0, to); }));
+    $$('.work-media').forEach(a => a.addEventListener('focus', () => { const st = slide.scrollTrigger, x = a.closest('.work').offsetLeft - innerWidth * .06, to = st.start + gsap.utils.clamp(0, dist(), x); lenis ? lenis.scrollTo(to, {immediate: true, force: true}) : scrollTo(0, to); }));
   });
 
   // Pointer details, only where a real pointer exists

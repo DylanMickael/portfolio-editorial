@@ -26,19 +26,19 @@
   const loc = n => gl.getUniformLocation(prog, n), U = Object.fromEntries(['p', 't', 'px', 'm', 'ink', 'hot', 'spread'].map(n => [n, loc(n)]));
   const bufs = {a: gl.createBuffer(), b: gl.createBuffer(), r: gl.createBuffer()};
   const fill = (n, data, size) => { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[n]); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); const l = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
-  const COUNT = 7200, rnd = Float32Array.from({length: COUNT}, Math.random);
+  const small = innerWidth < 800, COUNT = small ? 5200 : 7200, rnd = Float32Array.from({length: COUNT}, Math.random);
   // Cells are ordered by a shuffled key so neighbours travel separately; extra points collapse to size 0.
   const layout = cells => { const out = new Float32Array(COUNT * 3), order = cells.map((x, i) => [Math.sin(i * 127.1) * 43758.5 % 1, x]).sort((x, y) => x[0] - y[0]).map(x => x[1]); for (let i = 0; i < COUNT; i++) { const q = order[i % order.length]; const extra = i >= order.length; out.set([q[0], q[1], extra ? 0 : q[2]], i * 3); } return out; };
   let shapes, at = 0, from = 0, p = 1, spread = 0, mouse = [-9, -9], target = [-9, -9], running = false, last = 0, size = 0, timer;
   const color = (name, alt) => { const m = (getComputedStyle(document.documentElement).getPropertyValue(name).trim() || alt).match(/[\da-f]{2}/gi); return m.slice(0, 3).map(x => parseInt(x, 16) / 255); };
   const paintColors = () => { gl.uniform3fv(U.ink, color('--dots', '#15130f')); gl.uniform3fv(U.hot, color('--hot', '#ff4a12')); };
-  const resize = () => { const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = r.width * dpr; canvas.height = r.height * dpr; gl.viewport(0, 0, canvas.width, canvas.height); size = canvas.width / COLS * 1.28; };
+  const resize = () => { const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2); canvas.width = r.width * dpr; canvas.height = r.height * dpr; gl.viewport(0, 0, canvas.width, canvas.height); size = canvas.width / COLS * 1.28; };
   const say = () => { caption.textContent = scenes[at][0] ? window.t(scenes[at][0]) : ''; };
   const go = next => { from = at; at = next; fill('a', shapes[from], 3); fill('b', shapes[at], 3); p = 0; caption.classList.remove('on'); setTimeout(() => { say(); if (scenes[at][0]) caption.classList.add('on'); }, 650); };
   const frame = now => { if (!running) return; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; p = Math.min(1, p + dt / 1.7); mouse = mouse.map((v, i) => v + (target[i] - v) * Math.min(1, dt * 10)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.p, p); gl.uniform1f(U.t, now / 1000); gl.uniform1f(U.px, size); gl.uniform1f(U.spread, spread); gl.uniform2fv(U.m, mouse); gl.drawArrays(gl.POINTS, 0, COUNT); requestAnimationFrame(frame); };
   const start = () => { if (running || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame); };
   const init = () => {
-    shapes = scenes.map(s => layout(s[1]())); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    shapes = new Proxy([], {get: (o, i) => o[i] ||= layout(scenes[i][1]())}); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     fill('r', rnd, 1);
     const scatter = new Float32Array(COUNT * 3); for (let i = 0; i < COUNT; i++) scatter.set([Math.random() * 1.6 - .3, Math.random() * 1.6 - .3, .25], i * 3);
     fill('a', scatter, 3); fill('b', shapes[0], 3); p = 0; resize(); paintColors(); document.documentElement.classList.add('points-on');
@@ -53,5 +53,6 @@
     document.addEventListener('portfolio:language', say);
     window.heroPoints = {set spread(v) { spread = v; }, get spread() { return spread; }, get scene() { return at; }};
   };
-  source.complete && source.naturalWidth ? init() : source.addEventListener('load', init, {once: true});
+  const boot = () => window.requestIdleCallback ? requestIdleCallback(init, {timeout: 900}) : setTimeout(init, 200);
+  source.complete && source.naturalWidth ? boot() : source.addEventListener('load', boot, {once: true});
 })();

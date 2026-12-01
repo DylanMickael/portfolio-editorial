@@ -16,6 +16,7 @@ Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dic
 
 - `src/services.mjs` : contenu des services, des réalisations, de la méthode et des questions. `scripts/pages.mjs` : les pages. `src/layout.html` : en-tête, messagerie, pied de page. Ne pas modifier `dist/` ni `docs/`, ils sont générés.
 - `locale.js`, `locales/en.json` : langue, thème et traductions. `translations.js` est généré au build.
+- `src/seo.json` : titres et descriptions de chaque page. Défilement : `lenis` (MIT).
 - `features.js` : prix affichés et demande en trois étapes. `chat.js` : messagerie. `motion.js`, `points.js` : animations.
 - `public-config.js` : adresse publique de l’API, sans clé privée.
 - [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [recherche](research/PARCOURS.md) : direction, provenance et preuves.

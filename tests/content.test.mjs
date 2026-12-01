@@ -35,3 +35,15 @@ test('price bars share one scale, from 0 to 2 000 000 Ar',()=>{for(const p of pa
 test('the menu button is an icon with a name',()=>{for(const p of pages)assert.match(html(p),/<button class="menu-toggle"[^>]*aria-label="Ouvrir le menu"><svg[\s\S]*?<\/svg><\/button>/);});
 test('the assistant base carries the prices of pricing.json',()=>{const d=base.find(d=>d.id==='services');for(const s of Object.values(pricing.services))for(const v of s.packs)assert.ok(d.fr.includes(formatPrice(v,'fr')))});
 test('every page cited by the assistant exists',()=>{for(const d of base){const path=d.url.match(/portfolio-editorial\/(.*)$/)?.[1];assert.ok(path===undefined||pages.some(p=>p.path===path),d.id+' '+d.url);}});
+test('search engines: short unique titles, full descriptions, one language, valid structured data',()=>{
+ const seen=new Set();for(const p of pages){const h=html(p),g=JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+  assert.doesNotMatch(h,/hreflang/);if(p.path==='404.html'){assert.match(h,/name="robots" content="noindex"/);assert.doesNotMatch(h,/rel="canonical"/);continue;}
+  assert.ok(p.title.length>=30&&p.title.length<=60,`${p.path} titre ${p.title.length}`);assert.ok(p.description.length>=120&&p.description.length<=160,`${p.path} description ${p.description.length}`);assert.ok(!seen.has(p.description));seen.add(p.description);
+  assert.match(h,/name="robots" content="index, follow/);for(const m of ['og:image:alt','og:site_name','twitter:title','twitter:image'])assert.ok(h.includes(`"${m}"`),p.path+m);
+  const og=h.match(/og:image" content="[^"]*assets\/([^"]+)"/)[1];assert.ok(existsSync('docs/assets/'+og),og);
+  const types=g.map(x=>x['@type']);assert.ok(types.includes('Person')&&types.includes('WebSite'));if(p.path)assert.ok(types.includes('BreadcrumbList'),p.path);if(p.service||p.path==='questions/')assert.ok(types.includes('FAQPage'));if(p.work)assert.ok(types.includes('CreativeWork'));
+  for(const b of g.filter(x=>x['@type']==='BreadcrumbList'))for(const i of b.itemListElement)assert.ok(i.name&&i.item.startsWith('https://'),p.path);
+  for(const f of g.filter(x=>x['@type']==='FAQPage'))for(const q of f.mainEntity)assert.ok(h.includes(q.name),q.name);}
+ assert.ok(existsSync('docs/site.webmanifest'));assert.match(readFileSync('docs/sitemap.xml','utf8'),/<lastmod>\d{4}-\d\d-\d\d</);});
+test('smooth scroll runs on Lenis alone',()=>{const m=readFileSync('motion.js','utf8');assert.match(m,/new Lenis/);assert.doesNotMatch(m,/ScrollSmoother|clipPath: 'inset\(0 0 100%/);for(const p of pages){assert.ok(html(p).includes('lenis.min.js'));assert.doesNotMatch(html(p),/ScrollSmoother|smooth-wrapper/);}});
+test('responsive images point to real files',()=>{for(const p of pages)for(const [,s] of html(p).matchAll(/srcset="([^"]+)"/g))for(const u of s.split(', '))assert.ok(existsSync(join('docs',dirname(file(p)),u.split(' ')[0])),u);});

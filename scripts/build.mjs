@@ -2,13 +2,33 @@ import {mkdir,cp,rm,writeFile,readFile,readdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {formatPrice} from './pricing.mjs';
 import {pages} from './pages.mjs';
-import {services as offers} from '../src/services.mjs';
+import {services as offers,faq as generalFaq} from '../src/services.mjs';
 
 const {rate,services}=JSON.parse(await readFile('pricing.json','utf8'));
 const site='https://dylanmickael.github.io/portfolio-editorial/';
 const person={'@type':'Person','@id':site+'#dylan',name:'Dylan Mickaël Rakotonarivo',jobTitle:'Ingénieur logiciel',url:site,image:site+'assets/og.jpg',address:{'@type':'PostalAddress',addressCountry:'MG'},sameAs:['https://mg.linkedin.com/in/dylan-rakotonarivo','https://github.com/DylanMickael','https://www.facebook.com/dylan.mickael.58']};
 const offer=s=>({'@type':'Service',name:s.name,description:s.lead,url:site+s.path,provider:{'@id':site+'#dylan'},areaServed:'Madagascar',offers:{'@type':'Offer',priceSpecification:{'@type':'PriceSpecification',minPrice:Math.min(...services[s.key].packs),maxPrice:Math.max(...services[s.key].packs),priceCurrency:'MGA'}}});
-const jsonld=p=>JSON.stringify({'@context':'https://schema.org','@graph':p.service?[person,offer(p.service)]:p.path==='services/'?[person,...offers.map(offer)]:[person]}).replace(/</g,'\\u003c');
+const website={'@type':'WebSite','@id':site+'#site',url:site,name:'Dylan Rakotonarivo',inLanguage:'fr',publisher:{'@id':site+'#dylan'}};
+const crumbName={services:'Services et prix',realisations:'Réalisations',formation:'Formation','a-propos':'À propos',questions:'Questions fréquentes',contact:'Contact'};
+const crumbs=p=>{const parts=p.path.split('/').filter(Boolean),list=[['Accueil','']];parts.forEach((x,i)=>list.push([i?(p.service?.name||p.work?.name):crumbName[x],parts.slice(0,i+1).join('/')+'/']));return{'@type':'BreadcrumbList',itemListElement:list.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:site+path}))};};
+const faqPage=list=>({'@type':'FAQPage',mainEntity:list.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
+const jsonld=p=>{
+  const graph=[person,website];
+  if(p.path!=='404.html'){
+    graph.push({'@type':p.path==='a-propos/'?'ProfilePage':p.path==='contact/'?'ContactPage':'WebPage','@id':site+p.path+'#page',url:site+p.path,name:p.title,description:p.description,inLanguage:'fr',isPartOf:{'@id':site+'#site'},...(p.path===''||p.path==='a-propos/'?{mainEntity:{'@id':site+'#dylan'}}:{}),primaryImageOfPage:site+'assets/'+ogImage(p)});
+    if(p.path)graph.push(crumbs(p));
+  }
+  if(p.service)graph.push(offer(p.service),faqPage([...p.service.faq,...generalFaq.slice(0,3)]));
+  if(p.path==='services/')graph.push(...offers.map(offer));
+  if(p.path==='questions/')graph.push(faqPage([...generalFaq,...offers.flatMap(s=>s.faq)]));
+  if(p.work)graph.push({'@type':'CreativeWork',name:p.work.name,description:p.description,about:p.work.sector,image:site+'assets/'+ogImage(p),...(p.work.url?{url:p.work.url}:{}),contributor:{'@id':site+'#dylan'}});
+  return JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
+};
+const ogImage=p=>p.work?`og-${p.work.id}.jpg`:'og.jpg';
+// Screens under 720 px receive the light version of the large captures.
+const light={'miel-desktop':1440,'jk-desktop':1440,'gazela-desktop':1440,'ades-workbench':2160,'ades-knowledge':2160,'ades-terminal':1727,'miel-page':1200,'jk-page':1200,'facebook-0':960};
+const responsive=html=>html.replace(/<img src="([^"]*\/|)([\w-]+)\.webp"/g,(all,dir,name)=>light[name]?`<img src="${dir}${name}.webp" srcset="${dir}${name}-720.webp 720w, ${dir}${name}.webp ${light[name]}w" sizes="(max-width: 1000px) 92vw, 62vw"`:all).replace(/loading="lazy"/g,'loading="lazy" decoding="async"');
+const day=new Date().toISOString().slice(0,10);
 const attr=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 
 await writeFile('translations.js','window.PORTFOLIO_EN='+await readFile('locales/en.json','utf8')+';\n');
@@ -20,28 +40,31 @@ for (const p of pages) {
   // 404.html is served at any depth, so it needs absolute links.
   const root=p.path==='404.html'?new URL(site).pathname:'../'.repeat(file.split('/').length-1);
   let html=layout.replace('{{body}}',()=>p.body).replace('{{jsonld}}',()=>jsonld(p))
-    .replaceAll('{{title}}',attr(p.title)).replaceAll('{{description}}',attr(p.description)).replaceAll('{{site}}',site).replaceAll('{{path}}',p.path).replaceAll('{{root}}',root)
+    .replaceAll('{{robots}}',p.path==='404.html'?'noindex':'index, follow, max-image-preview:large, max-snippet:-1').replaceAll('{{ogtype}}',p.work?'article':p.path==='a-propos/'?'profile':'website').replaceAll('{{ogimage}}',ogImage(p)).replaceAll('{{ogalt}}',attr(p.work?p.work.alt:'Dylan Rakotonarivo, ingénieur logiciel à Madagascar')).replaceAll('{{title}}',attr(p.title)).replaceAll('{{description}}',attr(p.description)).replaceAll('{{site}}',site).replaceAll('{{path}}',p.path).replaceAll('{{root}}',root)
     .replace('{{bodyclass}}','page-'+(p.path.split('/')[0].replace('.html','')||'accueil'))
     .replace(/\{\{price:(\w+):(\d)\}\}/g,(_,k,i)=>formatPrice(services[k].packs[i],'fr','MGA',rate))
     .replace(/(href|src|data-image)="@\/([^"]*)"/g,(_,a,u)=>`${a}="${(root+u)||'./'}"`);
   if (p.nav) html=html.replace(new RegExp(`data-nav="${p.nav}"`,'g'),`data-nav="${p.nav}" aria-current="page"`);
-  if (p.path==='404.html') html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n  <meta name="robots" content="noindex">').replace(/ {2}<link rel="(canonical|alternate)".*\n/g,'');
+  if (p.path==='404.html') html=html.replace(/ {2}<link rel="canonical".*\n/g,'');
+  html=responsive(html);
   await mkdir(dirname('dist/'+file),{recursive:true});
   await writeFile('dist/'+file,html);
 }
 const helpers=(await readFile('scripts/pricing.mjs','utf8')).replace(/export /g,'');
 await writeFile('dist/pricing.js',`(()=>{\n${helpers}window.formatPrice=formatPrice;window.PORTFOLIO_PRICING=${JSON.stringify({rate,services})};\nwindow.PORTFOLIO_PACKS=${JSON.stringify(Object.fromEntries(offers.map(s=>[s.key,s.packs.map(p=>p[0])])))};\n})();\n`);
-await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p=>p.path!=='404.html').map(p=>`<url><loc>${site}${p.path}</loc></url>`).join('')}</urlset>\n`);
+await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p=>p.path!=='404.html').map(p=>`<url><loc>${site}${p.path}</loc><lastmod>${day}</lastmod></url>`).join('')}</urlset>\n`);
 for (const name of ['site.css','points.js','motifs.js','motion.js','favicon.svg','locale.js','translations.js','features.js','chat.js','public-config.js']) await cp(name,`dist/${name}`);
-for (const name of ['dylan-at-work.webp','ades-workbench.webp','ades-terminal.webp','ades-knowledge.webp','miel-desktop.webp','miel-mobile.webp','miel-page.webp','jk-page.webp','jk-desktop.webp','jk-mobile.webp','gazela-desktop.webp','hajaina.webp','cyber.webp','slam.webp','gameload.webp','og.jpg','archivo.woff2','OFL-archivo.txt','host-grotesk.woff2','OFL-hostgrotesk.txt','voice.webp','facebook-0.webp','facebook-1.webp']) await cp(`assets/${name}`,`dist/assets/${name}`);
+for (const name of ['dylan-at-work.webp','ades-workbench.webp','ades-terminal.webp','ades-knowledge.webp','miel-desktop.webp','miel-mobile.webp','miel-page.webp','jk-page.webp','jk-desktop.webp','jk-mobile.webp','gazela-desktop.webp','hajaina.webp','cyber.webp','slam.webp','gameload.webp','og.jpg','og-miel.jpg','og-jk.jpg','og-gazela.jpg','og-ades.jpg','icon-180.png','icon-192.png','icon-512.png',...Object.keys(light).map(n=>n+'-720.webp'),'archivo.woff2','OFL-archivo.txt','host-grotesk.woff2','OFL-hostgrotesk.txt','voice.webp','facebook-0.webp','facebook-1.webp']) await cp(`assets/${name}`,`dist/assets/${name}`);
 await cp('node_modules/gsap/dist/gsap.min.js','dist/assets/gsap.min.js');
-for (const name of ['ScrollTrigger','ScrollSmoother','SplitText','DrawSVGPlugin']) await cp(`node_modules/gsap/dist/${name}.min.js`,`dist/assets/${name}.min.js`);
+for (const name of ['ScrollTrigger','SplitText','DrawSVGPlugin']) await cp(`node_modules/gsap/dist/${name}.min.js`,`dist/assets/${name}.min.js`);
+await cp('node_modules/lenis/dist/lenis.min.js','dist/assets/lenis.min.js');await cp('node_modules/lenis/LICENSE','dist/assets/LICENSE-lenis.txt');
 await mkdir('dist/knowledge',{recursive:true});
 const compiled=JSON.parse(await readFile('supabase/functions/portfolio-api/knowledge.json','utf8'));
 for (const file of (await readdir('knowledge')).filter(f=>f.endsWith('.md'))) {
   const doc=compiled.find(d=>file===d.id+'.md');
   await writeFile(`dist/knowledge/${file}`,doc?`# ${doc.title}\n\n## fr\n${doc.fr}\n\n## en\n${doc.en}\n`:await readFile(`knowledge/${file}`,'utf8'));
 }
+await writeFile('dist/site.webmanifest',JSON.stringify({name:'Dylan Rakotonarivo',short_name:'Dylan R.',lang:'fr',start_url:'./',display:'browser',background_color:'#f2efe8',theme_color:'#f2efe8',icons:[192,512].map(n=>({src:`assets/icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png'}))}));
 await writeFile('dist/.nojekyll','');
 await rm('docs',{recursive:true,force:true});
 await cp('dist','docs',{recursive:true});

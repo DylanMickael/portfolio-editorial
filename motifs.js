@@ -2,7 +2,7 @@
 (() => {
   const canvases = [...document.querySelectorAll('canvas[data-motif]')];
   if (!canvases.length) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 72;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 72, small = innerWidth < 800, TIME = small ? 850 : 1200;
   const line = (c, w, ...p) => { c.lineWidth = w; c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); };
   const disc = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
   const draw = {
@@ -21,28 +21,28 @@
 
   canvases.forEach(el => {
     const g = el.getContext('2d'); let from = null, to = null, p = 0, start = 0, raf = 0, mouse = null, ready = false, visible = false, unit = 1;
-    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(el.clientWidth * dpr), h = Math.round(el.clientHeight * dpr); if (!w) return false; if (el.width !== w || el.height !== h) { el.width = w; el.height = h; } return true; };
+    let ink = '', fits = false; const size = () => { if (fits) return true; const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2), w = Math.round(el.clientWidth * dpr), h = Math.round(el.clientHeight * dpr); if (!w) return false; if (el.width !== w || el.height !== h) { el.width = w; el.height = h; } ink = getComputedStyle(el).color; return fits = true; };
     const paint = () => {
       if (!to || !size()) return;
       const W = el.width, H = el.height, s = Math.min(W, H), n = Math.max(to.length, from ? from.length : 0);
-      g.clearRect(0, 0, W, H); g.fillStyle = getComputedStyle(el).color; g.beginPath();
+      g.clearRect(0, 0, W, H); g.fillStyle = ink; g.beginPath();
       for (let i = 0; i < n; i++) {
         const b = to[i % to.length], extra = i >= to.length, a = from ? from[i % from.length] : [b[0] + Math.sin(i * 12.9) * .35, b[1] + Math.cos(i * 78.2) * .35, 0];
         const late = (i * .618) % 1, k = Math.max(0, Math.min(1, p * 1.5 - late * .5)), e = k * k * (3 - 2 * k);
         let x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e, v = (a[2] || 0) + ((extra ? 0 : b[2]) - (a[2] || 0)) * e;
         if (mouse) { const dx = x - mouse[0], dy = (y - mouse[1]) * H / W, f = Math.exp(-(dx * dx + dy * dy) * 70) * .05; x += dx * f * 14; y += dy * f * 14; }
         const r = Math.sqrt(Math.max(0, v)) * s * unit; if (r < .25) continue;
-        g.moveTo(x * W + r, y * H); g.arc(x * W, y * H, r, 0, 6.2832);
+        if (small && p < 1) g.rect(x * W - r * .88, y * H - r * .88, r * 1.76, r * 1.76); else { g.moveTo(x * W + r, y * H); g.arc(x * W, y * H, r, 0, 6.2832); }
       }
       g.fill();
     };
-    const frame = now => { p = Math.min(1, (now - start) / 1300); paint(); raf = p < 1 || mouse ? requestAnimationFrame(frame) : 0; };
+    const frame = now => { p = Math.min(1, (now - start) / TIME); paint(); raf = p < 1 || mouse ? requestAnimationFrame(frame) : 0; };
     const play = next => { from = to; to = next; if (still || !visible) { p = 1; from = null; paint(); return; } p = 0; start = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
     const first = () => { if (ready || !size()) return; ready = true; { unit = .5 / N * .94; play(cells(el.dataset.motif)); } };
     el.morph = name => { if (el.dataset.motif === name) return; el.dataset.motif = name; if (ready) play(cells(name)); };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { first(); if (p < 1 && ready && to) { if (!raf && !still) raf = requestAnimationFrame(frame); } else paint(); } else { cancelAnimationFrame(raf); raf = 0; mouse = null; } }, {threshold: .12}).observe(el);
-    new ResizeObserver(() => { if (ready) paint(); }).observe(el);
-    new MutationObserver(() => setTimeout(() => ready && paint(), 450)).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+    new ResizeObserver(() => { fits = false; if (ready) paint(); }).observe(el);
+    new MutationObserver(() => setTimeout(() => { fits = false; if (ready) paint(); }, 450)).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     if (!still && matchMedia('(hover: hover)').matches) { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); mouse = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; if (!raf && ready) raf = requestAnimationFrame(frame); }); el.addEventListener('pointerleave', () => { mouse = null; }); }
   });
 
@@ -51,6 +51,7 @@
   if (stage && rows.length) {
     let held = false;
     rows.forEach(a => { const on = () => { held = true; stage.morph(a.dataset.draw); }; a.addEventListener('pointerenter', on); a.addEventListener('focus', on); a.addEventListener('pointerleave', () => { held = false; }); a.addEventListener('blur', () => { held = false; }); });
-    addEventListener('scroll', () => { if (held) return; const mid = innerHeight * .55, near = rows.map(a => [Math.abs(a.getBoundingClientRect().top + a.offsetHeight / 2 - mid), a]).sort((x, y) => x[0] - y[0])[0]; if (near[0] < innerHeight * .5) stage.morph(near[1].dataset.draw); }, {passive: true});
+    const near = new IntersectionObserver(list => { if (held) return; const hit = list.find(e => e.isIntersecting); if (hit) stage.morph(hit.target.dataset.draw); }, {rootMargin: '-48% 0px -48% 0px'});
+    rows.forEach(a => near.observe(a));
   }
 })();
