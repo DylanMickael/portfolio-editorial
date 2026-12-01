@@ -5,7 +5,6 @@
   const store = {get(k, d) { try { return JSON.parse(sessionStorage.getItem('chat-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { sessionStorage.setItem('chat-' + k, JSON.stringify(v)); } catch {} }};
   let items = store.get('items', []), busy = false, requestId = crypto.randomUUID(), sentLead = '', round = 0;
   const opening = [['Le prix d’un site', 'Combien coûte un site web ?'], ['Les formations', 'Quelles formations propose Dylan ?'], ['Qui est Dylan ?', 'Qui est Dylan ?'], ['Comment ça se passe ?', 'Comment se passe un projet avec Dylan ?']];
-  const followUp = {offer: [['Demander un devis', '@contact/'], ['Combien de temps faut-il ?', 'Combien de temps faut-il ?'], ['Comment ça se passe ?', 'Comment se passe un projet avec Dylan ?']], person: [['Ses réalisations', 'Quels sites Dylan a-t-il réalisés ?'], ['Ses distinctions', 'Quels concours Dylan a-t-il gagnés ?'], ['Les services', 'Quels services propose Dylan ?']]};
   const time = at => new Date(at).toLocaleTimeString(window.portfolioLang === 'en' ? 'en-GB' : 'fr-FR', {hour: '2-digit', minute: '2-digit'});
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const end = () => { log.scrollTop = log.scrollHeight; };
@@ -18,7 +17,8 @@
     log.append(box); end();
   }
   const add = m => { m.at = Date.now(); items.push(m); if (items.length > 60) items = items.slice(-60); store.set('items', items); bubble(m, true); };
-  function suggest(list) { tips.replaceChildren(...list.map(([label, q]) => { const b = el('button', '', t(label)); b.type = 'button'; b.addEventListener('click', () => q.startsWith('@') ? location.assign(root + q.slice(1) || './') : ask(t(q))); return b; })); end(); }
+  // Suggestions appear with the first message only, then leave the conversation alone.
+  function suggest(list) { tips.replaceChildren(...list.map(([label, q]) => { const b = el('button', '', t(label)); b.type = 'button'; b.addEventListener('click', () => ask(t(q))); return b; })); end(); }
   function draw() {
     log.replaceChildren(); bubble({role: 'assistant', key: 'Bonjour, je suis l’assistant de Dylan, une IA. Posez-moi vos questions sur ses services, ses prix, ses projets ou son parcours.', at: items[0]?.at || Date.now()});
     items.forEach(m => bubble(m)); items.length ? tips.replaceChildren() : suggest(opening);
@@ -34,7 +34,6 @@
       const data = await window.portfolioApi({action: 'chat', question, history});
       if (mine !== round) return; typing.remove();
       add({role: 'assistant', text: data.answer, links: (data.sources || []).slice(0, 2).map(link)});
-      const ids = (data.sources || []).map(s => s.id); suggest(ids.some(i => /offer|services|method/.test(i)) ? followUp.offer : followUp.person);
     } catch (e) {
       if (mine !== round) return; typing.remove();
       add({role: 'assistant', key: e.status === 429 ? 'Beaucoup de questions arrivent en ce moment. Réessayez dans quelques minutes ou laissez un message à Dylan.' : 'Je n’arrive pas à répondre pour l’instant. Réessayez ou laissez un message à Dylan.', retry: question});

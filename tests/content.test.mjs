@@ -47,3 +47,4 @@ test('search engines: short unique titles, full descriptions, one language, vali
  assert.ok(existsSync('docs/site.webmanifest'));assert.match(readFileSync('docs/sitemap.xml','utf8'),/<lastmod>\d{4}-\d\d-\d\d</);});
 test('smooth scroll runs on Lenis alone',()=>{const m=readFileSync('motion.js','utf8');assert.match(m,/new Lenis/);assert.doesNotMatch(m,/ScrollSmoother|clipPath: 'inset\(0 0 100%/);for(const p of pages){assert.ok(html(p).includes('lenis.min.js'));assert.doesNotMatch(html(p),/ScrollSmoother|smooth-wrapper/);}});
 test('responsive images point to real files',()=>{for(const p of pages)for(const [,s] of html(p).matchAll(/srcset="([^"]+)"/g))for(const u of s.split(', '))assert.ok(existsSync(join('docs',dirname(file(p)),u.split(' ')[0])),u);});
+test('chat suggestions appear only with the first message',()=>{const j=readFileSync('chat.js','utf8');assert.equal((j.match(/suggest\(/g)||[]).length,2);assert.equal(j,readFileSync('docs/chat.js','utf8'));});
