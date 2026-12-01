@@ -2,7 +2,7 @@
 
 [Voir le portfolio](https://dylanmickael.github.io/portfolio-editorial/) · [Version anglaise](https://dylanmickael.github.io/portfolio-editorial/?lang=en)
 
-Landing page personnelle en français et anglais, modes clair et sombre, photo fournie par Dylan, sites MIEL/JK Glow/Gazela, mémoire et captures ADES, parcours et distinctions. Quatre accompagnements : présence en ligne, digitalisation, automatisation/IA, formation en entreprise.
+Site de 16 pages en français et anglais, modes clair et sombre : accueil, services et cinq pages de service (dont la formation), réalisations et quatre études, à propos, questions, contact. Assistant en messagerie, prix de départ affichés.
 
 ## Développer le site
 
@@ -14,10 +14,9 @@ python3 -m http.server --directory dist 4173
 
 Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dictionnaire anglais et copie le site dans `dist/` et `docs/`. GitHub Pages publie `main`, dossier `/docs`.
 
-- `index.html`, `styles.css` : contenu et composition.
-- `locale.js`, `locales/en.json` : changement de langue, métadonnées, libellés et préférences locales. `translations.js` est généré au build.
-- `script.js` : mouvements GSAP et les deux facettes de l’accueil.
-- `features.js` : assistant et demande de projet en trois étapes.
+- `src/services.mjs` : contenu des services, des réalisations, de la méthode et des questions. `scripts/pages.mjs` : les pages. `src/layout.html` : en-tête, messagerie, pied de page. Ne pas modifier `dist/` ni `docs/`, ils sont générés.
+- `locale.js`, `locales/en.json` : langue, thème et traductions. `translations.js` est généré au build.
+- `features.js` : prix affichés et demande en trois étapes. `chat.js` : messagerie. `motion.js`, `points.js` : animations.
 - `public-config.js` : adresse publique de l’API, sans clé privée.
 - [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [recherche](research/PARCOURS.md) : direction, provenance et preuves.
 
@@ -31,9 +30,9 @@ Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dic
 
 ```sh
 npm run build && npm test
-supabase db push --linked                 # migration 202611300002, nouveaux choix de budget
-supabase functions deploy portfolio-api   # budgets et prix de la nouvelle grille
-git add -A && git commit -m "feat: business layer" && git push origin main
+supabase db push --linked                                # seulement si une migration est en attente
+supabase functions deploy portfolio-api --no-verify-jwt  # assistant, base de connaissances, notification
+git add -A && git commit && git push origin main
 ```
 
 Publier la page avant la fonction ferait perdre le budget choisi et laisserait l'assistant citer les anciens prix.
@@ -42,11 +41,18 @@ Publier la page avant la fonction ferait perdre le budget choisi et laisserait l
 
 Projet `portfolio-dylan`, référence `ubocmvvgozuzmigwjoga`, région Paris.
 
-[Demandes reçues — Table Editor](https://supabase.com/dashboard/project/ubocmvvgozuzmigwjoga/editor) : ouvrir `project_enquiries`. Les colonnes `status` permettent de suivre `new`, `contacted`, `closed`. Les demandes ne déclenchent pas d’e-mail automatique ; elles sont consultables dans le tableau de bord privé.
+[Demandes reçues — Table Editor](https://supabase.com/dashboard/project/ubocmvvgozuzmigwjoga/editor) : ouvrir `project_enquiries`. Les colonnes `status` permettent de suivre `new`, `contacted`, `closed`. Elles sont consultables dans le tableau de bord privé.
+
+### Recevoir un e-mail à chaque demande (gratuit)
+
+`notify.ts` envoie un e-mail par [Resend](https://resend.com) (offre gratuite). Tant que les deux secrets ci-dessous manquent, aucun e-mail ne part et les demandes sont enregistrées normalement. L’e-mail contient le service, le budget, la langue et un lien : ni nom, ni adresse, ni message du visiteur.
+
+1. Créer un compte Resend avec l’adresse qui doit recevoir les e-mails (sans domaine vérifié, Resend n’écrit qu’à cette adresse), puis une clé API « Sending access ».
+2. Dans [les secrets de la fonction](https://supabase.com/dashboard/project/ubocmvvgozuzmigwjoga/functions/secrets), ajouter `RESEND_API_KEY` et `NOTIFY_EMAIL`. Aucun redéploiement.
 
 [Edge Function](https://supabase.com/dashboard/project/ubocmvvgozuzmigwjoga/functions/portfolio-api) : actions `chat` et `enquiry`. La clé Groq est un secret Supabase et ne fait pas partie du build public. Aucun compte visiteur n’est nécessaire.
 
-L’assistant récupère jusqu’à trois passages dans `knowledge/*.md`, en français ou anglais, puis fait générer une réponse par Groq. La recherche est lexicale, adaptée à cette petite base, avec normalisation des accents et des pluriels ; elle n’utilise pas d’embeddings. Les réponses montrent les sources. Les questions sans passage pertinent reçoivent une réponse explicite sans appel au modèle. L’assistant ne peut pas accéder à ADES ou exécuter des actions.
+L’assistant (`assistant.ts`) tient compte des quatre derniers messages, refuse tout montant absent de ses sources et récupère jusqu’à quatre passages dans `knowledge/*.md`, en français ou anglais, puis fait générer une réponse par Groq. La recherche est lexicale, adaptée à cette petite base, avec normalisation des accents et des pluriels ; elle n’utilise pas d’embeddings. Les réponses montrent les sources. Les questions sans passage pertinent reçoivent une réponse explicite sans appel au modèle. L’assistant ne peut pas accéder à ADES ou exécuter des actions.
 
 Les demandes sont validées côté serveur et enregistrées dans une table protégée par RLS, sans droits publics. Une clé d’idempotence évite les doublons en cas de nouvelle tentative. Les conversations ne sont pas enregistrées dans la base du portfolio.
 

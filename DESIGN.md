@@ -1,8 +1,8 @@
-# Direction, 30 novembre 2026 (remplace toutes les précédentes)
+# Direction, 1er décembre 2026 (remplace toutes les précédentes)
 
-Signature : un nuage de points dessine le portrait de Dylan, puis chaque réponse qu'il construit (site, application, automatisation, formation). Rejetés par Dylan : « Du code. De la voix. », l'absence d'animation, une page non structurée, des prix trop élevés.
+Demandes de Dylan : style éditorial, aucun arrondi, pas de bleu, site de plusieurs pages, messagerie. Conservé de la version précédente : portrait en points, galerie épinglée, promesse mot à mot, tracé de la méthode. Rejetés : « Du code. De la voix. », l'absence d'animation, une page non structurée, des prix trop élevés.
 
-- Couleurs : blanc, brume #eef1ff, encre #0c1a4b, cobalt #1f3bff, vanille #ffd166. Thème sombre bleu nuit.
-- Typographie : TikTok Sans seule, titres en 600 très serrés.
-- Structure : promesse, preuves, services et prix en onglets, réalisations, méthode, formation, à propos, questions, contact. Chatbot flottant partout.
-- Mouvement : ouverture par lignes masquées, points WebGL, défilement fluide, bandeau réactif, galerie horizontale épinglée, tracé de la méthode, boutons magnétiques, aperçus au survol. Mouvement réduit : tout est visible et immobile.
+- Couleurs : blanc, encre #12211a, vert profond #0f4a35, vanille #f6c945, brume #eef2ec. Thème sombre vert nuit. Un test refuse tout bleu et tout border-radius.
+- Typographie : Bodoni Moda pour les titres (taille optique réglée pour rester lisible), TikTok Sans pour la lecture.
+- Composition : filets et colonnes plutôt que des cartes, titres larges, textes courts, grandes images.
+- Mouvement : titres par lignes masquées, listes qui se déplient, images découvertes, transitions entre pages. Mouvement réduit : tout est visible et immobile.

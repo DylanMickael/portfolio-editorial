@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+// Deno resolves ./retrieval.ts as is, so does Node with type stripping.
+const a=await import('../supabase/functions/portfolio-api/assistant.ts');
+const {notification}=await import('../supabase/functions/portfolio-api/notify.ts');
+const docs=JSON.parse(readFileSync(new URL('../supabase/functions/portfolio-api/knowledge.json',import.meta.url)));
+const top=(q,l='fr',h=[])=>a.passagesFor(q,h,docs,l).map(d=>d.id);
+for(const [q,l,id] of [['Combien coûte un site web ?','fr','offer-website'],['Combien coute un site ?','fr','offer-website'],['Vous faites des applications de gestion de stock ?','fr','offer-application'],['Pouvez-vous automatiser mes rapports ?','fr','offer-automation'],['Quelles formations proposez-vous ?','fr','offer-training'],['C’est quoi l’accompagnement ?','fr','offer-advisory'],['Combien de temps pour livrer ?','fr','method'],['À qui appartient le code ?','fr','method'],['Comment vous contacter ?','fr','contact'],['Quel est votre numéro WhatsApp ?','fr','contact'],['Qui est Dylan ?','fr','profile'],['Quels concours Dylan a-t-il gagnés ?','fr','awards'],['Quels sites Dylan a-t-il réalisés ?','fr','websites'],['Parle-moi d’ADES','fr','ades'],['Il fait du slam ?','fr','voice'],['Quels services propose Dylan ?','fr','services'],['How much is a website?','en','offer-website'],['Do you build business software?','en','offer-application'],['How many people per workshop?','en','offer-training'],['How long does it take?','en','method'],['Who is Dylan?','en','profile'],['How can I reach Dylan?','en','contact']])
+ test(`passages [${l}] ${q}`,()=>assert.ok(top(q,l).includes(id),top(q,l).join()));
+test('a short follow-up keeps the subject',()=>assert.ok(top('et pour une journée ?','fr',[{role:'user',content:'Combien coûte une formation ?'}]).includes('offer-training')));
+test('small talk is answered without the model',()=>{for(const q of ['Bonjour','bonjour !','Salama','Merci beaucoup','hello','Tu es un robot ?'])assert.ok(a.smallTalk(q,'fr'),q);for(const q of ['Bonjour, combien coûte un site ?','Merci, et les délais ?'])assert.equal(a.smallTalk(q,'fr'),null,q);});
+test('history is bounded and typed',()=>{assert.deepEqual(a.turns('x'),[]);assert.deepEqual(a.turns([{role:'system',content:'x'},{role:'user',content:5}]),[]);assert.equal(a.turns(Array(9).fill({role:'user',content:'y'.repeat(900)})).length,4);assert.equal(a.turns([{role:'user',content:'y'.repeat(900)}])[0].content.length,600);});
+test('answers lose Markdown and citation marks',()=>assert.equal(a.clean('**Site** [1]\n- un\n- deux【1†x】'),'Site\n• un\n• deux'));
+const p=docs.filter(d=>d.id==='offer-website');
+test('a price from the base passes, an invented one does not',()=>{
+ for(const s of ['À partir de 699 000 Ar.','À partir de 699 000 Ar','From MGA 1,200,000','2 millions d’ariary','Jusqu’à 5 pages','environ 12 pages en 2026'])assert.ok(a.pricesAreSourced(s,p,s.includes('MGA')?'en':'fr',''),s);
+ for(const s of ['500 000 Ar','À partir de 650 000 Ar','1,5 million d’ariary','environ 150 €','MGA 899,000'])assert.ok(!a.pricesAreSourced(s,p,'fr',''),s);
+ assert.ok(a.pricesAreSourced('Avec 500 000 Ar, c’est moins que le prix de départ.',p,'fr','J’ai 500 000 Ar'));});
+test('the source line is removed and checked',()=>{assert.deepEqual(a.split('À partir de 699 000 Ar.\n#offer-website',p),{answer:'À partir de 699 000 Ar.',used:p});assert.deepEqual(a.split('Non publié.\n#none',p),{answer:'Non publié.',used:[]});assert.deepEqual(a.split('Oui. #inventé',p).used,[]);assert.deepEqual(a.split('Oui.',p).used,p);});
+test('links are the public pages, titled in the visitor’s language',()=>{const s=a.sourcesOf(p,'en');assert.equal(s[0].title,'Website');assert.match(s[0].url,/services\/site-web\/$/);});
+test('the notification carries no personal detail',()=>{const m=JSON.stringify(notification({name:'Rasoa',email:'rasoa@example.com',brief:'secret',phone:'034',service:'digital',budget:'1m-2m',locale:'fr'},'id-1','ref'));assert.match(m,/Application métier/);assert.match(m,/De 1 à 2 M Ar/);assert.doesNotMatch(m,/Rasoa|example|secret|034/);});
+test('the notification is off without secrets, sent once with them, retried only when useful',async()=>{
+ const {notify}=await import('../supabase/functions/portfolio-api/notify.ts');const env={SUPABASE_URL:'https://ref.supabase.co'};const calls=[];let statuses=[200];const real=globalThis.fetch,log=console.error;
+ globalThis.Deno={env:{get:k=>env[k]}};globalThis.fetch=async(u,o)=>{calls.push([u,o]);return {ok:statuses[0]===200,status:statuses.length>1?statuses.shift():statuses[0]}};console.error=()=>{};
+ try{const e={service:'training',budget:'',locale:'fr'};
+  assert.equal(await notify(e,'a'),false);assert.equal(calls.length,0);
+  env.RESEND_API_KEY='k';env.NOTIFY_EMAIL='owner@example.com';
+  assert.equal(await notify(e,'a'),true);assert.equal(calls.length,1);assert.equal(calls[0][0],'https://api.resend.com/emails');const b=JSON.parse(calls[0][1].body);assert.deepEqual(b.to,['owner@example.com']);assert.match(b.text,/project\/ref\/editor/);assert.equal(calls[0][1].headers['Idempotency-Key'],'enquiry-a');
+  calls.length=0;statuses=[403];assert.equal(await notify(e,'b'),false);assert.equal(calls.length,1);
+  calls.length=0;statuses=[500];assert.equal(await notify(e,'c'),false);assert.equal(calls.length,2);
+ }finally{globalThis.fetch=real;console.error=log;delete globalThis.Deno;}
+});

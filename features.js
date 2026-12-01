@@ -5,16 +5,19 @@
   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,locale:window.portfolioLang}),signal:AbortSignal.timeout(30000)});
   const data=await r.json();if(!r.ok){const error=new Error(data.error||'request_failed');error.status=r.status;throw error;}return data;
  }
- const form=document.querySelector('.project-wizard');
- const panels=[...form.querySelectorAll('.wizard-step')];
- const next=form.querySelector('.wizard-next'),back=form.querySelector('.wizard-back'),submit=form.querySelector('.wizard-submit'),error=form.querySelector('.wizard-error');
+ window.portfolioApi=api;
  const pricing=window.PORTFOLIO_PRICING;
- const packNames={presence:['Essentiel','Complet','Sur mesure'],digital:['Un processus','Un service','Plusieurs services'],automation:['Une tâche','Un flux complet','Agents IA'],training:['Deux heures','Une demi-journée','Une journée'],advisory:['Diagnostic','Un mois','Trois mois']};
- let estimate='';
  const money=v=>window.formatPrice(v,window.portfolioLang,'MGA',pricing.rate);
  function renderPrices(){document.querySelectorAll('[data-price]').forEach(el=>{const [k,i]=el.dataset.price.split(':');el.textContent=money(pricing.services[k].packs[i]);});}
+ document.addEventListener('portfolio:language',renderPrices);renderPrices();
+ const form=document.querySelector('.project-wizard');
+ if(!form)return;
+ const panels=[...form.querySelectorAll('.wizard-step')];
+ const next=form.querySelector('.wizard-next'),back=form.querySelector('.wizard-back'),submit=form.querySelector('.wizard-submit'),error=form.querySelector('.wizard-error');
+ const packNames=window.PORTFOLIO_PACKS;
+ let estimate='';
  function renderEstimateNote(){const p=document.querySelector('.wizard-estimate');p.hidden=!estimate;if(estimate){const [s,i]=estimate.split(':');p.textContent=t('Votre choix :')+' '+t(packNames[s][i])+', '+t('à partir de')+' '+money(pricing.services[s].packs[i]);}}
- document.addEventListener('portfolio:language',()=>{renderPrices();renderEstimateNote();});
+ document.addEventListener('portfolio:language',renderEstimateNote);
  const stepNames=['Votre besoin','Le contexte','Vos coordonnées'];let step=0,requestId=crypto.randomUUID(),pending=false,lastPayload=null;
  function showStep(value,focus=false){
   step=value;panels.forEach((panel,i)=>panel.hidden=i!==step);back.hidden=step===0;next.hidden=step===2;submit.hidden=step!==2;
@@ -33,10 +36,8 @@
   estimate=pack===undefined?'':service+':'+pack;
   form.querySelector(`[name=service][value=${service}]`).checked=true;renderEstimateNote();
   form.querySelector('.wizard-success').hidden=true;form.querySelector('.wizard-actions').hidden=false;form.querySelector('.wizard-progress').hidden=false;
-  showStep(1);window.scrollToTarget('#contact',70);
-  form.querySelector('#project-brief').focus({preventScroll:true});
+  showStep(1);
  }
- document.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>start(button.dataset.service,button.dataset.pack)));
  form.addEventListener('change',e=>{if(e.target.name==='service'&&estimate&&estimate.split(':')[0]!==e.target.value){estimate='';renderEstimateNote();}});
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(step<2){if(valid())showStep(step+1,true);return;}if(pending||!valid())return;
@@ -45,35 +46,14 @@
    const data=await api({action:'enquiry',requestId,...payload});
    if(!data.ok)throw Error('not_saved');
    panels.forEach(p=>p.hidden=true);form.querySelector('.wizard-actions').hidden=true;form.querySelector('.wizard-progress').hidden=true;
-   const success=form.querySelector('.wizard-success');success.hidden=false;success.querySelector('h3').tabIndex=-1;success.querySelector('h3').focus();
+   const success=form.querySelector('.wizard-success');success.hidden=false;success.querySelector('h2').tabIndex=-1;success.querySelector('h2').focus();
   }catch(e){error.textContent=t(e.status===429?'Trop de demandes rapprochées. Réessayez dans quelques minutes.':'Votre demande n’a pas pu être enregistrée. Réessayez ou écrivez-moi par e-mail.');error.hidden=false;}
   finally{pending=false;submit.disabled=false;submit.removeAttribute('aria-busy');submit.firstChild.textContent=t('Envoyer ma demande');}
  });
  form.querySelector('.wizard-reset').addEventListener('click',()=>{form.reset();estimate='';renderEstimateNote();requestId=crypto.randomUUID();lastPayload=null;form.querySelector('.wizard-success').hidden=true;form.querySelector('.wizard-actions').hidden=false;form.querySelector('.wizard-progress').hidden=false;showStep(0,true)});
  document.addEventListener('portfolio:language',()=>{form.querySelector('.wizard-step-label').textContent=t(stepNames[step]);});
- renderPrices();showStep(0);
- const chatForm=document.querySelector('.chat-form'),input=document.querySelector('#chat-question'),log=document.querySelector('.chat-messages');let busy=false;
- function message(role,text){
-  const box=document.createElement('div');box.className='chat-message '+role;
-  const label=document.createElement('span');label.className='chat-role';label.textContent=role==='user'?t('Votre question'):t('Réponse de l’assistant');
-  const p=document.createElement('p');p.textContent=text.replace(/\*\*/g,'');box.append(label,p);log.append(box);log.scrollTop=log.scrollHeight;return box;
- }
- async function ask(question){
-  if(busy||!question.trim())return;busy=true;chatForm.querySelector('button').disabled=true;
-  const welcome=log.querySelector('.chat-welcome');if(welcome)welcome.remove();
-  message('user',question);const waiting=message('assistant',t('Recherche dans les sources…'));input.value='';
-  try{
-   const data=await api({action:'chat',question});waiting.querySelector('p').textContent=data.answer.replace(/\*\*/g,'');
-   if(data.sources?.length){const sources=document.createElement('div');sources.className='chat-sources';const title=document.createElement('span');title.textContent=t('Sources');sources.append(title);data.sources.forEach((source,i)=>{const a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=`[${i+1}] ${source.title}`;sources.append(a)});waiting.append(sources);}
-  }catch(e){waiting.querySelector('p').textContent=t(e.status===429?'Trop de demandes rapprochées. Réessayez dans quelques minutes.':'L’assistant est momentanément indisponible. Vous pouvez réessayer ou consulter les sources.');input.value=question;}
-  finally{busy=false;chatForm.querySelector('button').disabled=false;log.scrollTop=log.scrollHeight;}
- }
- chatForm.addEventListener('submit',e=>{e.preventDefault();if(chatForm.reportValidity())ask(input.value.trim())});
- document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>ask(t(button.dataset.question))));
- // The assistant stays one click away on the whole page.
- const launcher=document.querySelector('.chat-launcher'),panel=document.querySelector('.chat-panel');
- const setChat=open=>{panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));launcher.classList.toggle('open',open);if(open)input.focus({preventScroll:true});else launcher.focus({preventScroll:true});};
- launcher.addEventListener('click',()=>setChat(panel.hidden));
- document.querySelector('.chat-close').addEventListener('click',()=>setChat(false));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setChat(false);});
+ showStep(0);
+ // A service page opens the form on its own service and pack.
+ const query=new URLSearchParams(location.search),asked=query.get('service'),pack=query.get('pack');
+ if(Object.hasOwn(packNames,asked||''))start(asked,/^[0-2]$/.test(pack||'')?pack:undefined);
 })();

@@ -1,0 +1,7 @@
+# Méthode et devis / Method and quote
+
+## fr
+Méthode en quatre étapes : un premier échange gratuit, une proposition écrite d’une page (ce qui sera fait, le prix, le calendrier), une construction par étapes que le client voit et teste, puis la mise en service, la formation de l’équipe et la remise des accès. Rien ne démarre sans accord écrit. Les délais dépendent de la formule et de la vitesse des validations ; les dates sont écrites dans le devis, aucune durée standard n’est publiée. Le client est propriétaire de ce qui est livré : accès, contenus et code lui sont remis. Un cahier des charges n’est pas nécessaire. Dylan travaille à distance partout ; un déplacement hors d’Antananarivo se prévoit dans le devis. Les modes de paiement, acomptes, garanties et contrats de maintenance ne sont pas publiés : ils se fixent dans le devis.
+
+## en
+A four-step method: a free first conversation, a one-page written proposal (what will be done, the price, the schedule), a build in stages the client sees and tests, then launch, team training and handover of access. Nothing starts without written approval. Timing depends on the pack and on how quickly things are approved; dates are written in the quote and no standard duration is published. The client owns what is delivered: access, content and code are handed over. No specification is needed. Dylan works remotely anywhere; travel outside Antananarivo is planned in the quote. Payment methods, deposits, warranties and maintenance contracts are not published: they are set in the quote.
