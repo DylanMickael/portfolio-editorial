@@ -1,6 +1,6 @@
-// Small drawings and photographs made of points, in the hand of the opening portrait. 2D canvas, drawn once on reveal, idle afterwards.
+// Small drawings made of points, in the hand of the opening portrait. 2D canvas, drawn once on reveal, idle afterwards.
 (() => {
-  const canvases = [...document.querySelectorAll('canvas[data-motif], canvas[data-photo]')];
+  const canvases = [...document.querySelectorAll('canvas[data-motif]')];
   if (!canvases.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 72;
   const line = (c, w, ...p) => { c.lineWidth = w; c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); };
@@ -18,7 +18,6 @@
   };
   const sample = (w, h, paint, cut) => { const o = document.createElement('canvas'); o.width = w; o.height = h; const c = o.getContext('2d', {willReadFrequently: true}); c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = c.strokeStyle = '#000'; c.lineWidth = 3; paint(c); const d = c.getImageData(0, 0, w, h).data, out = []; for (let i = 0; i < w * h; i++) { const v = 1 - (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) / 255; if (v > cut) out.push([(i % w + .5) / w, (Math.floor(i / w) + .5) / h, v]); } return out.sort((a, b) => (a[0] * 127.1 + a[1] * 311.7) * 43.7 % 1 - (b[0] * 127.1 + b[1] * 311.7) * 43.7 % 1); };
   const motifs = {}, cells = name => motifs[name] ||= sample(N, N, draw[name], .4);
-  const photo = (el, img) => { const [x, y, w, h] = (el.dataset.crop || '0,0,1,1').split(',').map(Number), W = innerWidth < 700 ? 74 : 112, r = el.clientHeight / el.clientWidth, H = Math.round(W * r), sw = img.naturalWidth * w, sh = img.naturalHeight * h, k = Math.min(sw, sh / r), cw = k, ch = k * r; return sample(W, H, c => { c.filter = 'contrast(1.25)'; c.drawImage(img, img.naturalWidth * x + (sw - cw) / 2, img.naturalHeight * y + (sh - ch) / 2, cw, ch, 0, 0, W, H); }, .12); };
 
   canvases.forEach(el => {
     const g = el.getContext('2d'); let from = null, to = null, p = 0, start = 0, raf = 0, mouse = null, ready = false, visible = false, unit = 1;
@@ -39,7 +38,7 @@
     };
     const frame = now => { p = Math.min(1, (now - start) / 1300); paint(); raf = p < 1 || mouse ? requestAnimationFrame(frame) : 0; };
     const play = next => { from = to; to = next; if (still || !visible) { p = 1; from = null; paint(); return; } p = 0; start = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
-    const first = () => { if (ready || !size()) return; ready = true; if (el.dataset.photo !== undefined) { const img = el.parentElement.querySelector('img'); img.decode().then(() => { unit = .5 / (innerWidth < 700 ? 74 : 112) * Math.max(1, el.clientWidth / el.clientHeight); play(photo(el, img)); el.parentElement.classList.add('in-points'); }).catch(() => {}); } else { unit = .5 / N * .94; play(cells(el.dataset.motif)); } };
+    const first = () => { if (ready || !size()) return; ready = true; { unit = .5 / N * .94; play(cells(el.dataset.motif)); } };
     el.morph = name => { if (el.dataset.motif === name) return; el.dataset.motif = name; if (ready) play(cells(name)); };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { first(); if (p < 1 && ready && to) { if (!raf && !still) raf = requestAnimationFrame(frame); } else paint(); } else { cancelAnimationFrame(raf); raf = 0; mouse = null; } }, {threshold: .12}).observe(el);
     new ResizeObserver(() => { if (ready) paint(); }).observe(el);
