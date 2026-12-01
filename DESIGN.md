@@ -4,5 +4,6 @@ Demandes de Dylan : style éditorial, aucun arrondi, site de plusieurs pages, me
 
 - Couleurs : papier #f2efe8, encre #15130f, sable #eae5da, un seul accent vermillon #ff4a12 (ouverture, appel final, contact, survols). Texte orange foncé #b93000 pour le contraste. Un test verrouille palette, polices et absence d'arrondi.
 - Typographie : Archivo 700 serrée pour les titres, Host Grotesk pour la lecture. Polices libres (OFL).
+- Filets : 0,5 px, ton adouci. Messagerie : un D en points, jamais une photo. Noms des services en orange sur l’accueil.
 - Composition : filets et colonnes plutôt que des cartes, titres larges, textes courts, grandes images.
 - Mouvement : titres par lignes masquées, listes qui se déplient, images découvertes, transitions entre pages. Mouvement réduit : tout est visible et immobile.
