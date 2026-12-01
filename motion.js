@@ -4,7 +4,7 @@
   const header = $('.site-header'), toggle = $('.menu-toggle'), motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Menu
-  const setMenu = open => { header.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.textContent = window.t(open ? 'Fermer' : 'Menu'); };
+  const setMenu = open => { header.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', window.t(open ? 'Fermer le menu' : 'Ouvrir le menu')); };
   toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && header.classList.contains('open')) { setMenu(false); toggle.focus(); } });
   document.addEventListener('portfolio:language', () => setMenu(header.classList.contains('open')));

@@ -23,7 +23,9 @@ test('every internal link, image and script of every page exists',()=>{
  }});
 test('every page has one h1, its own title, description and canonical address',()=>{
  const seen=new Set();for(const p of pages){const h=html(p);assert.equal((h.match(/<h1\b/g)||[]).length,1,p.path);assert.ok(!seen.has(p.title));seen.add(p.title);assert.ok(p.description.length>20);if(p.path!=='404.html')assert.ok(h.includes(`rel="canonical" href="https://dylanmickael.github.io/portfolio-editorial/${p.path}"`));}});
-test('no rounded corner and no blue',()=>{const css=readFileSync('site.css','utf8');assert.deepEqual([...css.matchAll(/border-radius:([^;}]+)/g)].map(m=>m[1]).filter(v=>v!=='0'),[]);
- for(const f of ['site.css','src/layout.html','scripts/pages.mjs','points.js','favicon.svg'])for(const [,h] of readFileSync(f,'utf8').matchAll(/#([0-9a-f]{6})\b/gi)){const [r,g,b]=h.match(/../g).map(x=>parseInt(x,16));assert.ok(!(b>r+20&&b>g+12),`${f} #${h}`);}});
+test('no rounded corner, one family and the cobalt palette',()=>{const css=readFileSync('site.css','utf8');assert.deepEqual([...css.matchAll(/border-radius:([^;}]+)/g)].map(m=>m[1]).filter(v=>v!=='0'),[]);
+ assert.deepEqual([...css.matchAll(/@font-face\{font-family:(\w+)/g)].map(m=>m[1]),['TikTok']);assert.match(css,/--link:#1f3bff;--vanilla:#ffd166/);
+ for(const f of ['site.css','src/layout.html','scripts/pages.mjs','points.js','favicon.svg'])assert.doesNotMatch(readFileSync(f,'utf8'),/bodoni|serif\)|#0f4a35|#12211a|#f6c945/i,f);});
+test('the menu button is an icon with a name',()=>{for(const p of pages)assert.match(html(p),/<button class="menu-toggle"[^>]*aria-label="Ouvrir le menu"><svg[\s\S]*?<\/svg><\/button>/);});
 test('the assistant base carries the prices of pricing.json',()=>{const d=base.find(d=>d.id==='services');for(const s of Object.values(pricing.services))for(const v of s.packs)assert.ok(d.fr.includes(formatPrice(v,'fr')))});
 test('every page cited by the assistant exists',()=>{for(const d of base){const path=d.url.match(/portfolio-editorial\/(.*)$/)?.[1];assert.ok(path===undefined||pages.some(p=>p.path===path),d.id+' '+d.url);}});
