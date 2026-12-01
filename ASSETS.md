@@ -7,7 +7,7 @@
 - `news2.webp` : photographie de la soutenance de licence du 17 janvier 2025, ancien portfolio, `/assets/img/news/news2.jfif`.
 - `project2.webp` : aperçu de Haj’aina provenant de l’ancien portfolio de Dylan.
 - `lova.webp` : capture de la présentation publique https://dylanmickael.github.io/lova-devfest-2026/.
-- `tiktok-sans.woff2` : police TikTok Sans depuis le dépôt public LOVA, `presentation/src/assets/fonts/`. Licence OFL incluse dans `OFL-tiktoksans.txt`.
+- `archivo.woff2` (titres) et `host-grotesk.woff2` (texte) : polices variables de Google Fonts, distribuées par Fontsource. Licences OFL dans `OFL-archivo.txt` et `OFL-hostgrotesk.txt`.
 
 Les images ont été converties en WebP. Aucun visuel de projet ni portrait n’a été généré par IA. Les autres aperçus conservés dans `assets/` sont des sources issues de l’ancien portfolio et ne sont pas inclus dans le build public.
 

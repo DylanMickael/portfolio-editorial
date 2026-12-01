@@ -26,7 +26,7 @@
   const light=value==='light';themeButton.setAttribute('aria-pressed',String(light));
   themeButton.setAttribute('aria-label',window.t(light?'Passer en mode sombre':'Passer en mode clair'));
   themeButton.querySelector('span').textContent=window.t(light?'Sombre':'Clair');
-  document.querySelector('meta[name="theme-color"]').content=light?'#ffffff':'#081027';
+  document.querySelector('meta[name="theme-color"]').content=light?'#f2efe8':'#14120f';
  }
  window.setPortfolioLanguage=lang=>{
   window.portfolioLang=lang;document.documentElement.lang=lang;save('portfolio-language',lang);

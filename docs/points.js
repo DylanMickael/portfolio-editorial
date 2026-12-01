@@ -31,7 +31,7 @@
   const layout = cells => { const out = new Float32Array(COUNT * 3), order = cells.map((x, i) => [Math.sin(i * 127.1) * 43758.5 % 1, x]).sort((x, y) => x[0] - y[0]).map(x => x[1]); for (let i = 0; i < COUNT; i++) { const q = order[i % order.length]; const extra = i >= order.length; out.set([q[0], q[1], extra ? 0 : q[2]], i * 3); } return out; };
   let shapes, at = 0, from = 0, p = 1, spread = 0, mouse = [-9, -9], target = [-9, -9], running = false, last = 0, size = 0, timer;
   const color = (name, alt) => { const m = (getComputedStyle(document.documentElement).getPropertyValue(name).trim() || alt).match(/[\da-f]{2}/gi); return m.slice(0, 3).map(x => parseInt(x, 16) / 255); };
-  const paintColors = () => { gl.uniform3fv(U.ink, color('--dots', '#0c1a4b')); gl.uniform3fv(U.hot, color('--hot', '#ffb000')); };
+  const paintColors = () => { gl.uniform3fv(U.ink, color('--dots', '#15130f')); gl.uniform3fv(U.hot, color('--hot', '#ff4a12')); };
   const resize = () => { const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = r.width * dpr; canvas.height = r.height * dpr; gl.viewport(0, 0, canvas.width, canvas.height); size = canvas.width / COLS * 1.28; };
   const say = () => { caption.textContent = scenes[at][0] ? window.t(scenes[at][0]) : ''; };
   const go = next => { from = at; at = next; fill('a', shapes[from], 3); fill('b', shapes[at], 3); p = 0; caption.classList.remove('on'); setTimeout(() => { say(); if (scenes[at][0]) caption.classList.add('on'); }, 650); };
