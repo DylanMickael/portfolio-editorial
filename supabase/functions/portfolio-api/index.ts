@@ -47,8 +47,14 @@ Deno.serve(async req=>{
   const question=b.question.trim(),talk=smallTalk(question,locale);if(talk)return reply(200,{answer:talk,sources:[]});
   const history=turns(b.history),passages=passagesFor(question,history,docs,locale);
   const apiKey=Deno.env.get('GROQ_API_KEY');if(!apiKey)return reply(503,{error:'assistant_unavailable'});
-  const response=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},body:JSON.stringify({model:Deno.env.get('GROQ_MODEL')||'openai/gpt-oss-20b',temperature:0.1,reasoning_effort:'low',max_completion_tokens:700,messages:[{role:'system',content:prompt(passages,locale)},...history,{role:'user',content:question}]}),signal:AbortSignal.timeout(20000)});
-  if(!response.ok)return reply(response.status===429?429:502,{error:response.status===429?'assistant_busy':'assistant_unavailable'});
+  // The larger model answers; the configured one takes over when it is busy or unavailable.
+  const fallback=Deno.env.get('GROQ_MODEL')||'openai/gpt-oss-20b',started=Date.now();let response:Response|undefined;
+  for(const model of [...new Set(['openai/gpt-oss-120b',fallback])]){
+   const left=22000-(Date.now()-started);if(left<3000)break;
+   try{response=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},body:JSON.stringify({model,temperature:0.1,reasoning_effort:'low',max_completion_tokens:700,messages:[{role:'system',content:prompt(passages,locale)},...history,{role:'user',content:question}]}),signal:AbortSignal.timeout(Math.min(left,14000))});}catch{response=undefined;}
+   if(response?.ok)break;console.error('model unavailable',model,response?.status);
+  }
+  if(!response?.ok)return reply(response?.status===429?429:502,{error:response?.status===429?'assistant_busy':'assistant_unavailable'});
   const raw=(await response.json()).choices?.[0]?.message?.content;
   if(typeof raw!=='string'||!raw.trim())return reply(502,{error:'assistant_unavailable'});
   const {answer,used}=split(raw,passages);if(!answer)return reply(502,{error:'assistant_unavailable'});

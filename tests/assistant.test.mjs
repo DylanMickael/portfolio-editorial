@@ -12,6 +12,7 @@ test('a short follow-up keeps the subject',()=>assert.ok(top('et pour une journ�
 test('small talk is answered without the model',()=>{for(const q of ['Bonjour','bonjour !','Salama','Merci beaucoup','hello','Tu es un robot ?'])assert.ok(a.smallTalk(q,'fr'),q);for(const q of ['Bonjour, combien coûte un site ?','Merci, et les délais ?'])assert.equal(a.smallTalk(q,'fr'),null,q);});
 test('history is bounded and typed',()=>{assert.deepEqual(a.turns('x'),[]);assert.deepEqual(a.turns([{role:'system',content:'x'},{role:'user',content:5}]),[]);assert.equal(a.turns(Array(9).fill({role:'user',content:'y'.repeat(900)})).length,4);assert.equal(a.turns([{role:'user',content:'y'.repeat(900)}])[0].content.length,600);});
 test('answers lose Markdown and citation marks',()=>assert.equal(a.clean('**Site** [1]\n- un\n- deux【1†x】'),'Site\n• un\n• deux'));
+test('Dylan is named instead of a pronoun',()=>{assert.equal(a.clean('Dylan est ingénieur. Il développe des sites. Il faut un devis.'),'Dylan est ingénieur. Dylan développe des sites. Il faut un devis.');assert.equal(a.clean('He also practises slam.'),'Dylan also practises slam.');});
 const p=docs.filter(d=>d.id==='offer-website');
 test('a price from the base passes, an invented one does not',()=>{
  for(const s of ['À partir de 699 000 Ar.','À partir de 699 000 Ar','From MGA 1,200,000','2 millions d’ariary','Jusqu’à 5 pages','environ 12 pages en 2026'])assert.ok(a.pricesAreSourced(s,p,s.includes('MGA')?'en':'fr',''),s);
