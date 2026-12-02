@@ -19,10 +19,10 @@
   "title": "Automatisation et IA à Madagascar | Dylan Rakotonarivo",
   "description": "Reliez vos outils, automatisez vos rapports et encadrez des agents IA, avec une personne qui valide. Trois formules, premier échange et devis gratuits."
  },
- "formation/": {
-  "title": "Formations IA, WordPress et pitch | Dylan Rakotonarivo",
-  "description": "Trois formations à Madagascar : site WordPress avec Claude, agents IA, pitch produit. Cours complet en PDF, séance en présentiel ou accompagnement."
- },
+   "formation/": {
+   "title": "Formations IA, site Claude et pitch | Dylan Rakotonarivo",
+   "description": "Trois formations à Madagascar : création de site avec Claude, IA agentique d’entreprise, pitch de produit. Cours complet en PDF, en présentiel ou accompagné."
+  },
  "services/accompagnement/": {
   "title": "Accompagnement numérique | Dylan Rakotonarivo",
   "description": "Un regard extérieur pour choisir quoi faire, dans quel ordre et avec quel budget. Diagnostic, suivi d’un mois ou de trois mois. Premier échange gratuit."
