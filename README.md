@@ -73,35 +73,36 @@ supabase functions deploy portfolio-api --no-verify-jwt --remote --yes
 
 Copier `.env.example` en `.env.local` pour une configuration locale, sans committer les secrets. Modèle configuré : `openai/gpt-oss-20b`, vérifié dans la liste des modèles accessibles au compte. Mettre à jour la base publique puis redéployer la fonction pour changer les réponses.
 
-## Héberger sur Vercel
+## Hébergement Cloudflare Pages
 
-**Migration Cloudflare en cours (2026-12-03)** : les nouveaux déploiements Vercel depuis
-Git sont désactivés dans `vercel.json`. La production existante reste le relais jusqu'à
-validation de Cloudflare sur le domaine final. Ne pas lancer de nouvelle publication
-Vercel avec les commandes historiques ci-dessous. État détaillé : [DEPLOYMENT.md](DEPLOYMENT.md).
+Le site est statique : Cloudflare Pages Free publie le projet `dylanrakotonarivo`, relié
+au dépôt `DylanMickael/portfolio-editorial`, branche `main`. Chaque push déclenche
+`npm run build && npm test`, puis publie `dist/` si les contrôles passent. Node est fixé
+par `NODE_VERSION=22` dans Cloudflare.
 
-Le site est statique : `npm run build` écrit `dist/`, sans serveur. `vercel.json` fixe la commande de build, le dossier de sortie, la redirection vers les URL avec barre finale et les en-têtes de sécurité (HSTS, `nosniff`, cache des médias).
-
-Projet Vercel `dylanrakotonarivo` (compte `mickaelrakotonarivo`), déployé depuis ce dépôt le 2026-12-03 : production sur https://dylanrakotonarivo.vercel.app, alias et domaine `dylanrakotonarivo.com` attachés au projet.
+- Production : https://dylanrakotonarivo.com/
+- Adresse Pages : https://dylanrakotonarivo.pages.dev/
+- `www` redirige en 301 vers le domaine principal, avec le chemin et les paramètres.
+- Le build génère `_headers` pour HSTS, `nosniff`, Referrer-Policy et le cache des assets.
+  Le fichier racine `404.html` conserve les vrais codes 404.
 
 ```sh
-npx vercel link --project dylanrakotonarivo   # une fois
-npx vercel deploy --prod --yes
+npm run build && npm test
+# Commit the intended source changes, then publish:
+git push origin main
 ```
 
-Le domaine est basculé sur Vercel depuis le 2026-12-03. Zone DNS chez Northwest, `workspace` restant sur le VPS :
+Le domaine reste enregistré chez Northwest ; la zone DNS est gérée chez Cloudflare
+(`porter.ns.cloudflare.com`, `sneh.ns.cloudflare.com`). Le mail reste chez Northwest.
+Le sous-domaine `workspace` reste en DNS only vers `51.21.22.96` : l'application et sa
+base ne sont pas hébergées sur Pages.
 
-| Nom | Type | Valeur |
-| --- | --- | --- |
-| `@` | A | `216.198.79.1` |
-| `www` | A | `216.198.79.1` |
-| `workspace` | A | `51.21.22.96` (inchangé) |
+L'assistant et le formulaire utilisent toujours Supabase (`public-config.js`), avec
+les mêmes origines autorisées. Aucun secret serveur n'est envoyé dans le build statique.
 
-Un `A` vers l’adresse anycast de Vercel suffit pour les deux noms ; le CNAME `cname.vercel-dns.com` reste une alternative équivalente pour `www`. Contrôle : `npx vercel domains verify dylanrakotonarivo.com`, certificat au besoin par `npx vercel certs issue dylanrakotonarivo.com`.
-
-Pour un déploiement automatique à chaque `git push`, connecter le dépôt GitHub dans les réglages du projet (l’import automatique ne se fait pas par la CLI).
-
-L’assistant et les demandes restent sur la fonction Supabase (`public-config.js`) : changer d’hébergeur ne change rien à l’API. Le workspace n’est pas concerné par Vercel (base libSQL sur volume, conteneurs navigateur).
+GitHub Pages est désactivé. `vercel.json` bloque les nouveaux déploiements Vercel depuis
+Git ; l'ancien projet Vercel est en pause et les contrôles de transition sont consignés
+dans [DEPLOYMENT.md](DEPLOYMENT.md). Ne pas relancer de déploiement Vercel.
 
 ## Vérifications
 

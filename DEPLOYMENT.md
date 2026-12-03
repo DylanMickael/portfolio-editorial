@@ -1,7 +1,7 @@
 # Migration vers Cloudflare Pages
 
-Date : 2026-12-03. Pages publié ; délégation DNS réalisée ; certificat du domaine final
-en cours de validation. Vercel reste temporairement le relais du domaine final.
+Date : 2026-12-03. **Migration terminée** : domaine principal sur Cloudflare Pages Free,
+HTTPS actif, GitHub Pages désactivé et ancien projet Vercel en pause.
 
 ## Préparation livrée
 
@@ -13,11 +13,11 @@ Contrôles : `npm run build` réussi et `npm test` : 66 tests réussis. Ces test
 et ne prouvent pas un déploiement Cloudflare. Le projet n'expose pas de script TypeScript
 de typecheck ; les sources du build sont en JavaScript.
 
-## Configuration cible
+## Configuration effective
 
 - Cloudflare Pages Free, dépôt `DylanMickael/portfolio-editorial`, branche `main`.
 - Build : `npm run build && npm test` ; sortie : `dist` ; variable `NODE_VERSION=22`.
-- Domaine principal : `dylanrakotonarivo.com` ; redirection `www` vers l'apex configurée
+- Domaine Pages actif : `dylanrakotonarivo.com` ; redirection `www` vers l'apex configurée
   dans Cloudflare (301, chemin et paramètres conservés). Les redirections par domaine ne sont pas prises en charge par le
   fichier Pages `_redirects`.
 - Supabase conserve l'assistant et les demandes. Les origines temporaires ne sont pas
@@ -50,18 +50,33 @@ Zone DNS complète Northwest inventoriée : 14 records, dont le DKIM
 comparaisons conformes pour les entrées non web. Mail et workspace restent en DNS only.
 
 NS changés chez Northwest : `porter.ns.cloudflare.com`, `sneh.ns.cloudflare.com`.
-Le registre confirme la délégation ; Cloudflare est actif depuis 18:41 UTC. Son certificat
-Universal SSL est encore en validation. Pour conserver le service pendant cette attente,
-apex et `www` pointent temporairement sur `216.198.79.1`, DNS only, TTL 60. Les domaines
-sont déjà attachés à Pages ; rétablir les CNAME `dylanrakotonarivo.pages.dev` une fois
-le certificat prêt, puis vérifier HTTPS avant de mettre Vercel en pause.
+Le registre confirme la délégation ; Cloudflare est actif depuis 18:41 UTC et Universal
+SSL est actif. L'apex est un CNAME proxifié vers `dylanrakotonarivo.pages.dev`, avec domaine
+Pages et validation actifs. `www` est un CNAME proxifié vers l'apex : sa seule fonction
+est la redirection Cloudflare, couverte par Universal SSL. Aucun rattachement Pages
+supplémentaire n'est nécessaire pour ce nom de redirection.
+
+L'ancienne zone Northwest pointe également les deux adresses web vers Cloudflare
+(`104.21.50.48`, TTL 60), pour les résolveurs conservant ses anciens NS en cache. Cette IP
+sert uniquement à la transition ; la configuration courante est le CNAME Pages. Les
+32 comparaisons DNS sur les quatre anciens/nouveaux NS confirment la préservation du
+mail, DKIM, SPF, DMARC, joker et workspace. Aucun envoi réel d'e-mail n'a été testé.
 
 GitHub Pages désactivé le 2026-12-03 à 18:11 UTC : suppression de la publication par
 l'API GitHub, réponse 204. Le dépôt source est conservé. Cette étape peut précéder la
 bascule, car le domaine principal reste servi par Vercel.
 
 `vercel.json` désactive les nouveaux déploiements depuis Git (`git.deploymentEnabled:
-false`), conformément au schéma officiel. Cela ne retire pas la production actuelle.
+false`). Le projet Vercel `dylanrakotonarivo` a été mis en pause à 18:57 UTC après
+expiration du cache de l'ancien A : API HTTP 200, ancien alias Vercel HTTP 503. Le projet
+reste conservé pour un retour arrière, sans nouvelle publication.
 
-Prochaine action : certificat actif, bascule web vers Pages, contrôle du domaine final,
-du formulaire et du workspace, puis pause Vercel et documentation finale.
+Après la pause Vercel : les 20 URL du domaine final restent conformes et servies par
+Cloudflare, sans en-tête Vercel ; `www` et HTTP redirigent en 301 ; le workspace répond
+`{"ok":true}`. Le formulaire a été testé dans le navigateur avec son honeypot activé :
+succès affiché, sans demande enregistrée ni notification. Cela ne constitue pas un
+nouveau test de persistance d'une demande commerciale.
+
+Publication suivante : modifier les sources, exécuter les contrôles, committer puis
+pousser `main`. Cloudflare construit et publie automatiquement. Aucune étape de migration
+restante ; les anciens hébergements ne doivent pas être réactivés.
