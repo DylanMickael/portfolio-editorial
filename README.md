@@ -12,7 +12,7 @@ npm run build
 python3 -m http.server --directory dist 4173
 ```
 
-Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dictionnaire anglais et copie le site dans `dist/` et `docs/`. GitHub Pages publie `main`, dossier `/docs`.
+Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dictionnaire anglais et copie le site dans `dist/` et `docs/`. `docs/` reste utilisé par les tests ; sa présence n'implique pas une publication GitHub Pages.
 
 - `src/services.mjs` : contenu des services, des réalisations, de la méthode et des questions. `scripts/pages.mjs` : les pages. `src/layout.html` : en-tête, messagerie, pied de page. Ne pas modifier `dist/` ni `docs/`, ils sont générés.
 - `locale.js`, `locales/en.json` : langue, thème et traductions. `translations.js` est généré au build.
@@ -74,6 +74,11 @@ supabase functions deploy portfolio-api --no-verify-jwt --remote --yes
 Copier `.env.example` en `.env.local` pour une configuration locale, sans committer les secrets. Modèle configuré : `openai/gpt-oss-20b`, vérifié dans la liste des modèles accessibles au compte. Mettre à jour la base publique puis redéployer la fonction pour changer les réponses.
 
 ## Héberger sur Vercel
+
+**Migration Cloudflare en cours (2026-12-03)** : les nouveaux déploiements Vercel depuis
+Git sont désactivés dans `vercel.json`. La production existante reste le relais jusqu'à
+validation de Cloudflare sur le domaine final. Ne pas lancer de nouvelle publication
+Vercel avec les commandes historiques ci-dessous. État détaillé : [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Le site est statique : `npm run build` écrit `dist/`, sans serveur. `vercel.json` fixe la commande de build, le dossier de sortie, la redirection vers les URL avec barre finale et les en-têtes de sécurité (HSTS, `nosniff`, cache des médias).
 

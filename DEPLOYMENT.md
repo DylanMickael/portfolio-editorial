@@ -24,12 +24,26 @@ de typecheck ; les sources du build sont en JavaScript.
 - Recréer et contrôler la zone DNS entière avant la bascule des NS. Mail et workspace
   restent dirigés vers leurs hébergements actuels, en DNS only.
 
+## Contrôles locaux Cloudflare
+
+Wrangler 4.170.0 en émulation locale : 10 URL contrôlées (pages, sitemap, robots, CSS,
+police et chemin inexistant), codes 200/404 attendus et en-têtes présents. `_headers`
+analysé en deux règles valides. Il s'agit d'une simulation locale, sans compte Cloudflare.
+Archive préparée : 96 fichiers publics ; DNS publics relevés avant bascule. Les fichiers
+de travail restent dans `/tmp` et ne constituent pas un export complet de la zone DNS.
+
 ## État réel et suite
 
 Aucun projet Cloudflare ni changement DNS créé à cette étape. La reconnexion Google
 est demandée par le fournisseur dans les navigateurs existants. La production Vercel
-et le miroir GitHub Pages sont conservés jusqu'à validation de Cloudflare sur le domaine
-final ; leur arrêt est explicitement demandé et reste à effectuer après cette validation.
+est conservée jusqu'à validation de Cloudflare sur le domaine final.
+
+GitHub Pages désactivé le 2026-12-03 à 18:11 UTC : suppression de la publication par
+l'API GitHub, réponse 204. Le dépôt source est conservé. Cette étape peut précéder la
+bascule, car le domaine principal reste servi par Vercel.
+
+`vercel.json` désactive les nouveaux déploiements depuis Git (`git.deploymentEnabled:
+false`), conformément au schéma officiel. Cela ne retire pas la production actuelle.
 
 Prochaine action : terminer la connexion du compte, créer Pages et tester le déploiement
 temporaire ; puis vérifier DNS/HTTPS/mail/workspace avant de retirer les anciens hébergements.
