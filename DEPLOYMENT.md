@@ -1,6 +1,7 @@
 # Migration vers Cloudflare Pages
 
-Date : 2026-12-03. Migration autorisée, préparation locale en cours.
+Date : 2026-12-03. Pages publié ; délégation DNS réalisée ; certificat du domaine final
+en cours de validation. Vercel reste temporairement le relais du domaine final.
 
 ## Préparation livrée
 
@@ -15,9 +16,9 @@ de typecheck ; les sources du build sont en JavaScript.
 ## Configuration cible
 
 - Cloudflare Pages Free, dépôt `DylanMickael/portfolio-editorial`, branche `main`.
-- Build : `npm run build` ; sortie : `dist` ; runtime Node 22 ou supérieur compatible.
-- Domaine principal : `dylanrakotonarivo.com` ; redirection `www` vers l'apex à configurer
-  dans Cloudflare. Les redirections par domaine ne sont pas prises en charge par le
+- Build : `npm run build && npm test` ; sortie : `dist` ; variable `NODE_VERSION=22`.
+- Domaine principal : `dylanrakotonarivo.com` ; redirection `www` vers l'apex configurée
+  dans Cloudflare (301, chemin et paramètres conservés). Les redirections par domaine ne sont pas prises en charge par le
   fichier Pages `_redirects`.
 - Supabase conserve l'assistant et les demandes. Les origines temporaires ne sont pas
   autorisées par défaut : tester sur le domaine final ou autoriser précisément la recette.
@@ -34,9 +35,26 @@ de travail restent dans `/tmp` et ne constituent pas un export complet de la zon
 
 ## État réel et suite
 
-Aucun projet Cloudflare ni changement DNS créé à cette étape. La reconnexion Google
-est demandée par le fournisseur dans les navigateurs existants. La production Vercel
-est conservée jusqu'à validation de Cloudflare sur le domaine final.
+Projet Pages `dylanrakotonarivo`, relié uniquement au dépôt `portfolio-editorial` sur
+`main`. Premier déploiement réel `c63ff1ae-185b-4a21-b789-6208b6286015`, réussi le
+2026-12-03 à 18:27 UTC depuis `f6d38a0`. URL : https://dylanrakotonarivo.pages.dev.
+
+Contrôles réels : 20 URL, codes 200/404 et en-têtes attendus ; affichage 1440 et 390 px
+sans débordement, image cassée ni erreur JavaScript. L'API assistant répond en 200 avec
+`{action:"chat", question:"bonjour"}` et l'origine du domaine principal. Ce dernier test
+ne prouve pas encore le parcours navigateur sur le domaine final.
+
+Zone DNS complète Northwest inventoriée : 14 records, dont le DKIM
+`postal-09kbur._domainkey`, absent de l'import automatique. Zone Cloudflare comparée aux
+12 records de données (hors NS source), puis contrôlée sur ses deux serveurs : 16
+comparaisons conformes pour les entrées non web. Mail et workspace restent en DNS only.
+
+NS changés chez Northwest : `porter.ns.cloudflare.com`, `sneh.ns.cloudflare.com`.
+Le registre confirme la délégation ; Cloudflare est actif depuis 18:41 UTC. Son certificat
+Universal SSL est encore en validation. Pour conserver le service pendant cette attente,
+apex et `www` pointent temporairement sur `216.198.79.1`, DNS only, TTL 60. Les domaines
+sont déjà attachés à Pages ; rétablir les CNAME `dylanrakotonarivo.pages.dev` une fois
+le certificat prêt, puis vérifier HTTPS avant de mettre Vercel en pause.
 
 GitHub Pages désactivé le 2026-12-03 à 18:11 UTC : suppression de la publication par
 l'API GitHub, réponse 204. Le dépôt source est conservé. Cette étape peut précéder la
@@ -45,5 +63,5 @@ bascule, car le domaine principal reste servi par Vercel.
 `vercel.json` désactive les nouveaux déploiements depuis Git (`git.deploymentEnabled:
 false`), conformément au schéma officiel. Cela ne retire pas la production actuelle.
 
-Prochaine action : terminer la connexion du compte, créer Pages et tester le déploiement
-temporaire ; puis vérifier DNS/HTTPS/mail/workspace avant de retirer les anciens hébergements.
+Prochaine action : certificat actif, bascule web vers Pages, contrôle du domaine final,
+du formulaire et du workspace, puis pause Vercel et documentation finale.
