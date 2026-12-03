@@ -2,7 +2,7 @@ import docs from './knowledge.json' with {type:'json'};
 import {smallTalk,turns,passagesFor,prompt,clean,pricesAreSourced,safePrice,split,sourcesOf,currencyAnswer,finish} from './assistant.ts';
 import {notify} from './notify.ts';
 import {sendProspect} from './prospect.ts';
-const allowed=new Set(['https://dylanmickael.github.io','http://localhost:4173','http://127.0.0.1:4174']);
+const allowed=new Set(['https://dylanrakotonarivo.com','https://www.dylanrakotonarivo.com','http://localhost:4173','http://127.0.0.1:4174']);
 const db=Deno.env.get('SUPABASE_URL')!;
 const service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const headers={'apikey':service,'Authorization':`Bearer ${service}`,'Content-Type':'application/json'};
@@ -13,7 +13,7 @@ async function database(path:string,body:unknown,extra:Record<string,string>={})
 declare const EdgeRuntime:{waitUntil(p:Promise<unknown>):void};
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||'';
- const cors={'Access-Control-Allow-Origin':allowed.has(origin)?origin:'https://dylanmickael.github.io','Vary':'Origin','Access-Control-Allow-Headers':'content-type, apikey, authorization, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store'};
+ const cors={'Access-Control-Allow-Origin':allowed.has(origin)?origin:'https://dylanrakotonarivo.com','Vary':'Origin','Access-Control-Allow-Headers':'content-type, apikey, authorization, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store'};
  const reply=(status:number,body:unknown)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json; charset=utf-8'}});
  if(!allowed.has(origin))return reply(403,{error:'origin_not_allowed'});
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});

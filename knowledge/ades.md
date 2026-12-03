@@ -1,6 +1,6 @@
 # L’IA chez ADES / AI at ADES
 id: ades
-source: https://dylanmickael.github.io/portfolio-editorial/realisations/ades/
+source: https://dylanrakotonarivo.com/realisations/ades/
 tags: ades agents agent harnais harness ia ai rag llm mcp docker salesforce automatisation automation interne internal mémoire master thesis memoire soutenance
 
 ## fr

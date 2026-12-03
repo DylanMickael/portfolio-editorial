@@ -5,7 +5,7 @@ import {pages} from './pages.mjs';
 import {services as offers,faq as generalFaq} from '../src/services.mjs';
 
 const {rate,services}=JSON.parse(await readFile('pricing.json','utf8'));
-const site='https://dylanmickael.github.io/portfolio-editorial/';
+const site='https://dylanrakotonarivo.com/';
 const person={'@type':'Person','@id':site+'#dylan',name:'Dylan Mickaël Rakotonarivo',jobTitle:'Ingénieur logiciel',url:site,image:site+'assets/og.jpg',address:{'@type':'PostalAddress',addressCountry:'MG'},sameAs:['https://mg.linkedin.com/in/dylan-rakotonarivo','https://github.com/DylanMickael','https://www.facebook.com/dylan.mickael.58']};
 const offer=s=>({'@type':'Service',name:s.name,description:s.lead,url:site+s.path,provider:{'@id':site+'#dylan'},areaServed:'Madagascar',offers:{'@type':'Offer',priceSpecification:{'@type':'PriceSpecification',minPrice:Math.min(...services[s.key].packs),maxPrice:Math.max(...services[s.key].packs),priceCurrency:'MGA'}}});
 const website={'@type':'WebSite','@id':site+'#site',url:site,name:'Dylan Rakotonarivo',inLanguage:'fr',publisher:{'@id':site+'#dylan'}};
@@ -66,6 +66,7 @@ for (const file of (await readdir('knowledge')).filter(f=>f.endsWith('.md'))) {
   await writeFile(`dist/knowledge/${file}`,doc?`# ${doc.title}\n\n## fr\n${doc.fr}\n\n## en\n${doc.en}\n`:await readFile(`knowledge/${file}`,'utf8'));
 }
 await writeFile('dist/site.webmanifest',JSON.stringify({name:'Dylan Rakotonarivo',short_name:'Dylan R.',lang:'fr',start_url:'./',display:'browser',background_color:'#f2efe8',theme_color:'#f2efe8',icons:[192,512].map(n=>({src:`assets/icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png'}))}));
+await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: https://dylanrakotonarivo.com/sitemap.xml\n');
 await writeFile('dist/.nojekyll','');
 await rm('docs',{recursive:true,force:true});
 await cp('dist','docs',{recursive:true});

@@ -1,6 +1,6 @@
 # Slam, Artceni et prise de parole / Slam and public speaking
 id: voice
-source: https://dylanmickael.github.io/portfolio-editorial/a-propos/
+source: https://dylanrakotonarivo.com/a-propos/
 tags: voix voice slam artceni éloquence eloquence formation parler speaking hermes aft poésie poetry orateur speaker club association debat conference
 
 ## fr

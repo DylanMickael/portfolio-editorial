@@ -1,6 +1,6 @@
 # Formations / Training
 id: offer-training
-source: https://dylanmickael.github.io/portfolio-editorial/formation/
+source: https://dylanrakotonarivo.com/formation/
 tags: wordpress claude agents agent opencode mcp playwright pitch presentation pdf contenu content presentiel accompagnement coaching formation formations former atelier ateliers training trainings workshop workshops train team equipe cours course participant participants groupe personnes people ia eloquence parole
 
 ## fr

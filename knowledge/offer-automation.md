@@ -1,6 +1,6 @@
 # Automatisation et IA / Automation and AI
 id: offer-automation
-source: https://dylanmickael.github.io/portfolio-editorial/services/automatisation-ia/
+source: https://dylanrakotonarivo.com/services/automatisation-ia/
 tags: automatisation automatiser automatise automation automate ia ai intelligence artificielle agent agents chatbot bot rapport rapports saisie tache taches flux workflow process manuel repetitif gagner temps heures
 
 ## fr

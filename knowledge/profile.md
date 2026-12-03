@@ -1,6 +1,6 @@
 # Parcours de Dylan / Dylan’s background
 id: profile
-source: https://dylanmickael.github.io/portfolio-editorial/a-propos/
+source: https://dylanrakotonarivo.com/a-propos/
 tags: actuel actuelle actuellement current currently travaille travailler works working employeur employer entreprise company marie famille dylan profil parcours qui who about engineer ingenieur eni madagascar formation experience travail poste emploi job diplome etudes study studied degree competence competences skills skill technologie technologies stack presente presenter carriere career age
 
 ## fr

@@ -1,6 +1,6 @@
 # Méthode et devis / Method and quote
 id: method
-source: https://dylanmickael.github.io/portfolio-editorial/questions/
+source: https://dylanrakotonarivo.com/questions/
 tags: methode method process projet project deroule deroulement passe etape etapes steps travailler travaille travaillez work working delai delais temps longtemps duree long time deadline livraison delivery devis quote gratuit free paiement payer payment acompte deposit garantie warranty maintenance support proprietaire appartient own code acces contrat contract deplacement travel distance remote antananarivo tana fianarantsoa province etranger abroad cahier charges
 
 ## fr

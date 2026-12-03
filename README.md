@@ -1,6 +1,6 @@
 # Dylan Rakotonarivo — Portfolio
 
-[Voir le portfolio](https://dylanmickael.github.io/portfolio-editorial/) · [Version anglaise](https://dylanmickael.github.io/portfolio-editorial/?lang=en)
+[Voir le portfolio](https://dylanrakotonarivo.com/) · [Version anglaise](https://dylanrakotonarivo.com/?lang=en)
 
 Site de 16 pages en français et anglais, modes clair et sombre : accueil, services et cinq pages de service (dont la formation), réalisations et quatre études, à propos, questions, contact. Assistant en messagerie, prix de départ affichés.
 

@@ -1,6 +1,6 @@
 # Accompagnement / Advisory
 id: offer-advisory
-source: https://dylanmickael.github.io/portfolio-editorial/services/accompagnement/
+source: https://dylanrakotonarivo.com/services/accompagnement/
 tags: accompagnement accompagner conseil conseils conseiller consulting consultant advisory advice diagnostic diagnosis strategie strategy feuille route roadmap audit transformation numerique digital choisir
 
 ## fr

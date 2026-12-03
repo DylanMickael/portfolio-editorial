@@ -1,6 +1,6 @@
 # Services et prix / Services and prices
 id: services
-source: https://dylanmickael.github.io/portfolio-editorial/services/
+source: https://dylanrakotonarivo.com/services/
 tags: budget argent conseiller conseillez conseil recommander recommandez choisir choose advise recommend suggest restaurant hotel boutique commerce magasin ecole cabinet association shop school moins cher cheapest cheap euro euros dollar dollars logo logos offre offres service services proposer propose proposez faire offer offers tarif tarifs tarification prix price prices pricing cost costs cout couter coute coutent combien much budget cher devis quote catalogue liste aide help
 
 ## fr

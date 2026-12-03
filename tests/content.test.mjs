@@ -22,7 +22,7 @@ test('every internal link, image and script of every page exists',()=>{
   const target=join('docs',at,u.endsWith('/')?'index.html':'');assert.ok(existsSync(target),`${p.path||'accueil'} -> ${u}`);
  }});
 test('every page has one h1, its own title, description and canonical address',()=>{
- const seen=new Set();for(const p of pages){const h=html(p);assert.equal((h.match(/<h1\b/g)||[]).length,1,p.path);assert.ok(!seen.has(p.title));seen.add(p.title);assert.ok(p.description.length>20);if(p.path!=='404.html')assert.ok(h.includes(`rel="canonical" href="https://dylanmickael.github.io/portfolio-editorial/${p.path}"`));}});
+ const seen=new Set();for(const p of pages){const h=html(p);assert.equal((h.match(/<h1\b/g)||[]).length,1,p.path);assert.ok(!seen.has(p.title));seen.add(p.title);assert.ok(p.description.length>20);if(p.path!=='404.html')assert.ok(h.includes(`rel="canonical" href="https://dylanrakotonarivo.com/${p.path}"`));}});
 test('no rounded corner, two families and one vermilion',()=>{const css=readFileSync('site.css','utf8');assert.deepEqual([...css.matchAll(/border-radius:([^;}]+)/g)].map(m=>m[1]).filter(v=>v!=='0'),[]);
  assert.deepEqual([...css.matchAll(/@font-face\{font-family:(\w+)/g)].map(m=>m[1]),['Archivo','Host']);assert.match(css,/--bg:#f2efe8;.*--accent:#ff4a12/);
  for(const f of ['site.css','src/layout.html','scripts/pages.mjs','points.js','favicon.svg'])assert.doesNotMatch(readFileSync(f,'utf8'),/bodoni|tiktok|#0f4a35|#1f3bff|#0c1a4b|#ffd166|#f6c945/i,f);});

@@ -1,6 +1,6 @@
 # Application métier / Business application
 id: offer-application
-source: https://dylanmickael.github.io/portfolio-editorial/services/application-metier/
+source: https://dylanrakotonarivo.com/services/application-metier/
 tags: application applications app logiciel software metier business gestion stock stocks vente ventes sales inventory erp excel fichier fichiers dossier dossiers digitalisation digitaliser digitization tableau bord dashboard base donnees database
 
 ## fr

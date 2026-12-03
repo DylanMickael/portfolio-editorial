@@ -1,6 +1,6 @@
 # Concours et projets collectifs / Awards and team projects
 id: awards
-source: https://dylanmickael.github.io/portfolio-editorial/a-propos/
+source: https://dylanrakotonarivo.com/a-propos/
 tags: prix concours distinctions palmares victoire gagnant award winner hackathon hiu gamejam devfest hajaina lova signaler aro hermes smatchin gagne gagnes gagner distinction competition competitions prize prizes won contest contests recompense
 
 ## fr
