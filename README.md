@@ -77,9 +77,22 @@ Copier `.env.example` en `.env.local` pour une configuration locale, sans commit
 
 Le site est statique : `npm run build` écrit `dist/`, sans serveur. `vercel.json` fixe la commande de build, le dossier de sortie, la redirection vers les URL avec barre finale et les en-têtes de sécurité (HSTS, `nosniff`, cache des médias).
 
-1. Importer `DylanMickael/portfolio-editorial` sur Vercel ; aucun réglage à saisir, `vercel.json` fait foi.
-2. Dans le projet, ajouter `dylanrakotonarivo.com` et `www.dylanrakotonarivo.com`.
-3. Chez le registraire, remplacer `A @` par l’adresse donnée par Vercel (`76.76.21.21`), `A www` par un `CNAME` vers `cname.vercel-dns.com`, et laisser `workspace` sur le VPS.
+Projet Vercel `dylanrakotonarivo` (compte `mickaelrakotonarivo`), déployé depuis ce dépôt le 2026-12-03 : production sur https://dylanrakotonarivo.vercel.app, alias et domaine `dylanrakotonarivo.com` attachés au projet.
+
+```sh
+npx vercel link --project dylanrakotonarivo   # une fois
+npx vercel deploy --prod --yes
+```
+
+Il reste à faire pointer le domaine, chez Northwest, en gardant `workspace` sur le VPS :
+
+| Nom | Type | Valeur |
+| --- | --- | --- |
+| `@` | A | `216.198.79.1` et `64.29.17.1` |
+| `www` | CNAME | `cname.vercel-dns.com` |
+| `workspace` | A | `51.21.22.96` (inchangé) |
+
+Contrôle : `npx vercel domains verify dylanrakotonarivo.com`. Pour un déploiement automatique à chaque `git push`, connecter le dépôt GitHub dans les réglages du projet (l’import automatique ne se fait pas par la CLI).
 
 L’assistant et les demandes restent sur la fonction Supabase (`public-config.js`) : changer d’hébergeur ne change rien à l’API. Le workspace n’est pas concerné par Vercel (base libSQL sur volume, conteneurs navigateur).
 

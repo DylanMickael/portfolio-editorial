@@ -12,3 +12,4 @@ assets/*.jpg
 !.env.example
 supabase/.temp/
 supabase/.branches/
+.vercel
