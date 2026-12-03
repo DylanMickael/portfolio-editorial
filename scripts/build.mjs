@@ -68,6 +68,13 @@ for (const file of (await readdir('knowledge')).filter(f=>f.endsWith('.md'))) {
 await writeFile('dist/site.webmanifest',JSON.stringify({name:'Dylan Rakotonarivo',short_name:'Dylan R.',lang:'fr',start_url:'./',display:'browser',background_color:'#f2efe8',theme_color:'#f2efe8',icons:[192,512].map(n=>({src:`assets/icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png'}))}));
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: https://dylanrakotonarivo.com/sitemap.xml\n');
 await writeFile('dist/.nojekyll','');
+await writeFile('dist/_headers',`/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+`);
 await rm('docs',{recursive:true,force:true});
 await cp('dist','docs',{recursive:true});
 console.log(`Built ${pages.length} pages in dist/ and docs/ (GitHub Pages)`);
