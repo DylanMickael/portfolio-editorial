@@ -84,15 +84,17 @@ npx vercel link --project dylanrakotonarivo   # une fois
 npx vercel deploy --prod --yes
 ```
 
-Il reste à faire pointer le domaine, chez Northwest, en gardant `workspace` sur le VPS :
+Le domaine est basculé sur Vercel depuis le 2026-12-03. Zone DNS chez Northwest, `workspace` restant sur le VPS :
 
 | Nom | Type | Valeur |
 | --- | --- | --- |
-| `@` | A | `216.198.79.1` et `64.29.17.1` |
-| `www` | CNAME | `cname.vercel-dns.com` |
+| `@` | A | `216.198.79.1` |
+| `www` | A | `216.198.79.1` |
 | `workspace` | A | `51.21.22.96` (inchangé) |
 
-Contrôle : `npx vercel domains verify dylanrakotonarivo.com`. Pour un déploiement automatique à chaque `git push`, connecter le dépôt GitHub dans les réglages du projet (l’import automatique ne se fait pas par la CLI).
+Un `A` vers l’adresse anycast de Vercel suffit pour les deux noms ; le CNAME `cname.vercel-dns.com` reste une alternative équivalente pour `www`. Contrôle : `npx vercel domains verify dylanrakotonarivo.com`, certificat au besoin par `npx vercel certs issue dylanrakotonarivo.com`.
+
+Pour un déploiement automatique à chaque `git push`, connecter le dépôt GitHub dans les réglages du projet (l’import automatique ne se fait pas par la CLI).
 
 L’assistant et les demandes restent sur la fonction Supabase (`public-config.js`) : changer d’hébergeur ne change rien à l’API. Le workspace n’est pas concerné par Vercel (base libSQL sur volume, conteneurs navigateur).
 
