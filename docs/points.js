@@ -20,7 +20,7 @@
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, `attribute vec3 a;attribute vec3 b;attribute float r;uniform float p,t,px,spread;uniform vec2 m;uniform float ratio;varying float v;
-   void main(){float k=clamp(p*1.6-r*.6,0.,1.);k=k*k*(3.-2.*k);vec3 q=mix(a,b,k);float arc=sin(k*3.1416);float an=r*40.+t*.2;q.xy+=vec2(cos(an),sin(an*1.3))*arc*.11;q.xy+=vec2(cos(r*90.),sin(r*70.))*spread;q.xy+=vec2(sin(t+r*30.),cos(t*.9+r*21.))*.0012;vec2 d=q.xy-m;float f=exp(-dot(d,d)*90.);q.xy+=normalize(d+.0001)*f*.055;v=f;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);gl_PointSize=max(0.,px*pow(q.z,.75)*(1.+f*.7));}`));
+   void main(){float k=clamp(p*1.6-r*.6,0.,1.);k=k*k*(3.-2.*k);vec3 q=mix(a,b,k);float arc=sin(k*3.1416);float an=r*40.+t*.2;q.xy+=vec2(cos(an),sin(an*1.3))*arc*.11;q.xy+=vec2(cos(r*90.),sin(r*70.))*spread;q.xy+=vec2(sin(t+r*30.),cos(t*.9+r*21.))*.0012;vec2 d=q.xy-m;float f=exp(-dot(d,d)*90.);q.xy+=normalize(d+.0001)*f*.028;v=f;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);gl_PointSize=max(0.,px*pow(q.z,.75)*(1.+f*.22));}`));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision mediump float;uniform vec3 ink,hot;varying float v;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.42,d);if(a<.01)discard;gl_FragColor=vec4(mix(ink,hot,v),a);}`));
   gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return; gl.useProgram(prog);
   const loc = n => gl.getUniformLocation(prog, n), U = Object.fromEntries(['p', 't', 'px', 'm', 'ink', 'hot', 'spread'].map(n => [n, loc(n)]));
