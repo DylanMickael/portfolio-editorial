@@ -73,6 +73,16 @@ supabase functions deploy portfolio-api --no-verify-jwt --remote --yes
 
 Copier `.env.example` en `.env.local` pour une configuration locale, sans committer les secrets. Modèle configuré : `openai/gpt-oss-20b`, vérifié dans la liste des modèles accessibles au compte. Mettre à jour la base publique puis redéployer la fonction pour changer les réponses.
 
+## Héberger sur Vercel
+
+Le site est statique : `npm run build` écrit `dist/`, sans serveur. `vercel.json` fixe la commande de build, le dossier de sortie, la redirection vers les URL avec barre finale et les en-têtes de sécurité (HSTS, `nosniff`, cache des médias).
+
+1. Importer `DylanMickael/portfolio-editorial` sur Vercel ; aucun réglage à saisir, `vercel.json` fait foi.
+2. Dans le projet, ajouter `dylanrakotonarivo.com` et `www.dylanrakotonarivo.com`.
+3. Chez le registraire, remplacer `A @` par l’adresse donnée par Vercel (`76.76.21.21`), `A www` par un `CNAME` vers `cname.vercel-dns.com`, et laisser `workspace` sur le VPS.
+
+L’assistant et les demandes restent sur la fonction Supabase (`public-config.js`) : changer d’hébergeur ne change rien à l’API. Le workspace n’est pas concerné par Vercel (base libSQL sur volume, conteneurs navigateur).
+
 ## Vérifications
 
 ```sh
