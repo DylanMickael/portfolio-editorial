@@ -80,7 +80,7 @@ export function sourcesOf(passages:Knowledge[],locale:Locale){
 export function contactAnswer(question:string,docs:Knowledge[],locale:Locale):string|null{
  const q=plain(question),fr=locale==='fr';
  const contact=docs.find(d=>d.id==='contact');
- const email=contact?.[locale].match(/[\w.+-]+@[\w-]+\.[\w.]+/)?.[0]??contact?.fr.match(/[\w.+-]+@[\w-]+\.[\w.]+/)?.[0];
+ const email=contact?.[locale].match(/[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/)?.[0]??contact?.fr.match(/[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/)?.[0];
  if(!email)return null;
  const phone=/\b(telephone|phone|whatsapp|numero|number|appeler|call)\b/.test(q);
  const mail=/\b(mail|email|courriel|e-mail|joindre|contacter|contact|ecrire|write|reach|adresse|address)\b/.test(q);
