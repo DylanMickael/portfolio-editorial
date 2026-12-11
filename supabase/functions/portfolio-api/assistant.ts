@@ -20,12 +20,16 @@ export function passagesFor(question:string,history:Turn[],docs:Knowledge[],loca
  const direct=retrieve(question,docs,locale),before=history.filter(m=>m.role==='user').at(-1)?.content||'';
  const short=plain(question).split(' ').length<=6;
  const found=before&&(short||!direct.length)?[...retrieve(question+' '+before,docs,locale),...direct]:direct;
- const unique=[...new Map(found.map(d=>[d.id,d])).values()].slice(0,4);
- return unique.length?unique:docs.filter(d=>d.id==='services'||d.id==='profile');
+ const unique=[...new Map(found.map(d=>[d.id,d])).values()];
+ // The contact and profile passages are always in context: the assistant must always know
+ // how to reach Dylan and who he is, whatever the question.
+ for(const id of ['contact','profile']){const d=docs.find(x=>x.id===id);if(d&&!unique.some(u=>u.id===id))unique.push(d);}
+ return unique.slice(0,6);
 }
 export function prompt(passages:Knowledge[],locale:Locale):string{
  return `You are the chat assistant on the website of Dylan Rakotonarivo, software engineer in Madagascar. You write in ${locale==='en'?'English':'French'} only, as a friendly, precise live-chat agent: 1 to 4 short sentences, at most 80 words. You are the assistant, not Dylan: never write "je propose", "je travaille", "I offer" or "I build" for Dylan's work; write "Dylan propose", "Dylan offers". Repeat the name Dylan instead of il, elle, he or she.
 Rules:
+- Contact details published in PASSAGES (the email address in the contact passage) are public site information, not private data: give them exactly as written when asked.
 - Use ONLY facts in PASSAGES. Anything else is unknown: say plainly that it is not published, then add exactly: ${locale==='en'?'“You can leave Dylan a message with the button below.”':'« Vous pouvez laisser un message à Dylan avec le bouton ci-dessous. »'} Do not add that sentence when you did answer. Never guess, never fill gaps from general knowledge.
 - When something is not published but PASSAGES give a related fact, give that fact first: delivery time depends on the pack and on approvals and is written in the quote; a price in dollars is not published, so give the euro price; online payment or a mobile app is discussed in the quote.
 - A visitor who describes a business, a need or a budget is a possible client, never off topic: recommend the one or two most fitting services from PASSAGES with their starting price, then ask one short question about the need.
@@ -70,6 +74,19 @@ export function split(raw:string,passages:Knowledge[]){
 // Link offered under an answer: the public page it comes from, titled in the visitor's language.
 export function sourcesOf(passages:Knowledge[],locale:Locale){
  return [...new Map(passages.map(d=>[d.url,{id:d.id,title:d.title.split(' / ')[locale==='en'?1:0]||d.title,url:d.url}])).values()];
+}
+// Contact questions are answered from the contact passage itself, without the model:
+// the email is public site information and must never depend on the model's mood.
+export function contactAnswer(question:string,docs:Knowledge[],locale:Locale):string|null{
+ const q=plain(question),fr=locale==='fr';
+ const contact=docs.find(d=>d.id==='contact');
+ const email=contact?.[locale].match(/[\w.+-]+@[\w-]+\.[\w.]+/)?.[0]??contact?.fr.match(/[\w.+-]+@[\w-]+\.[\w.]+/)?.[0];
+ if(!email)return null;
+ const phone=/\b(telephone|phone|whatsapp|numero|number|appeler|call)\b/.test(q);
+ const mail=/\b(mail|email|courriel|e-mail|joindre|contacter|contact|ecrire|write|reach|adresse|address)\b/.test(q);
+ if(phone&&!mail)return fr?`Aucun numéro de téléphone ou WhatsApp n’est publié. Vous pouvez écrire à Dylan à ${email} ou laisser un message avec le bouton ci-dessous.`:`No phone or WhatsApp number is published. You can email Dylan at ${email} or leave a message with the button below.`;
+ if(!mail)return null;
+ return fr?`L’adresse e-mail de Dylan est ${email}. Vous pouvez aussi laisser un message avec le bouton ci-dessous.`:`Dylan’s email address is ${email}. You can also leave a message with the button below.`;
 }
 // A question about another currency gets the published ariary prices, read from the base, without the model.
 export function currencyAnswer(question:string,docs:Knowledge[],locale:Locale):string|null{

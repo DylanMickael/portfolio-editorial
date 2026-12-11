@@ -35,3 +35,15 @@ test('the notification is off without secrets, sent once with them, retried only
  }finally{globalThis.fetch=real;console.error=log;delete globalThis.Deno;}
 });
 test('a site message becomes a prospect, only with the secrets',async()=>{const {prospect,sendProspect}=await import('../supabase/functions/portfolio-api/prospect.ts');const e={name:'Rasoa',email:'r@exemple.test',brief:'Bonjour, un site.',service:'presence',timeline:'',budget:'1m-2m',organisation:'',phone:''};assert.equal(prospect(e,'1').externalId,'site-1');assert.match(prospect(e,'1').note,/Bonjour[^]*Site web/);const old=[globalThis.Deno,globalThis.fetch],calls=[];try{const env={};globalThis.Deno={env:{get:k=>env[k]}};globalThis.fetch=async(u,o)=>{calls.push([String(u),o]);return new Response('{}',{status:201});};assert.equal(await sendProspect(e,'1'),false);assert.equal(calls.length,0);Object.assign(env,{ATELIER_URL:'https://a.test',ATELIER_INTAKE_TOKEN:'t'});assert.equal(await sendProspect(e,'1'),true);assert.equal(calls[0][0],'https://a.test/api/intake/prospects');assert.equal(calls[0][1].headers.Authorization,'Bearer t');}finally{[globalThis.Deno,globalThis.fetch]=old;}});
+test('contact questions are answered deterministically with the published email',()=>{
+ for(const q of ["C'est quoi ton mail ?","Quel est l'email de Dylan ?","donne-moi son adresse mail","Comment joindre Dylan par courriel ?"])assert.match(a.contactAnswer(q,docs,'fr'),/mickaelrakotonarivo@gmail\.com/,q);
+ assert.match(a.contactAnswer("What's his email?",docs,'en'),/mickaelrakotonarivo@gmail\.com/);
+ assert.match(a.contactAnswer('Quel est son numéro de WhatsApp ?',docs,'fr'),/Aucun numéro/);
+ assert.equal(a.contactAnswer('Combien coûte un site ?',docs,'fr'),null);
+ assert.equal(a.contactAnswer('Qui est Dylan ?',docs,'fr'),null);
+});
+test('contact and profile passages are always in context',()=>{
+ const ids=top('Combien coûte un site web ?','fr');
+ assert.ok(ids.includes('contact')&&ids.includes('profile'),ids.join());
+ assert.ok(a.prompt(a.passagesFor('Bonjour',[],docs,'fr'),'fr').includes('public site information'));
+});
