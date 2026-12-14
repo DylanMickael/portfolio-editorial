@@ -11,6 +11,56 @@
  function renderPrices(){document.querySelectorAll('[data-price]').forEach(el=>{const [k,i]=el.dataset.price.split(':');el.textContent=money(pricing.services[k].packs[i],el.dataset.cur);});}
  function renderOffers(){document.querySelectorAll('[data-eur]').forEach(el=>{const v=+el.dataset.eur;el.textContent=el.dataset.cur==='MGA'?money(Math.round(v*pricing.rate/1000)*1000,'MGA'):(window.portfolioLang==='fr'?v+' €':'€'+v);});}
  document.addEventListener('portfolio:language',()=>{renderPrices();renderOffers();});renderPrices();renderOffers();
+ const orderRef=id=>'CMD-'+id.replace(/-/g,'').slice(0,6).toUpperCase();
+ // Catalogue filters: plain list without JS, chips with it.
+ document.querySelectorAll('[data-filters]').forEach(box=>{
+  const cards=[...document.querySelectorAll('.auto-catalogue .auto-card')],state={metiers:'',outils:''},count=box.querySelector('.filter-count'),empty=document.querySelector('.filter-empty');
+  const apply=()=>{let n=0;cards.forEach(c=>{const ok=Object.keys(state).every(k=>!state[k]||c.dataset[k].split(' ').includes(state[k]));c.hidden=!ok;if(ok)n++;});count.textContent=n+' '+t(n>1?'automatisations':'automatisation');empty.hidden=n>0;};
+  box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;state[b.dataset.filter]=b.dataset.value;box.querySelectorAll(`.chip[data-filter="${b.dataset.filter}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();});
+  document.addEventListener('portfolio:language',apply);apply();
+ });
+ // Order page: /commande/?offre=<slug>&formule=<modele|cle-en-main|guide>. Sends the same enquiry as the quote form, with a CMD- reference.
+ const order=document.querySelector('.order-form');
+ if(order){
+  const offers=window.PORTFOLIO_OFFERS,query=new URLSearchParams(location.search),slug=query.get('offre'),offer=Object.hasOwn(offers,slug||'')?offers[slug]:null;
+  if(offer){
+   const main=document.querySelector('.order-main'),success=main.querySelector('.order-success'),error=order.querySelector('.order-error'),submit=order.querySelector('[type=submit]'),root=document.documentElement.dataset.root||'';
+   const keys=Object.keys(offer.prices),names={modele:'Modèle seul','cle-en-main':'Clé en main',guide:'Guide PDF'};
+   let formula=keys.includes(query.get('formule'))?query.get('formule'):keys[keys.length-1],requestId=crypto.randomUUID(),pending=false,lastPayload=null;
+   document.querySelector('.order-pick').hidden=true;main.hidden=false;
+   const euro=v=>`<strong data-eur="${v}"></strong><small data-eur="${v}" data-cur="MGA"></small>`;
+   const render=()=>{
+    main.querySelector('.order-product').textContent=t(offer.name);
+    main.querySelectorAll('.formula-choice').forEach(l=>{const r=l.querySelector('input'),on=keys.includes(r.value);l.hidden=!on;r.checked=r.value===formula;if(on)l.querySelector('.formula-price').innerHTML=euro(offer.prices[r.value]);});
+    main.querySelector('.order-formulas').hidden=keys.length<2;
+    main.querySelector('.order-total').innerHTML=euro(offer.prices[formula]);
+    main.querySelector('.order-back').href=root+offer.page;
+    renderOffers();
+   };
+   main.querySelector('.order-formulas').addEventListener('change',e=>{formula=e.target.value;const u=new URL(location.href);u.searchParams.set('formule',formula);history.replaceState(null,'',u);render();});
+   document.addEventListener('portfolio:language',render);render();
+   order.addEventListener('submit',async e=>{
+    e.preventDefault();if(pending)return;if(!order.checkValidity()){order.reportValidity();return;}
+    const f=new FormData(order),v=offer.prices[formula],ariary=Math.round(v*pricing.rate/1000)*1000,price=`${v} € (${window.formatPrice(ariary,'fr')})`;
+    const payload={name:f.get('name'),email:f.get('email'),service:offer.service,phone:f.get('phone'),website:f.get('website')};
+    const brief=`Commande : ${offer.name} — ${names[formula]} — ${price} — Pays : ${f.get('country')}`;
+    const fingerprint=JSON.stringify([payload,brief]);if(lastPayload&&lastPayload!==fingerprint)requestId=crypto.randomUUID();lastPayload=fingerprint;
+    pending=true;submit.disabled=true;submit.setAttribute('aria-busy','true');submit.textContent=t('Envoi en cours…');error.hidden=true;
+    try{
+     const ref=orderRef(requestId),data=await api({action:'enquiry',requestId,...payload,brief:`Réf. ${ref} — ${brief}`});
+     if(!data.ok)throw Error('not_saved');
+     order.hidden=true;main.querySelector('.order-formulas').disabled=true;
+     success.querySelector('.order-ref').textContent=`${t('Votre référence :')} ${ref} — ${t('indiquez-la en motif de paiement.')}`;
+     success.querySelector('.order-amount').textContent=`${t('Montant à payer :')} ${window.portfolioLang==='fr'?v+' €':'€'+v} (${money(ariary,'MGA')})`;
+     const card=success.querySelector('.order-card');if(offer.checkout){card.href=offer.checkout;card.hidden=false;}
+     success.querySelector('.order-proof').href='https://wa.me/261328040860?text='+encodeURIComponent(`Bonjour, voici la preuve de paiement de la commande ${ref}.`);
+     success.hidden=false;const h=success.querySelector('h2');h.focus();
+    }catch(err){error.textContent=t(err.status===429?'Trop de demandes rapprochées. Réessayez dans quelques minutes.':'Votre demande n’a pas pu être enregistrée. Réessayez ou écrivez-moi par e-mail.');error.hidden=false;}
+    finally{pending=false;submit.disabled=false;submit.removeAttribute('aria-busy');submit.textContent=t('Valider la commande');}
+   });
+  }
+ }
+
  const form=document.querySelector('.project-wizard');
  if(!form)return;
  const panels=[...form.querySelectorAll('.wizard-step')];
@@ -44,7 +94,7 @@
   e.preventDefault();if(step<2){if(valid())showStep(step+1,true);return;}if(pending||!valid())return;
   const f=new FormData(form);const payload={name:f.get('name'),email:f.get('email'),service:f.get('service'),brief:f.get('brief'),timeline:f.get('timeline'),budget:f.get('budget'),organisation:f.get('organisation'),phone:f.get('phone'),estimate,website:f.get('website')};const fingerprint=JSON.stringify(payload);if(lastPayload&&lastPayload!==fingerprint)requestId=crypto.randomUUID();lastPayload=fingerprint;pending=true;submit.disabled=true;submit.setAttribute('aria-busy','true');submit.firstChild.textContent=t('Envoi en cours…');error.hidden=true;
   try{
-   const ref='CMD-'+requestId.replace(/-/g,'').slice(0,6).toUpperCase();const data=await api({action:'enquiry',requestId,...payload,brief:`Réf. ${ref} — ${payload.brief||''}`});
+   const ref=orderRef(requestId);const data=await api({action:'enquiry',requestId,...payload,brief:`Réf. ${ref} — ${payload.brief||''}`});
    if(!data.ok)throw Error('not_saved');
    panels.forEach(p=>p.hidden=true);form.querySelector('.wizard-actions').hidden=true;form.querySelector('.wizard-progress').hidden=true;
    const success=form.querySelector('.wizard-success');let refEl=success.querySelector('.order-ref');if(!refEl){refEl=document.createElement('p');refEl.className='order-ref';success.querySelector('h2').after(refEl);}refEl.textContent=`${t('Votre référence :')} ${ref} — ${t('indiquez-la en motif de paiement.')}`;success.hidden=false;success.querySelector('h2').tabIndex=-1;success.querySelector('h2').focus();

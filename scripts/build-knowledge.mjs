@@ -11,8 +11,8 @@ const prices=(text,lang)=>text.replace(/\{\{prices:(\w+)\}\}/g,(_,k)=>services[k
 const eur=(v,lang)=>`${lang==='fr'?`${v} €`:`€${v}`} (${formatPrice(v*rate,lang)})`;
 const tr=(text,lang)=>lang==='fr'?text:english[text]||text;
 const catalogueText=lang=>catalogue.map(c=>{const [diy,turnkey]=offerPrices.offers[c.slug];return lang==='fr'
- ?`« ${c.name} » : ${c.problem} ${c.result} Modèle à installer soi-même ${eur(diy,lang)} ; mise en place clé en main ${eur(turnkey,lang)}.`
- :`“${tr(c.name,lang)}”: ${tr(c.problem,lang)} ${tr(c.result,lang)} Template to install yourself ${eur(diy,lang)}; turnkey setup ${eur(turnkey,lang)}.`;}).join(' ');
+ ?`« ${c.name} » : ${c.problem} ${c.result} Modèle à installer soi-même ${eur(diy,lang)} ; mise en place clé en main ${eur(turnkey,lang)}. Page : /automatisations/${c.slug}/.`
+ :`“${tr(c.name,lang)}”: ${tr(c.problem,lang)} ${tr(c.result,lang)} Template to install yourself ${eur(diy,lang)}; turnkey setup ${eur(turnkey,lang)}. Page: /automatisations/${c.slug}/.`;}).join(' ');
 const guidesText=lang=>products.map(p=>{const v=offerPrices.products[p.slug][0];return lang==='fr'
  ?`« ${p.name} » : ${p.description} Guide PDF illustré en ${p.parts.length} parties (${p.parts.join(', ')}), ${eur(v,lang)}.`
  :`“${tr(p.name,lang)}”: ${tr(p.description,lang)} Illustrated PDF guide in ${p.parts.length} parts (${p.parts.map(x=>tr(x,lang)).join(', ')}), ${eur(v,lang)}.`;}).join(' ');
