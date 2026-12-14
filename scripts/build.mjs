@@ -2,14 +2,14 @@ import {mkdir,cp,rm,writeFile,readFile,readdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {formatPrice} from './pricing.mjs';
 import {pages} from './pages.mjs';
-import {services as offers,faq as generalFaq} from '../src/services.mjs';
+import {services as offers,faq as generalFaq,payFaq} from '../src/services.mjs';
 
 const {rate,services}=JSON.parse(await readFile('pricing.json','utf8'));
 const site='https://dylanrakotonarivo.com/';
 const person={'@type':'Person','@id':site+'#dylan',name:'Dylan Mickaël Rakotonarivo',jobTitle:'Ingénieur logiciel',url:site,image:site+'assets/og.jpg',address:{'@type':'PostalAddress',addressCountry:'MG'},sameAs:['https://mg.linkedin.com/in/dylan-rakotonarivo','https://github.com/DylanMickael','https://www.facebook.com/dylan.mickael.58']};
 const offer=s=>({'@type':'Service',name:s.name,description:s.lead,url:site+s.path,provider:{'@id':site+'#dylan'},areaServed:'Madagascar',offers:{'@type':'Offer',priceSpecification:{'@type':'PriceSpecification',minPrice:Math.min(...services[s.key].packs),maxPrice:Math.max(...services[s.key].packs),priceCurrency:'MGA'}}});
 const website={'@type':'WebSite','@id':site+'#site',url:site,name:'Dylan Rakotonarivo',inLanguage:'fr',publisher:{'@id':site+'#dylan'}};
-const crumbName={services:'Services et prix',realisations:'Réalisations',formations:'Formations','a-propos':'À propos',questions:'Questions fréquentes',contact:'Contact'};
+const crumbName={services:'Services et prix',realisations:'Réalisations',formations:'Formations','a-propos':'À propos',questions:'Questions fréquentes',paiement:'Payer votre commande',contact:'Contact'};
 const crumbs=p=>{const parts=p.path.split('/').filter(Boolean),list=[['Accueil','']];parts.forEach((x,i)=>list.push([i?(p.service?.name||p.work?.name):crumbName[x],parts.slice(0,i+1).join('/')+'/']));return{'@type':'BreadcrumbList',itemListElement:list.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:site+path}))};};
 const faqPage=list=>({'@type':'FAQPage',mainEntity:list.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
 const jsonld=p=>{
@@ -21,6 +21,7 @@ const jsonld=p=>{
   if(p.service)graph.push(offer(p.service),faqPage([...p.service.faq,...generalFaq.slice(0,3)]));
   if(p.path==='services/')graph.push(...offers.map(offer));
   if(p.path==='questions/')graph.push(faqPage([...generalFaq,...offers.flatMap(s=>s.faq)]));
+  if(p.path==='paiement/')graph.push(faqPage(payFaq));
   if(p.work)graph.push({'@type':'CreativeWork',name:p.work.name,description:p.description,about:p.work.sector,image:site+'assets/'+ogImage(p),...(p.work.url?{url:p.work.url}:{}),contributor:{'@id':site+'#dylan'}});
   return JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
 };

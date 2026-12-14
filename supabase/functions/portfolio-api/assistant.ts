@@ -84,7 +84,7 @@ export function contactAnswer(question:string,docs:Knowledge[],locale:Locale):st
  if(!email)return null;
  const phone=/\b(telephone|phone|whatsapp|numero|number|appeler|call)\b/.test(q);
  const mail=/\b(mail|email|courriel|e-mail|joindre|contacter|contact|ecrire|write|reach|adresse|address)\b/.test(q);
- if(phone&&!mail)return fr?`Aucun numéro de téléphone ou WhatsApp n’est publié. Vous pouvez écrire à Dylan à ${email} ou laisser un message avec le bouton ci-dessous.`:`No phone or WhatsApp number is published. You can email Dylan at ${email} or leave a message with the button below.`;
+ if(phone&&!mail)return fr?`Aucun numéro de téléphone ou WhatsApp n’est publié pour joindre Dylan (le WhatsApp de la page Paiement sert uniquement à envoyer une preuve de paiement). Vous pouvez écrire à Dylan à ${email} ou laisser un message avec le bouton ci-dessous.`:`No phone or WhatsApp number is published for contacting Dylan (the WhatsApp on the Payment page is only for sending proof of payment). You can email Dylan at ${email} or leave a message with the button below.`;
  if(!mail)return null;
  return fr?`L’adresse e-mail de Dylan est ${email}. Vous pouvez aussi laisser un message avec le bouton ci-dessous.`:`Dylan’s email address is ${email}. You can also leave a message with the button below.`;
 }
