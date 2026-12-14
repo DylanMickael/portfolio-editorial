@@ -52,7 +52,7 @@
      order.hidden=true;main.querySelector('.order-formulas').disabled=true;
      success.querySelector('.order-ref').textContent=`${t('Votre référence :')} ${ref} — ${t('indiquez-la en motif de paiement.')}`;
      success.querySelector('.order-amount').textContent=`${t('Montant à payer :')} ${window.portfolioLang==='fr'?v+' €':'€'+v} (${money(ariary,'MGA')})`;
-     const card=success.querySelector('.order-card');if(offer.checkout){card.href=offer.checkout;card.hidden=false;}
+     const card=success.querySelector('.order-card');if(offer.checkout&&(formula==='modele'||formula==='guide')){card.href=offer.checkout;card.hidden=false;}
      success.querySelector('.order-proof').href='https://wa.me/261328040860?text='+encodeURIComponent(`Bonjour, voici la preuve de paiement de la commande ${ref}.`);
      success.hidden=false;const h=success.querySelector('h2');h.focus();
     }catch(err){error.textContent=t(err.status===429?'Trop de demandes rapprochées. Réessayez dans quelques minutes.':'Votre demande n’a pas pu être enregistrée. Réessayez ou écrivez-moi par e-mail.');error.hidden=false;}
