@@ -24,7 +24,7 @@ test('every internal link, image and script of every page exists',()=>{
  }});
 test('every page has one h1, its own title, description and canonical address',()=>{
  const seen=new Set();for(const p of pages){const h=html(p);assert.equal((h.match(/<h1\b/g)||[]).length,1,p.path);assert.ok(!seen.has(p.title));seen.add(p.title);assert.ok(p.description.length>20);if(p.path!=='404.html')assert.ok(h.includes(`rel="canonical" href="https://dylanrakotonarivo.com/${p.path}"`));}});
-test('no rounded corner, two families and one vermilion',()=>{const css=readFileSync('site.css','utf8');assert.deepEqual([...css.matchAll(/border-radius:([^;}]+)/g)].map(m=>m[1]).filter(v=>v!=='0'),[]);
+test('square corners except screenshots (10px) and pills, two families and one vermilion',()=>{const css=readFileSync('site.css','utf8');assert.deepEqual([...css.matchAll(/border-radius:([^;}]+)/g)].map(m=>m[1]).filter(v=>!['0','10px','999px'].includes(v)),[]);
  assert.deepEqual([...css.matchAll(/@font-face\{font-family:(\w+)/g)].map(m=>m[1]),['Archivo','Host']);assert.match(css,/--bg:#f2efe8;.*--accent:#ff4a12/);
  for(const f of ['site.css','src/layout.html','scripts/pages.mjs','points.js','favicon.svg'])assert.doesNotMatch(readFileSync(f,'utf8'),/bodoni|tiktok|#0f4a35|#1f3bff|#0c1a4b|#ffd166|#f6c945/i,f);});
 test('the menu offers the quote and the chat shows a mark, not a photo',()=>{for(const p of pages){assert.match(html(p),/<nav id="site-nav"[^>]*>.*class="nav-quote".*<\/nav><div class="header-tools"/);assert.doesNotMatch(html(p),/dylan-avatar/);assert.equal((html(p).match(/class="chat-mark"/g)||[]).length,2);}});
