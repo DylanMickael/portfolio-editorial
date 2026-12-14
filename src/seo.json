@@ -5,7 +5,7 @@
  },
  "services/": {
   "title": "Services et prix : sites, outils, IA | Dylan Rakotonarivo",
-  "description": "Site web, application métier, automatisation et IA, formations, accompagnement : comparez les cinq services de Dylan, avec un prix de départ pour chacun."
+  "description": "Site web, application métier, automatisation et IA, formations, accompagnement : comparez les cinq services, avec un prix de départ pour chacun."
  },
  "services/site-web/": {
   "title": "Création de site web à Madagascar | Dylan Rakotonarivo",
@@ -21,7 +21,7 @@
  },
    "formations/": {
    "title": "Formations IA, site Claude et pitch | Dylan Rakotonarivo",
-   "description": "Trois formations à Madagascar : création de site avec Claude, IA agentique d’entreprise, pitch de produit. Cours complet en PDF, en présentiel ou accompagné."
+   "description": "Trois formations pratiques : site WordPress avec Claude, agents IA en entreprise, pitch de produit. Cours complet en PDF, avec séance de groupe ou suivi."
   },
  "services/accompagnement/": {
   "title": "Accompagnement numérique | Dylan Rakotonarivo",
@@ -29,7 +29,7 @@
  },
  "realisations/": {
   "title": "Réalisations web et IA | Dylan Rakotonarivo",
-  "description": "MIEL, JK Glow, Association Gazela et ADES : trois sites web et un système d’agents IA. Le besoin, la réponse et le rôle de Dylan dans chaque projet."
+  "description": "MIEL, JK Glow, Association Gazela et ADES : trois sites web et un système d’agents IA. Le besoin, la réponse et mon rôle dans chaque projet."
  },
  "realisations/miel/": {
   "title": "Site de MIEL, études à l’étranger | Dylan Rakotonarivo",
@@ -53,7 +53,7 @@
  },
  "questions/": {
   "title": "Questions fréquentes | Dylan Rakotonarivo",
-  "description": "Prix, délais, propriété du code, déplacement, formation, IA : les réponses aux questions que l’on pose avant de demander un devis à Dylan."
+  "description": "Prix, délais, propriété du code, déplacement, formation, IA : les réponses aux questions que l’on pose avant de demander un devis."
  },
  "paiement/": {
   "title": "Payer votre commande | Dylan Rakotonarivo",
@@ -61,6 +61,6 @@
  },
  "contact/": {
   "title": "Demander un devis gratuit | Dylan Rakotonarivo",
-  "description": "Décrivez votre projet en trois étapes et deux minutes, ou écrivez directement à Dylan. Premier échange et devis gratuits, réponse par e-mail."
+  "description": "Décrivez votre projet en trois étapes et deux minutes, ou écrivez-moi directement. Premier échange et devis gratuits, réponse par e-mail."
  }
 }
