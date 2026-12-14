@@ -52,23 +52,22 @@ URLs conservées à l'identique (l'assistant et le référencement les citent) ;
 
 ## 5. Système de design
 
-**Concept** : « rizière et argile ». Le vert profond des rizières comme surface de marque, un papier gris-vert clair, et l'orange du logo « D » réservé aux actions. Le point mémorable est la bande de captures réelles sous le titre d'accueil : le travail se voit avant d'être décrit.
+**Concept** : « affiche ». Une grotesque grasse et serrée, du papier gris clair, de l'encre noire, et l'orange du logo « D » utilisé en aplats pleine largeur (bandes d'offre et d'appel final) et pour les boutons. Le point mémorable est la bande de captures réelles sous le titre d'accueil, avec le portrait sur un aplat orange : le travail et la personne se voient avant d'être décrits. Le « D » du logo, grand et à 8 % d'opacité, signe le bandeau final.
 
-**Pourquoi pas l'ancien parti pris** : l'ancien site (crème, vermillon, angles droits, filets de journal) est écarté. Ici : rayons contrastés, boutons en pilule, surfaces pleines vertes en alternance avec du papier.
+**Pourquoi ces choix** : DESIGN.md (ancien) rejetait le vert, Bodoni et le cobalt, et gardait l'orange : l'orange reste, le vert est écarté. Le crème + serif + terracotta et le noir + vermillon étant des partis pris par défaut, la page est claire, neutre-froide (#F4F4F1), et l'orange sert de matière (bandes) plutôt que d'accent timide. Les angles droits et les filets de journal de l'ancien site sont remplacés par des rayons nets (22 px cartes, pilules pour les boutons). Ce point est à valider par le propriétaire (voir questions).
 
 **Jetons** (clair / sombre)
-- `--paper` #F1F4EE / #0D1512 ; `--card` #FFFFFF / #16211C ; `--ink` #13201A / #EEF2EC ; `--muted` #55645B / #9DB0A5 ; `--line` #D9E0D6 / #263630
-- `--forest` #123D2E / #123D2E (sections de marque) ; `--forest-ink` #F1F4EE ; `--mint` #CFE3D4 (tuiles)
-- `--accent` #E8460F (boutons ; texte blanc, contraste 4,6) / #FF6B35 ; `--accent-ink` #FFFFFF / #1A0A04
-- Logo : `assets/icon-512.png` conservé (D orange sur fond noir). Il tient sur le vert et sur le papier, donc pas de changement.
+- `--paper` #F4F4F1 / #0C0C0D ; `--card` #FFFFFF / #171718 ; `--tile` #E9E9E3 / #121213 ; `--ink` #0E0E0F / #F3F2EE ; `--muted` #585853 / #A6A6A0 ; `--line` #D6D6CE / #2C2C2D
+- `--sun` #FF4A12 / #FF5A24 (aplats et boutons, texte noir dessus : contraste 6,6) ; `--band` #0E0E0F / #1B1B1D (méthode, pied de page)
+- Logo : `assets/icon-512.png` conservé (D orange sur fond noir). Il tient sur le papier, le noir et l'orange.
 
-**Typographie** : Instrument Serif (titres, grands chiffres, regular) et Hanken Grotesk variable (texte, interface). Deux familles auto-hébergées (OFL), latin. Échelle fluide : h1 `clamp(2.6rem, 9vw, 5.6rem)`, h2 `clamp(2rem, 5vw, 3.4rem)`, h3 1.35rem, texte 1.0625rem/1.6, petit 0.875rem (jamais sous 12 px). Mesure 62 caractères. Pas de mots mis en italique ou en couleur dans les titres, pas de libellés en majuscules, pas d'étiquettes au-dessus de chaque section.
+**Typographie** : une seule famille, Hanken Grotesk variable (OFL, auto-hébergée, latin). Titres 750 à 800, interlettrage -0,035 à -0,045 em ; texte 400, 17 px, interligne 1,6. Échelle fluide : h1 `clamp(2.6rem, 9.6vw, 4.9rem)`, h2 `clamp(1.85rem, 4.6vw, 3.1rem)`, h3 1,3 rem, texte 1,0625 rem, petit 0,9 rem (jamais sous 12 px). Mesure : 36 em maximum pour le chapeau. Pas de mot isolé en couleur ou en italique dans les titres, pas de libellés en majuscules, pas d'étiquette au-dessus de chaque section.
 
-**Grille** : conteneur 1180 px, marges 20 px mobile / 40 px desktop ; sections espacées de `clamp(64px, 10vw, 128px)` ; cartes en grille auto-fit.
-**Rayons** : 999 px boutons, 22 px grandes cartes, 14 px champs et petites tuiles.
-**Composants** : bouton primaire (orange) / secondaire (contour) / lien ; carte service ; carte prix ; carte automatisation ; cadre navigateur et cadre téléphone ; accordéon `details` ; puce de filtre ; chronologie ; bandeau vert d'appel final ; panneau de chat.
-**Mouvement** : un seul moment d'orchestration (entrée du hero et de la bande de captures) ; apparition douce des sections par IntersectionObserver ; tout est coupé avec `prefers-reduced-motion`. Pas de bibliothèque : GSAP et Lenis sont retirés.
-**Accessibilité** : focus visible, cibles >= 44 px sur mobile, contraste AA, `lang` mis à jour, thème clair/sombre mémorisé.
+**Grille** : conteneur 1200 px, marges `clamp(20px, 5vw, 48px)` ; sections espacées de `clamp(64px, 9vw, 120px)` ; cartes en grilles CSS (2, 3, 4 ou 5 colonnes selon la largeur). Navigation en ligne dès 1040 px, panneau plein écran en dessous.
+**Rayons** : 99 px boutons et puces, 22 px cartes, 12 px champs et petites tuiles.
+**Composants** : bouton orange / contour / noir ; carte audience et service ; carte automatisation (deux prix) ; formule (pack) ; cadre navigateur et cadre téléphone ; étapes numérotées (vraie séquence) ; chronologie ; accordéon `details` ; puce de filtre ; bandeau orange avec le D ; panneau de l'assistant (clair et sombre).
+**Mouvement** : une seule séquence d'orchestration à l'arrivée (titre, texte, boutons, preuves, puis captures en cascade) ; survol discret des cartes ; rien d'autre. Tout est coupé avec `prefers-reduced-motion`. Aucune bibliothèque : GSAP et Lenis sont retirés (dépendances supprimées de `package.json`).
+**Accessibilité** : focus visible orange, cibles >= 44 px (>= 32 px vérifié par script), contraste AA, `lang` mis à jour, thème clair/sombre mémorisé, ordre du DOM = ordre de lecture.
 
 ## 6. Principes de rédaction
 
@@ -83,4 +82,5 @@ URLs conservées à l'identique (l'assistant et le référencement les citent) ;
 
 - Build : `npm run build` (connaissances, puis `scripts/build.mjs`) produit `dist/`. Cloudflare Pages publie `dist` ; la copie `docs/` n'est plus générée (elle n'était qu'une compatibilité de tests ; ce dossier contient désormais la documentation).
 - Contenu : `src/*.mjs` (données) et `scripts/pages.mjs` (gabarits). Chaque chaîne est écrite `t('français', 'English')` ; le build écrit `locales/en.json` (clé = chaîne française), lu par `app.js` pour la bascule. `scripts/i18n-check.mjs` vérifie qu'aucune chaîne n'est sans traduction.
+- Vérifications : `npm test` (tests de contenu, liens, prix, SEO, contrats), `node scripts/i18n-check.mjs` (0 manquant), `tests/e2e/flows.mjs` (parcours commande, devis et assistant contre une API simulée, avec Playwright, non lancé par `npm test`).
 - JS : `app.js` (thème, langue, menu, filtres, formulaires, prix), `chat.js` (assistant, repris, sans canevas décoratif). Contrats API conservés : `portfolio-api`, action `enquiry` (`requestId`, `name`, `email`, `service`, `brief` préfixé `Réf. CMD-XXXXXX`, `phone`, `website` piège, `locale`) et action `chat`.

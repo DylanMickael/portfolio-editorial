@@ -6,8 +6,7 @@ HTTPS actif, GitHub Pages désactivé et ancien projet Vercel en pause.
 ## Préparation livrée
 
 Le build génère `dist/_headers` : HSTS, `nosniff`, Referrer-Policy et cache des assets
-reprennent `vercel.json`. Aucune nouvelle dépendance. Le dossier `docs/` reste une copie
-générée pour la compatibilité des tests ; sa présence ne nécessite pas de publier GitHub Pages.
+reprennent `vercel.json`. Aucune nouvelle dépendance. Depuis le site v2, le build ne génère plus de copie `docs/` : seul `dist/` est publié et `docs/` contient la documentation.
 
 Contrôles : `npm run build` réussi et `npm test` : 66 tests réussis. Ces tests sont locaux
 et ne prouvent pas un déploiement Cloudflare. Le projet n'expose pas de script TypeScript

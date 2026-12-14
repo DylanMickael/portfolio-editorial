@@ -12,9 +12,9 @@ npm run build
 python3 -m http.server --directory dist 4173
 ```
 
-Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dictionnaire anglais et copie le site dans `dist/` et `docs/`. `docs/` reste utilisé par les tests ; sa présence n'implique pas une publication GitHub Pages.
+Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dictionnaire anglais et produit le site dans `dist/` (seul dossier publié). `docs/` contient la documentation (voir `docs/site-v2.md`). `npm test` lit `dist/` : lancer `npm run build` avant.
 
-- `src/services.mjs` : contenu des services, des réalisations, de la méthode et des questions. `scripts/pages.mjs` : les pages. `src/layout.html` : en-tête, messagerie, pied de page. Ne pas modifier `dist/` ni `docs/`, ils sont générés.
+- `src/services.mjs` : contenu des services, des réalisations, de la méthode et des questions. `scripts/pages.mjs` : les pages. `scripts/ui.mjs` : coque de page (en-tête, messagerie, pied de page) et composants partagés. `src/i18n.mjs` : `T('français', 'English')`, le build écrit `locales/en.json`. Ne pas modifier `dist/`, il est généré.
 - `locale.js`, `locales/en.json` : langue, thème et traductions. `translations.js` est généré au build.
 - `src/seo.json` : titres et descriptions de chaque page. Défilement : `lenis` (MIT).
 - `features.js` : prix affichés et demande en trois étapes. `chat.js` : messagerie. `motion.js`, `points.js` : animations.

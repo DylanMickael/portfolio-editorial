@@ -9,7 +9,7 @@
 - `news2.webp` : photographie de la soutenance de licence du 17 janvier 2025, ancien portfolio, `/assets/img/news/news2.jfif`.
 - `project2.webp` : aperçu de Haj’aina provenant de l’ancien portfolio de Dylan.
 - `lova.webp` : capture de la présentation publique https://dylanmickael.github.io/lova-devfest-2026/.
-- `archivo.woff2` (titres) et `host-grotesk.woff2` (texte) : polices variables de Google Fonts, distribuées par Fontsource. Licences OFL dans `OFL-archivo.txt` et `OFL-hostgrotesk.txt`.
+- `hanken-grotesk.woff2` : Hanken Grotesk variable (latin), distribuée par Fontsource, licence OFL dans `OFL-hanken-grotesk.txt`. Seule police du site.
 
 Les images ont été converties en WebP. Aucun visuel de projet ni portrait n’a été généré par IA. Les autres aperçus conservés dans `assets/` sont des sources issues de l’ancien portfolio et ne sont pas inclus dans le build public.
 
@@ -18,7 +18,6 @@ Les images ont été converties en WebP. Aucun visuel de projet ni portrait n’
 - `facebook-0.webp` : photo publique du podium DevFest2026, publication personnelle du22novembre2026.
 - `facebook-1.webp` : photo publique de soutenance de master, publication personnelle du20novembre2026.
 - `voice.webp` : photographie du Novembre Numérique AFT2026, retour en images de Rendez-vous à l’AF Antananarivo partagé le10novembre sur le profil de Dylan ; marque de crédit AFT conservée dans l’image source.
-- `anton.ttf` : police Anton via Google Fonts. Licence SIL OFL incluse (`OFL-anton.txt`).
 
 Les photographies de soutenance de licence de janvier2025 et de master sont distinctes. Seuls les faits publics et pertinents de Facebook sont repris dans la page.
 
