@@ -673,7 +673,7 @@ body{font-size:17px}
 .course-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.course-top .mini{display:block;width:56px;color:var(--accent-title)}
 .course-program{border-top:1px solid var(--card-line);padding-top:6px}.course-program summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:700;cursor:pointer;list-style:none}.course-program summary::-webkit-details-marker{display:none}.course-program .icon{transition:transform .3s}.course-program[open] .icon{transform:rotate(135deg)}
 .course-list{display:grid;gap:6px;padding:4px 0 8px 20px;list-style:decimal;color:var(--muted);font-size:15.5px}.course-list li{padding:0}
-.gains .card h3{font-size:19px}
+.get-cards .card h3{font-size:19px}
 .when-cards .card{font-family:var(--title);font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--text);min-height:96px;justify-content:center}
 .step-cards{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .step-cards .card{gap:8px}.step-n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#15130f;font-weight:800;font-family:var(--title)}
@@ -782,3 +782,7 @@ input:not([type=radio]):not([type=checkbox]),select,textarea{border-radius:10px}
 .orgs ul{margin:0}
 .compare tbody th a{display:inline-flex;align-items:center;min-height:32px}
 @media(max-width:400px){.brand{font-size:16px;gap:8px}.brand-mark{width:26px;height:26px}.site-header{gap:6px}.header-tools button{min-width:40px}}
+@media(min-width:1000px){.work-cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+.course-program summary,.course-program summary *{color:var(--text)}
+@media(max-width:1000px){.site-header .mega a{border-bottom:0}}
+.guide-main{display:grid;gap:12px;align-content:start}.phero-card .big{justify-items:start}.phero-card .money strong{color:var(--text)}
