@@ -944,6 +944,8 @@ window.PORTFOLIO_EN={
   "Commandez une automatisation n8n ou un guide : vos coordonnées, puis la référence et les moyens de paiement Orange Money, MVola ou Taptap Send.": "Order an n8n automation or a guide: your details, then the reference and the payment options Orange Money, MVola or Taptap Send.",
   "Montant à payer :": "Amount to pay:",
   "automatisations": "automations",
-  "automatisation": "automation"
+  "automatisation": "automation",
+  "Huit automatisations n8n à prix fixe, et un guide pour obtenir votre nom de domaine gratuitement.": "Eight n8n automations at fixed prices, and a guide to get your free domain name.",
+  "Huit automatisations n8n à prix fixe.": "Eight n8n automations at fixed prices."
 }
 ;

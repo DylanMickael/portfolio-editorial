@@ -5,6 +5,7 @@ import {join,dirname} from 'node:path';
 import {audit} from '../scripts/i18n-check.mjs';
 import {formatPrice} from '../scripts/pricing.mjs';
 import {pages} from '../scripts/pages.mjs';
+import {catalogue} from '../src/catalogue.mjs';
 const pricing=JSON.parse(readFileSync('pricing.json','utf8'));
 const base=JSON.parse(readFileSync('supabase/functions/portfolio-api/knowledge.json','utf8'));
 const file=p=>p.path===''||p.path.endsWith('/')?p.path+'index.html':p.path;
@@ -28,8 +29,8 @@ test('no rounded corner, two families and one vermilion',()=>{const css=readFile
  for(const f of ['site.css','src/layout.html','scripts/pages.mjs','points.js','favicon.svg'])assert.doesNotMatch(readFileSync(f,'utf8'),/bodoni|tiktok|#0f4a35|#1f3bff|#0c1a4b|#ffd166|#f6c945/i,f);});
 test('the menu offers the quote and the chat shows a mark, not a photo',()=>{for(const p of pages){assert.match(html(p),/<nav id="site-nav"[^>]*>.*class="nav-quote".*<\/nav><div class="header-tools"/);assert.doesNotMatch(html(p),/dylan-avatar/);assert.equal((html(p).match(/class="chat-mark"/g)||[]).length,2);}});
 test('rules stay thin',()=>{const css=readFileSync('site.css','utf8');assert.deepEqual([...css.matchAll(/(?:border[a-z-]*|outline):([\d.]+)px solid/g)].map(m=>+m[1]).filter(v=>v>2),[]);assert.doesNotMatch(css,/border(?:-top|-bottom|-left|-block)?:1px solid/);});
-test('pages balance text and pictures',()=>{for(const p of pages.filter(p=>!/^(questions|contact|404)/.test(p.path))){const m=html(p).match(/<main[\s\S]*<\/main>/)[0].replace(/<dialog[\s\S]*?<\/dialog>/g,'').replace(/<section class="catalogue[\s\S]*?<\/section>/g,''),words=m.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length,pics=(m.match(/<img|<canvas/g)||[]).length;const [min,max]=p.path===''?[500,920]:p.path==='formations/'?[40,640]:[40,560];assert.ok(words>=min&&words<=max,`${p.path||'accueil'} ${words} mots`);assert.ok(pics>=1,p.path);}});
-test('the home page previews every page of the site',()=>{const m=html(pages[0]).match(/<main[\s\S]*<\/main>/)[0];for(const p of pages.filter(p=>p.path&&p.path!=='404.html'))assert.ok(m.includes(`href="${p.path}"`)||m.includes(`href="${p.path}?`),p.path);});
+test('pages balance text and pictures',()=>{for(const p of pages.filter(p=>!/^(questions|contact|404)/.test(p.path))){const m=html(p).match(/<main[\s\S]*<\/main>/)[0].replace(/<dialog[\s\S]*?<\/dialog>/g,'').replace(/<section class="catalogue[\s\S]*?<\/section>/g,''),words=m.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length,pics=(m.match(/<img|<canvas/g)||[]).length;const [min,max]=p.path===''?[500,920]:p.path==='formations/'?[40,640]:p.path==='formations/'?[40,640]:/^automatisations\/.+\//.test(p.path)?[40,700]:[40,560];assert.ok(words>=min&&words<=max,`${p.path||'accueil'} ${words} mots`);assert.ok(pics>=1,p.path);}});
+test('the home page previews every page of the site',()=>{const m=html(pages[0]).match(/<main[\s\S]*<\/main>/)[0];for(const p of pages.filter(p=>p.path&&p.path!=='404.html'&&p.path!=='commande/'&&!p.automation))assert.ok(m.includes(`href="${p.path}"`)||m.includes(`href="${p.path}?`),p.path);});
 test('prices stay where people look for them: none on the home page, one per service, three on each service page',()=>{for(const p of pages){const n=(html(p).match(/<main[\s\S]*<\/main>/)[0].replace(/<dialog[\s\S]*?<\/dialog>/g,'').match(/<strong data-price=/g)||[]).length,want=p.path==='formations/'?6:p.service?3:p.path==='services/'?5:0;assert.equal(n,want,p.path||'accueil');}assert.doesNotMatch(html(pages[0]).match(/<main[\s\S]*<\/main>/)[0],/\d Ar\b/);});
 test('price bars share one scale, from 0 to 2 000 000 Ar',()=>{for(const p of pages.filter(p=>p.service)){const w=[...html(p).matchAll(/--w:([\d.]+)%/g)].map(m=>+m[1]);assert.deepEqual(w,pricing.services[p.service.key].packs.map(v=>+(v/20000).toFixed(2)));}});
 test('the menu button is an icon with a name',()=>{for(const p of pages)assert.match(html(p),/<button class="menu-toggle"[^>]*aria-label="Ouvrir le menu"><svg[\s\S]*?<\/svg><\/button>/);});
@@ -39,7 +40,7 @@ test('search engines: short unique titles, full descriptions, one language, vali
  const seen=new Set();for(const p of pages){const h=html(p),g=JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
   assert.doesNotMatch(h,/hreflang/);if(p.path==='404.html'){assert.match(h,/name="robots" content="noindex"/);assert.doesNotMatch(h,/rel="canonical"/);continue;}
   assert.ok(p.title.length>=30&&p.title.length<=60,`${p.path} titre ${p.title.length}`);assert.ok(p.description.length>=120&&p.description.length<=160,`${p.path} description ${p.description.length}`);assert.ok(!seen.has(p.description));seen.add(p.description);
-  assert.match(h,/name="robots" content="index, follow/);for(const m of ['og:image:alt','og:site_name','twitter:title','twitter:image'])assert.ok(h.includes(`"${m}"`),p.path+m);
+  assert.match(h,p.noindex?/name="robots" content="noindex/:/name="robots" content="index, follow/);for(const m of ['og:image:alt','og:site_name','twitter:title','twitter:image'])assert.ok(h.includes(`"${m}"`),p.path+m);
   const og=h.match(/og:image" content="[^"]*assets\/([^"]+)"/)[1];assert.ok(existsSync('docs/assets/'+og),og);
   const types=g.map(x=>x['@type']);assert.ok(types.includes('Person')&&types.includes('WebSite'));if(p.path)assert.ok(types.includes('BreadcrumbList'),p.path);if(p.service||p.path==='questions/')assert.ok(types.includes('FAQPage'));if(p.work)assert.ok(types.includes('CreativeWork'));
   for(const b of g.filter(x=>x['@type']==='BreadcrumbList'))for(const i of b.itemListElement)assert.ok(i.name&&i.item.startsWith('https://'),p.path);
@@ -53,3 +54,47 @@ test('the menu says Formations',()=>{for(const p of pages)assert.match(html(p),/
 test('the chat follows the visible area and keeps one quiet header',()=>{const j=readFileSync('chat.js','utf8'),c=readFileSync('site.css','utf8');assert.match(j,/visualViewport/);assert.match(c,/height:var\(--seen,100dvh\)/);for(const p of pages)assert.doesNotMatch(html(p),/répond tout de suite<|Assistant de Dylan/);});
 test('trainings are priced per person',()=>{const h=html(pages.find(p=>p.path==='formations/'));assert.equal((h.match(/class="unit">par personne/g)||[]).length,3);});
 test('each service opens a window with what it includes',()=>{const h=html(pages.find(p=>p.path==='services/')),d=h.match(/<dialog[\s\S]*?<\/dialog>/g);assert.equal(d.length,5);for(const x of d){assert.equal(x.match(/<strong data-price=/g).length,3);assert.ok(h.includes(`data-dialog="${x.match(/id="([^"]+)"/)[1]}"`));}});
+
+// Catalogue restructure: /automatisations/, one page per automation, /commande/.
+const slugs=catalogue.map(c=>c.slug),pageOf=path=>pages.find(p=>p.path===path),main=p=>html(p).match(/<main[\s\S]*<\/main>/)[0];
+const eurRound=v=>formatPrice(Math.round(v*pricing.rate/1000)*1000,'fr');
+test('the catalogue has its own list and one page per automation, all in the sitemap',()=>{
+ assert.equal(slugs.length,8);assert.ok(pageOf('automatisations/'));const map=readFileSync('docs/sitemap.xml','utf8');
+ for(const s of slugs){assert.ok(pageOf(`automatisations/${s}/`),s);assert.ok(map.includes(`/automatisations/${s}/<`),s);}
+ assert.ok(map.includes('/automatisations/<'));assert.ok(!map.includes('/commande/<'),'the order page stays out of the sitemap');});
+test('the list shows every automation with both prices, euro first and rounded ariary beneath',()=>{
+ const m=main(pageOf('automatisations/'));assert.equal((m.match(/class="auto-card"/g)||[]).length,8);
+ for(const c of catalogue){const [a,b]=pricing.catalogue.offers[c.slug];assert.ok(m.includes(`automatisations/${c.slug}/"`),c.slug);
+  for(const v of [a,b])assert.ok(m.includes(`<span class="money"><strong data-eur="${v}">${v} €</strong><small data-eur="${v}" data-cur="MGA">${eurRound(v)}</small></span>`),c.slug+v);}
+ assert.ok(m.includes('data-filters')&&m.includes('data-metiers=')&&m.includes('data-outils='),'filter hooks without JS dependence');});
+test('every automation page carries the ten blocks, five questions and two formulas',()=>{
+ for(const c of catalogue){const p=pageOf(`automatisations/${c.slug}/`),m=main(p),[a,b]=pricing.catalogue.offers[c.slug];
+  for(const id of ['formulas-title','change-title','flow-title','tools-title','who-title','given-title','delay-title','faq-title','others-title'])assert.ok(m.includes(`id="${id}"`),c.slug+id);
+  assert.equal((m.match(/<details>/g)||[]).length,5,c.slug);assert.equal(c.faq.length,5);assert.equal((m.match(/<ol class="flow"[\s\S]*?<\/ol>/)[0].match(/<li>/g)||[]).length,c.flow.length);
+  assert.ok(m.includes(`/commande/?offre=${c.slug}&amp;formule=modele`)||m.includes(`commande/?offre=${c.slug}&amp;formule=modele`),c.slug);assert.ok(m.includes(`offre=${c.slug}&amp;formule=cle-en-main`),c.slug);
+  assert.ok(m.includes(`data-eur="${a}"`)&&m.includes(`data-eur="${b}"`),c.slug);
+  const g=JSON.parse(html(p).match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];assert.ok(g.some(x=>x['@type']==='Product'&&x.offers.length===2),c.slug);assert.ok(g.some(x=>x['@type']==='FAQPage'),c.slug);}});
+test('purchase buttons lead to the order page, never to the quote form',()=>{
+ for(const p of pages){const h=html(p);for(const o of [...slugs,'nom-de-domaine-gratuit'])assert.ok(!h.includes(`contact/?service=automation&amp;offre=${o}`)&&!h.includes(`contact/?service=training&amp;offre=${o}`),p.path+o);}
+ const g=html(pages.find(p=>p.path==='formations/'));assert.ok(g.includes('commande/?offre=nom-de-domaine-gratuit&amp;formule=guide'));});
+test('the order page offers a form, every product link and no unresolved checkout',()=>{
+ const p=pageOf('commande/'),h=html(p);assert.match(h,/name="robots" content="noindex/);
+ for(const n of ['name','email','phone','country'])assert.ok(h.includes(`name="${n}"`),n);
+ for(const x of [...slugs.map(s=>`offre=${s}&amp;formule=cle-en-main`),'offre=nom-de-domaine-gratuit&amp;formule=guide'])assert.ok(h.includes(x),x);
+ for(const x of ['032 80 408 60','034 50 156 58','https://wa.me/261328040860','Taptap Send'])assert.ok(h.includes(x),x);
+ const js=readFileSync('features.js','utf8');assert.match(js,/action:'enquiry'/);assert.match(js,/orderRef/);assert.match(js,/Commande : \$\{offer\.name\}/);
+ for(const c of catalogue)assert.equal(typeof c.checkoutUrl,'string');
+ const bundle=readFileSync('docs/pricing.js','utf8');for(const s of slugs)assert.ok(bundle.includes(`"${s}":{"name"`),s);assert.ok(bundle.includes('"nom-de-domaine-gratuit":{"name"'));});
+test('the order brief and service fit the Supabase validation',()=>{
+ const api=readFileSync('supabase/functions/portfolio-api/index.ts','utf8');assert.match(api,/\['presence','digital','automation','training','advisory'\]/);
+ const bundle=readFileSync('docs/pricing.js','utf8'),services=new Set([...bundle.matchAll(/"service":"(\w+)"/g)].map(m=>m[1]));for(const s of services)assert.ok(['automation','training'].includes(s),s);
+ const brief=`Réf. CMD-ABC123 — Commande : ${catalogue[0].name} — Modèle seul — 39 € (194 000 Ar) — Pays : Madagascar`;assert.ok(brief.length>=10&&brief.length<=4000);});
+test('the menu reads Services, Automatisations, Formations, Réalisations, À propos, then the quote button',()=>{
+ for(const p of pages){const nav=html(p).match(/<nav id="site-nav"[^>]*>(.*?)<\/nav>/)[1];assert.deepEqual([...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m=>m[1]),['Services','Automatisations','Formations','Réalisations','À propos','Demander un devis'],p.path);}
+ assert.match(html(pageOf('automatisations/')),/data-nav="automatisations" aria-current="page"/);});
+test('the home page has two doors and a short list of featured automations; the services page only teases the catalogue',()=>{
+ const m=main(pages[0]);assert.ok(m.includes('id="doors-title"')&&m.includes('href="automatisations/"')&&m.includes('href="services/"'));assert.ok(m.includes('commande/?offre=nom-de-domaine-gratuit&amp;formule=guide'));assert.equal((m.match(/class="door-list"[\s\S]*?<\/ul>/)[0].match(/<li>/g)||[]).length,3);
+ const s=html(pageOf('services/automatisation-ia/'));assert.ok(!s.includes('id="catalogue-title"')&&!s.includes('class="auto-card"'));assert.ok(s.includes('id="ready-title"')&&s.includes('href="../../automatisations/"'));});
+test('the knowledge base names the order page and each automation page',()=>{
+ const d=base.find(x=>x.id==='offer-catalogue');assert.match(d.fr,/\/automatisations\/relance-factures\//);assert.match(d.fr,/\/commande\//);assert.match(d.en,/\/commande\//);assert.equal(d.url,'https://dylanrakotonarivo.com/automatisations/');});
+test('no purchased content leaks: no workflow JSON or guide text on the site',()=>{for(const p of pages)assert.doesNotMatch(html(p),/"nodes"\s*:|"connections"\s*:|GUIDE\.md/,p.path);});
