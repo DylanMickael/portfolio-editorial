@@ -9,7 +9,7 @@
  const pricing=window.PORTFOLIO_PRICING;
  const money=(v,cur='EUR')=>window.formatPrice(v,window.portfolioLang,cur,pricing.rate);
  function renderPrices(){document.querySelectorAll('[data-price]').forEach(el=>{const [k,i]=el.dataset.price.split(':');el.textContent=money(pricing.services[k].packs[i],el.dataset.cur);});}
- function renderOffers(){document.querySelectorAll('[data-eur]').forEach(el=>{const v=+el.dataset.eur;el.textContent=el.dataset.cur==='MGA'?money(v*pricing.rate,'MGA'):(window.portfolioLang==='fr'?v+' €':'€'+v);});}
+ function renderOffers(){document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=money(+el.dataset.ar,el.dataset.cur);});}
  document.addEventListener('portfolio:language',()=>{renderPrices();renderOffers();});renderPrices();renderOffers();
  const form=document.querySelector('.project-wizard');
  if(!form)return;

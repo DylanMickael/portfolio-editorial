@@ -7,15 +7,13 @@ const {rate,services,catalogue:offerPrices}=JSON.parse(await readFile('pricing.j
 const english=JSON.parse(await readFile('locales/en.json','utf8'));
 const both=(v,lang)=>`${formatPrice(v,lang,'EUR',rate)} (${formatPrice(v,lang,'MGA',rate)})`;
 const prices=(text,lang)=>text.replace(/\{\{prices:(\w+)\}\}/g,(_,k)=>services[k].packs.map(v=>both(v,lang)).join(', ')).replace(/\{\{price:(\w+):(\d)\}\}/g,(_,k,i)=>both(services[k].packs[i],lang));
-// Catalogue prices are written in euros in pricing.json; the ariary is derived from the rate, as on the site.
-const eur=(v,lang)=>`${lang==='fr'?`${v} €`:`€${v}`} (${formatPrice(v*rate,lang)})`;
 const tr=(text,lang)=>lang==='fr'?text:english[text]||text;
 const catalogueText=lang=>catalogue.map(c=>{const [diy,turnkey]=offerPrices.offers[c.slug];return lang==='fr'
- ?`« ${c.name} » : ${c.problem} ${c.result} Modèle à installer soi-même ${eur(diy,lang)} ; mise en place clé en main ${eur(turnkey,lang)}.`
- :`“${tr(c.name,lang)}”: ${tr(c.problem,lang)} ${tr(c.result,lang)} Template to install yourself ${eur(diy,lang)}; turnkey setup ${eur(turnkey,lang)}.`;}).join(' ');
+ ?`« ${c.name} » : ${c.problem} ${c.result} Modèle à installer soi-même ${both(diy,lang)} ; mise en place clé en main ${both(turnkey,lang)}.`
+ :`“${tr(c.name,lang)}”: ${tr(c.problem,lang)} ${tr(c.result,lang)} Template to install yourself ${both(diy,lang)}; turnkey setup ${both(turnkey,lang)}.`;}).join(' ');
 const guidesText=lang=>products.map(p=>{const v=offerPrices.products[p.slug][0];return lang==='fr'
- ?`« ${p.name} » : ${p.description} Guide PDF illustré en ${p.parts.length} parties (${p.parts.join(', ')}), ${eur(v,lang)}.`
- :`“${tr(p.name,lang)}”: ${tr(p.description,lang)} Illustrated PDF guide in ${p.parts.length} parts (${p.parts.map(x=>tr(x,lang)).join(', ')}), ${eur(v,lang)}.`;}).join(' ');
+ ?`« ${p.name} » : ${p.description} Guide PDF illustré en ${p.parts.length} parties (${p.parts.join(', ')}), ${both(v,lang)}.`
+ :`“${tr(p.name,lang)}”: ${tr(p.description,lang)} Illustrated PDF guide in ${p.parts.length} parts (${p.parts.map(x=>tr(x,lang)).join(', ')}), ${both(v,lang)}.`;}).join(' ');
 const expand=(text,lang)=>text.replace('{{catalogue}}',()=>catalogueText(lang)).replace('{{guides}}',()=>guidesText(lang));
 const docs=[];
 for(const file of (await readdir('knowledge')).filter(f=>f.endsWith('.md')).sort()){

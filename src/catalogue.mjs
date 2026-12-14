@@ -1,4 +1,4 @@
-// Ready-made automations and downloadable guides. Prices (EUR) live in pricing.json under "catalogue".
+// Ready-made automations and downloadable guides. Prices (MGA) live in pricing.json under "catalogue".
 export const catalogue = [
  {slug:'relance-factures',name:'Relance automatique des factures impayées',problem:'Vous relancez vos clients à la main, et certaines factures dorment.',result:'Chaque facture en retard déclenche une relance polie, puis une alerte pour vous.'},
  {slug:'prospects-crm',name:'Demandes du site vers votre CRM, avec alerte',problem:'Les demandes du site se perdent dans une boîte mail.',result:'Chaque demande arrive dans votre CRM et vous êtes prévenu tout de suite.'},
