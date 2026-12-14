@@ -69,8 +69,8 @@ test('the list shows every automation with both prices, euro first and rounded a
  assert.ok(m.includes('data-filters')&&m.includes('data-metiers=')&&m.includes('data-outils='),'filter hooks without JS dependence');});
 test('every automation page carries the ten blocks, five questions and two formulas',()=>{
  for(const c of catalogue){const p=pageOf(`automatisations/${c.slug}/`),m=main(p),[a,b]=pricing.catalogue.offers[c.slug];
-  for(const id of ['formulas-title','change-title','flow-title','tools-title','who-title','given-title','delay-title','faq-title','others-title'])assert.ok(m.includes(`id="${id}"`),c.slug+id);
-  assert.equal((m.match(/<details>/g)||[]).length,5,c.slug);assert.equal(c.faq.length,5);assert.equal((m.match(/<ol class="flow"[\s\S]*?<\/ol>/)[0].match(/<li>/g)||[]).length,c.flow.length);
+  for(const id of ['formulas-title','change-title','flow-title','facts-title','faq-title','others-title'])assert.ok(m.includes(`id="${id}"`),c.slug+id);
+  assert.equal((m.match(/<details>/g)||[]).length,5,c.slug);assert.equal(c.faq.length,5);assert.equal((m.match(/<ol class="flow"[\s\S]*?<\/ol>/)[0].match(/<li[ >]/g)||[]).length,c.flow.length);
   assert.ok(m.includes(`/commande/?offre=${c.slug}&amp;formule=modele`)||m.includes(`commande/?offre=${c.slug}&amp;formule=modele`),c.slug);assert.ok(m.includes(`offre=${c.slug}&amp;formule=cle-en-main`),c.slug);
   assert.ok(m.includes(`data-eur="${a}"`)&&m.includes(`data-eur="${b}"`),c.slug);
   const g=JSON.parse(html(p).match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];assert.ok(g.some(x=>x['@type']==='Product'&&x.offers.length===2),c.slug);assert.ok(g.some(x=>x['@type']==='FAQPage'),c.slug);}});

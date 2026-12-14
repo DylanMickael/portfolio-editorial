@@ -910,7 +910,6 @@ window.PORTFOLIO_EN={
   "Que souhaitez-vous commander ?": "What would you like to order?",
   "Votre commande": "Your order",
   "Formule": "Option",
-  "Guide PDF": "PDF guide",
   "Voir la fiche": "See the details",
   "Nom": "Name",
   "WhatsApp ou téléphone (facultatif)": "WhatsApp or phone (optional)",
@@ -946,6 +945,11 @@ window.PORTFOLIO_EN={
   "automatisations": "automations",
   "automatisation": "automation",
   "Huit automatisations n8n à prix fixe, et un guide pour obtenir votre nom de domaine gratuitement.": "Eight n8n automations at fixed prices, and a guide to get your free domain name.",
-  "Huit automatisations n8n à prix fixe.": "Eight n8n automations at fixed prices."
+  "Huit automatisations n8n à prix fixe.": "Eight n8n automations at fixed prices.",
+  "Livraison": "Delivery",
+  "Sous 24 h ouvrées": "Within 24 business hours",
+  "Workflow n8n et guide": "n8n workflow and guide",
+  "Étape": "Step",
+  "En pratique": "In practice"
 }
 ;
