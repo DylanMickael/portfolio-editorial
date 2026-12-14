@@ -3,6 +3,8 @@
 export const metiers = [['finance', 'Facturation'], ['ventes', 'Ventes'], ['rendez-vous', 'Rendez-vous'], ['relation', 'Relation client'], ['marketing', 'Marketing']];
 export const outils = [['google', 'Google'], ['email', 'E-mail'], ['telegram', 'Telegram'], ['ia', 'IA'], ['reseaux', 'Réseaux sociaux']];
 // checkoutUrl: hosted card-payment link, Polar checkout link for the "modèle seul" / guide formula only (never clé en main). When set, the order page shows the card button for that formula.
+// Card payments go live only once the Polar account is approved (it is in test mode until then).
+export const cardPayments = false;
 export const catalogue = [
  {slug:'relance-factures',name:'Relance automatique des factures impayées',short:'Relance des factures impayées',problem:'Vous relancez vos clients à la main, et certaines factures dorment.',result:'Chaque facture en retard déclenche une relance polie, puis une alerte pour vous.',
   detail:'Chaque matin à 9 h, le flux lit votre feuille Factures et envoie le message adapté au retard : un rappel poli à J+3, puis des relances plus fermes à J+10 et J+20. Les textes sont modifiables.',
@@ -54,5 +56,5 @@ export const catalogue = [
   faq:[['L’accès à l’API est-il immédiat ?','Non, Google doit approuver votre demande d’accès.'],['Les réponses sont-elles publiées seules ?','Non, vous les validez dans Sheets.'],['Puis-je envoyer les demandes par SMS ?','Le texte est prêt ; il faut brancher un fournisseur de SMS.'],['Est-il autorisé de demander des avis ?','Oui, sans récompense et sans trier les clients satisfaits.'],['Que faire d’un avis négatif ?','L’IA propose de poursuivre en privé. Relisez toujours avant de publier.']]}
 ];
 export const products = [
- {slug:'nom-de-domaine-gratuit',name:'Obtenir et configurer un nom de domaine gratuit',description:'Un guide PDF illustré, pas à pas, pour avoir votre adresse web sans payer.',parts:['Offre et conditions','Réservation','Activation','DNS'],pages:12,checkoutUrl:'https://buy.polar.sh/polar_cl_dgeCjIfN7hT4rdyO9GmN8mXa2GQUWMvJOIyOI070GQ7',who:'Indépendants, étudiants, porteurs de projet et développeurs juniors.',result:'Votre domaine actif et relié à votre site.'}
+ {slug:'nom-de-domaine-gratuit',name:'Nom de domaine gratuit et adresse e-mail pro',description:'Un guide PDF illustré, pas à pas : votre adresse web sans payer le domaine, puis votre boîte contact@ prête à écrire aux clients.',parts:['Offre et conditions','Réservation','Activation','DNS','E-mail pro'],pages:15,checkoutUrl:'https://buy.polar.sh/polar_cl_dgeCjIfN7hT4rdyO9GmN8mXa2GQUWMvJOIyOI070GQ7',who:'Indépendants, étudiants, porteurs de projet et développeurs juniors.',result:'Votre domaine actif, relié à votre site, et une adresse contact@ qui arrive en boîte de réception.'}
 ];
