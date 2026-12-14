@@ -2,10 +2,82 @@
   "rate": 4980,
   "note": "Prix de départ en ariary. Seul fichier à modifier pour changer les prix, puis npm run build. Le taux EUR est indicatif (4 979 Ar le 1er décembre 2026).",
   "services": {
-    "presence": {"packs": [699000, 1200000, 2000000]},
-    "digital": {"packs": [990000, 1500000, 2000000]},
-    "automation": {"packs": [699000, 1100000, 1800000]},
-    "training": {"packs": [49000, 179000, 399000]},
-    "advisory": {"packs": [699000, 990000, 1900000]}
+    "presence": {
+      "packs": [
+        699000,
+        1200000,
+        2000000
+      ]
+    },
+    "digital": {
+      "packs": [
+        990000,
+        1500000,
+        2000000
+      ]
+    },
+    "automation": {
+      "packs": [
+        699000,
+        1100000,
+        1800000
+      ]
+    },
+    "training": {
+      "packs": [
+        49000,
+        179000,
+        399000
+      ]
+    },
+    "advisory": {
+      "packs": [
+        699000,
+        990000,
+        1900000
+      ]
+    }
+  },
+  "catalogue": {
+    "note": "Prix en euros (modèle à installer soi-même, mise en place clé en main). Ariary = euros x rate.",
+    "offers": {
+      "relance-factures": [
+        39,
+        290
+      ],
+      "prospects-crm": [
+        39,
+        299
+      ],
+      "rendez-vous-rappels": [
+        29,
+        149
+      ],
+      "onboarding-client": [
+        49,
+        390
+      ],
+      "devis-pdf": [
+        39,
+        249
+      ],
+      "publication-reseaux": [
+        29,
+        199
+      ],
+      "support-email-ia": [
+        49,
+        349
+      ],
+      "avis-google": [
+        19,
+        129
+      ]
+    },
+    "products": {
+      "nom-de-domaine-gratuit": [
+        9
+      ]
+    }
   }
 }

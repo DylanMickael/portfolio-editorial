@@ -1,14 +1,26 @@
 // Page bodies. Links are written from the site root ("@/services/") and made relative by the build.
 import {readFileSync} from 'node:fs';
+import {formatPrice} from './pricing.mjs';
 import {services, works, faq, steps} from '../src/services.mjs';
+import {catalogue, products} from '../src/catalogue.mjs';
 const seo = JSON.parse(readFileSync(new URL('../src/seo.json', import.meta.url), 'utf8'));
-const tariff = JSON.parse(readFileSync(new URL('../pricing.json', import.meta.url), 'utf8')).services;
+const pricingFile = JSON.parse(readFileSync(new URL('../pricing.json', import.meta.url), 'utf8'));
+const tariff = pricingFile.services;
 const motif = {presence: 'site', digital: 'tool', automation: 'flow', training: 'voice', advisory: 'route'};
 const drawing = (name, cls = 'motif') => `<canvas class="${cls}" data-motif="${name}" aria-hidden="true"></canvas>`;
 
 // Every bar shares one scale, from 0 to 2 000 000 Ar, so prices compare at a glance.
 const bar = (k, i) => `<i class="bar" style="--w:${(tariff[k].packs[i] / 20000).toFixed(2)}%" aria-hidden="true"></i>`;
 const price = (k, i) => `<span class="money"><strong data-price="${k}:${i}">{{price:${k}:${i}}}</strong><small data-price="${k}:${i}" data-cur="MGA">{{ariary:${k}:${i}}}</small></span>`;
+// Catalogue prices are written in euros; the ariary is derived from the rate. The browser re-renders data-eur for the language.
+const eur = v => `<strong data-eur="${v}">${v} €</strong>`;
+const eurMoney = v => `<span class="money">${eur(v)}<small data-eur="${v}" data-cur="MGA">${formatPrice(v * pricingFile.rate, 'fr')}</small></span>`;
+const order = (service, slug, name, formula, i) => `/contact/?service=${service}&amp;offre=${slug}&amp;sujet=${encodeURIComponent(`Commande : ${name} (${formula})`)}`;
+const offerCard = c => { const [diy, turnkey] = pricingFile.catalogue.offers[c.slug], q = f => order('automation', c.slug, c.name, f);
+ return `<article class="offer-card" id="${c.slug}"><h3>${c.name}</h3><p>${c.problem}</p><p class="takeaway">${c.result}</p><dl class="offer-prices"><div><dt>Modèle à installer soi-même</dt><dd>${eurMoney(diy)}</dd></div><div><dt>Mise en place clé en main</dt><dd>${eurMoney(turnkey)}</dd></div></dl><div class="offer-order"><a class="button" href="@${q('Modèle à installer soi-même')}">Commander<span class="sr-only"> ${c.name}</span></a></div></article>`; };
+const catalogueSection = `<section class="catalogue wrap" aria-labelledby="catalogue-title"><div class="section-head"><h2 id="catalogue-title">Catalogue d’automatisations prêtes à l’emploi</h2><p>Paiement par Mobile Money (MVola, Orange Money, Airtel Money) ou virement. Livraison sous 24 h pour les modèles.</p></div><div class="offer-grid">${catalogue.map(offerCard).join('')}</div></section>`;
+const productCard = p => `<article class="offer-card" id="${p.slug}"><h3>${p.name}</h3><p>${p.description}</p><ol class="product-parts">${p.parts.map(x => `<li>${x}</li>`).join('')}</ol><dl class="offer-prices"><div><dt>Guide PDF illustré, 4 parties</dt><dd>${eurMoney(pricingFile.catalogue.products[p.slug][0])}</dd></div></dl><div class="offer-order"><a class="button" href="@${order('training', p.slug, p.name, 'Guide PDF')}">Commander<span class="sr-only"> ${p.name}</span></a></div></article>`;
+const productsSection = `<section class="catalogue wrap" aria-labelledby="products-title"><div class="section-head"><h2 id="products-title">Guides à télécharger</h2><p>Paiement par Mobile Money (MVola, Orange Money, Airtel Money) ou virement.</p></div><div class="offer-grid">${products.map(productCard).join('')}</div></section>`;
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
 const byId = id => works.find(w => w.id === id);
 const faqList = list => `<div class="faq-list">${list.map(([q, a]) => `<details><summary>${q}<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>${a}</p></details>`).join('')}</div>`;
@@ -49,6 +61,7 @@ const servicePage = s => { const i = services.indexOf(s), next = services[(i + 1
  ${s.workshops ? `<section class="get" aria-labelledby="get-title"><div class="wrap"><h2 id="get-title">Trois formations</h2><div class="columns three">${s.workshops.map(([n, p, r], i) => `<article>${drawing(['talk', 'flow', 'voice'][i])}<h3>${n}</h3><p>${p}</p><p class="takeaway">${r}</p></article>`).join('')}</div></div></section>` : `<section class="get" aria-labelledby="get-title"><div class="wrap"><h2 id="get-title">Ce que vous recevez</h2><ul class="gains">${s.get.map(([n, p]) => `<li><h3>${n}</h3><p>${p}</p></li>`).join('')}</ul></div></section>`}
  <section class="pricing wrap" aria-labelledby="price-title"><div class="section-head"><h2 id="price-title">Formules et prix</h2><p>Prix de départ. Le prix ferme est écrit dans le devis, avec le calendrier.</p></div>${packs(s)}</section>
  ${s.works.length ? `<section class="proof wrap" aria-labelledby="proof-title"><div class="section-head"><h2 id="proof-title">Déjà réalisé</h2></div><div class="proof-grid">${s.works.map(byId).map(w => `<a href="@/realisations/${w.id}/"><span class="frame"><img src="@/assets/${w.image}" width="1440" height="900" alt="${w.alt}" loading="lazy"></span><h3>${w.name}</h3><p>${w.sector}</p></a>`).join('')}</div></section>` : ''}
+ ${s.key === 'automation' ? catalogueSection : s.key === 'training' ? productsSection : ''}
  <section class="faq wrap" aria-labelledby="faq-title"><div class="section-head"><h2 id="faq-title">Questions fréquentes</h2></div>${faqList([...s.faq, ...faq.slice(0, 3)])}</section>
  ${s.key === 'training' ? '' : `<a class="next-page" href="@/${next.path}"><span class="wrap"><span>Service suivant</span><strong>${next.name}</strong></span></a>`}${close}`; };
 

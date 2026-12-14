@@ -9,7 +9,8 @@
  const pricing=window.PORTFOLIO_PRICING;
  const money=(v,cur='EUR')=>window.formatPrice(v,window.portfolioLang,cur,pricing.rate);
  function renderPrices(){document.querySelectorAll('[data-price]').forEach(el=>{const [k,i]=el.dataset.price.split(':');el.textContent=money(pricing.services[k].packs[i],el.dataset.cur);});}
- document.addEventListener('portfolio:language',renderPrices);renderPrices();
+ function renderOffers(){document.querySelectorAll('[data-eur]').forEach(el=>{const v=+el.dataset.eur;el.textContent=el.dataset.cur==='MGA'?money(v*pricing.rate,'MGA'):(window.portfolioLang==='fr'?v+' €':'€'+v);});}
+ document.addEventListener('portfolio:language',()=>{renderPrices();renderOffers();});renderPrices();renderOffers();
  const form=document.querySelector('.project-wizard');
  if(!form)return;
  const panels=[...form.querySelectorAll('.wizard-step')];
@@ -56,4 +57,6 @@
  // A service page opens the form on its own service and pack.
  const query=new URLSearchParams(location.search),asked=query.get('service'),pack=query.get('pack');
  if(Object.hasOwn(packNames,asked||''))start(asked,/^[0-2]$/.test(pack||'')?pack:undefined);
+ // An order link (?offre=…&sujet=…) prefills the message with what was ordered.
+ if(asked&&query.get('offre')&&query.get('sujet')&&Object.hasOwn(packNames,asked)){form.querySelector('#project-brief').value=query.get('sujet').slice(0,300);}
 })();

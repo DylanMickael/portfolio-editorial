@@ -365,3 +365,8 @@ h1,h2,h3{overflow-wrap:break-word}
 .case-row>a{position:relative;display:block}.case-row .phone{position:absolute;right:4%;bottom:-18px;width:clamp(84px,9vw,150px);border:2px solid var(--bg)}
 @media(max-width:1000px){.training,.mine,.page-a-propos .about{grid-template-columns:minmax(0,1fr)}.mine .about-photo img{height:auto;aspect-ratio:4/5}.moments .frame{aspect-ratio:1}.run .frame{height:auto;width:min(calc(100vw - 2*var(--edge)),100%,44svh);aspect-ratio:1}}
 @media(max-width:640px){.footer-grid{flex-direction:column}.included-list,.included .packs li{grid-template-columns:1fr}.pack-price strong{font-size:34px}.moments .frame{aspect-ratio:1}}
+
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0}
+.offer-card{display:flex;flex-direction:column;gap:12px;padding:24px clamp(18px,2.2vw,32px) 28px;border-top:.5px solid var(--line)}.offer-card h3{font-size:clamp(22px,1.7vw,28px)}.offer-card p{color:var(--muted)}.offer-card .takeaway{color:var(--text);font-weight:600}
+.offer-prices{display:grid;gap:10px;margin-top:auto;padding-top:12px}.offer-prices div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.offer-prices dt{color:var(--muted);font-size:15px}.offer-prices dd{text-align:right;line-height:1.25}.offer-prices .money strong{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.offer-prices .money small{display:block;font-size:14px;color:var(--muted)}
+.offer-order .button{min-height:48px;padding:8px 24px}.product-parts{padding-left:1.2em;color:var(--muted)}
