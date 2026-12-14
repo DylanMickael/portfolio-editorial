@@ -12,7 +12,7 @@
  const texts=[];const attrs=[];
  const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
-  const node=walker.currentNode;if(node.parentElement?.closest('script,style,.language-toggle,.theme-toggle,[data-price],[data-ar],.spoken,.points-caption,.chat-messages,h1,h2'))continue;
+  const node=walker.currentNode;if(node.parentElement?.closest('script,style,.language-toggle,.theme-toggle,[data-price],[data-eur],.spoken,.points-caption,.chat-messages,h1,h2'))continue;
   const value=node.textContent.trim();if(value&&dictionary[value])texts.push({node,original:node.textContent,key:value});
  }
  document.querySelectorAll('[alt],[aria-label],[placeholder]').forEach(el=>{

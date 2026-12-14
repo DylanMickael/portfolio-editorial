@@ -39,44 +39,44 @@
     }
   },
   "catalogue": {
-    "note": "Prix en ariary (modèle à installer soi-même, mise en place clé en main). Les euros sont indicatifs, dérivés du taux.",
+    "note": "Prix en euros (modèle à installer soi-même, mise en place clé en main). Ariary = euros x rate.",
     "offers": {
       "relance-factures": [
-        149000,
-        1100000
+        39,
+        290
       ],
       "prospects-crm": [
-        149000,
-        1100000
+        39,
+        299
       ],
       "rendez-vous-rappels": [
-        99000,
-        699000
+        29,
+        149
       ],
       "onboarding-client": [
-        249000,
-        1100000
+        49,
+        390
       ],
       "devis-pdf": [
-        149000,
-        1100000
+        39,
+        249
       ],
       "publication-reseaux": [
-        149000,
-        699000
+        29,
+        199
       ],
       "support-email-ia": [
-        249000,
-        1100000
+        49,
+        349
       ],
       "avis-google": [
-        99000,
-        699000
+        19,
+        129
       ]
     },
     "products": {
       "nom-de-domaine-gratuit": [
-        49000
+        9
       ]
     }
   }
