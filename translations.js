@@ -603,6 +603,8 @@ window.PORTFOLIO_EN={
   "Vous êtes remboursé. Écrivez-moi avec votre référence et je rembourse le montant payé.": "You are refunded. Write to me with your reference and I will refund the amount paid.",
   "Déjà une commande ?": "Already placed an order?",
   "Pour une commande, voir comment payer": "For an order, see how to pay",
-  "Payez par Orange Money ou MVola depuis Madagascar, ou avec Taptap Send depuis l’étranger. Étapes, numéros, preuve par WhatsApp et livraison sous 24 h.": "Pay with Orange Money or MVola from Madagascar, or with Taptap Send from abroad. Steps, numbers, proof on WhatsApp and delivery within 24 hours."
+  "Payez par Orange Money ou MVola depuis Madagascar, ou avec Taptap Send depuis l’étranger. Étapes, numéros, preuve par WhatsApp et livraison sous 24 h.": "Pay with Orange Money or MVola from Madagascar, or with Taptap Send from abroad. Steps, numbers, proof on WhatsApp and delivery within 24 hours.",
+  "Votre référence :": "Your reference:",
+  "indiquez-la en motif de paiement.": "use it as the payment reference."
 }
 ;

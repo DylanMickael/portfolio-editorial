@@ -44,10 +44,10 @@
   e.preventDefault();if(step<2){if(valid())showStep(step+1,true);return;}if(pending||!valid())return;
   const f=new FormData(form);const payload={name:f.get('name'),email:f.get('email'),service:f.get('service'),brief:f.get('brief'),timeline:f.get('timeline'),budget:f.get('budget'),organisation:f.get('organisation'),phone:f.get('phone'),estimate,website:f.get('website')};const fingerprint=JSON.stringify(payload);if(lastPayload&&lastPayload!==fingerprint)requestId=crypto.randomUUID();lastPayload=fingerprint;pending=true;submit.disabled=true;submit.setAttribute('aria-busy','true');submit.firstChild.textContent=t('Envoi en cours…');error.hidden=true;
   try{
-   const data=await api({action:'enquiry',requestId,...payload});
+   const ref='CMD-'+requestId.replace(/-/g,'').slice(0,6).toUpperCase();const data=await api({action:'enquiry',requestId,...payload,brief:`Réf. ${ref} — ${payload.brief||''}`});
    if(!data.ok)throw Error('not_saved');
    panels.forEach(p=>p.hidden=true);form.querySelector('.wizard-actions').hidden=true;form.querySelector('.wizard-progress').hidden=true;
-   const success=form.querySelector('.wizard-success');success.hidden=false;success.querySelector('h2').tabIndex=-1;success.querySelector('h2').focus();
+   const success=form.querySelector('.wizard-success');let refEl=success.querySelector('.order-ref');if(!refEl){refEl=document.createElement('p');refEl.className='order-ref';success.querySelector('h2').after(refEl);}refEl.textContent=`${t('Votre référence :')} ${ref} — ${t('indiquez-la en motif de paiement.')}`;success.hidden=false;success.querySelector('h2').tabIndex=-1;success.querySelector('h2').focus();
   }catch(e){error.textContent=t(e.status===429?'Trop de demandes rapprochées. Réessayez dans quelques minutes.':'Votre demande n’a pas pu être enregistrée. Réessayez ou écrivez-moi par e-mail.');error.hidden=false;}
   finally{pending=false;submit.disabled=false;submit.removeAttribute('aria-busy');submit.firstChild.textContent=t('Envoyer ma demande');}
  });
