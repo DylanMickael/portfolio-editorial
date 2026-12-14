@@ -550,3 +550,6 @@ html[data-theme=dark] .flow li.is-result{border-color:var(--rule);border-top-col
 .auto-card h3 a{display:inline-block;padding-block:6px}
 .order-pick .rows a{grid-template-columns:1fr 24px}.order-pick .rows .icon{display:block}
 p.after{display:flex;flex-wrap:wrap;gap:12px}
+.formula-chips{list-style:none;margin:22px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.formula-chips li{border:.5px solid #857d6f;padding:8px 14px;font-size:15px}
+@media(max-width:700px){

@@ -32,7 +32,7 @@
   const mm = gsap.matchMedia(), wide = '(min-width: 1001px) and (hover: hover)';
   // Lenis smooths the wheel and the trackpad, one clock for everything. Touch keeps the native inertia of the phone.
   if (window.Lenis) {
-    lenis = window.lenis = new Lenis({lerp: .12, smoothWheel: true, syncTouch: false, autoRaf: false, prevent: node => !!node.closest?.('.chat-panel')});
+    lenis = window.lenis = new Lenis({lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: false, autoRaf: false, prevent: node => !!node.closest?.('.chat-panel')});
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
