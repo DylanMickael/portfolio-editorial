@@ -22,7 +22,7 @@ window.PORTFOLIO_EN={
   "Website": "Website",
   "Retour": "Back",
   "Continuer": "Continue",
-  "mickaelrakotonarivo@gmail.com": "mickaelrakotonarivo@gmail.com",
+  "contact@dylanrakotonarivo.com": "contact@dylanrakotonarivo.com",
   "Copier l’adresse": "Copy address",
   "Dylan Mickaël Rakotonarivo": "Dylan Mickaël Rakotonarivo",
   "©": "©",

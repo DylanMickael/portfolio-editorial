@@ -546,3 +546,7 @@ html[data-theme=dark] .flow li.is-result{border-color:var(--rule);border-top-col
 .pillar-ask{background:var(--soft)!important}
 .pillar-draw{width:64px;height:64px;display:block}
 .auto-list{gap:20px}.auto-list .auto-card{padding:24px;border:.5px solid var(--rule);background:var(--bg)}
+
+.auto-card h3 a{display:inline-block;padding-block:6px}
+.order-pick .rows a{grid-template-columns:1fr 24px}.order-pick .rows .icon{display:block}
+p.after{display:flex;flex-wrap:wrap;gap:12px}

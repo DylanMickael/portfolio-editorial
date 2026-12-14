@@ -92,8 +92,8 @@ test('the order brief and service fit the Supabase validation',()=>{
 test('the menu reads Services, Automatisations, Formations, Réalisations, À propos, then the quote button',()=>{
  for(const p of pages){const nav=html(p).match(/<nav id="site-nav"[^>]*>(.*?)<\/nav>/)[1];assert.deepEqual([...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m=>m[1]),['Services','Automatisations','Formations','Réalisations','À propos','Demander un devis'],p.path);}
  assert.match(html(pageOf('automatisations/')),/data-nav="automatisations" aria-current="page"/);});
-test('the home page presents three offers with a short list each; the services page only teases the catalogue',()=>{
- const m=main(pages[0]);assert.ok(m.includes('id="offres-title"')&&m.includes('href="automatisations/"')&&m.includes('href="services/"')&&m.includes('href="formations/"'));assert.equal((m.match(/<article class="pillar"/g)||[]).length,3);for(const c of ['relance-factures','devis-pdf','rendez-vous-rappels'])assert.ok(m.includes(catalogue.find(x=>x.slug===c).short));
+test('the home page has two doors and a short list of featured automations; the services page only teases the catalogue',()=>{
+ const m=main(pages[0]);assert.ok(m.includes('id="doors-title"')&&m.includes('href="automatisations/"')&&m.includes('href="services/"'));assert.ok(m.includes('commande/?offre=nom-de-domaine-gratuit&amp;formule=guide'));assert.equal((m.match(/class="door-list"[\s\S]*?<\/ul>/)[0].match(/<li>/g)||[]).length,3);
  const s=html(pageOf('services/automatisation-ia/'));assert.ok(!s.includes('id="catalogue-title"')&&!s.includes('class="auto-card"'));assert.ok(s.includes('id="ready-title"')&&s.includes('href="../../automatisations/"'));});
 test('the knowledge base names the order page and each automation page',()=>{
  const d=base.find(x=>x.id==='offer-catalogue');assert.match(d.fr,/\/automatisations\/relance-factures\//);assert.match(d.fr,/\/commande\//);assert.match(d.en,/\/commande\//);assert.equal(d.url,'https://dylanrakotonarivo.com/automatisations/');});
