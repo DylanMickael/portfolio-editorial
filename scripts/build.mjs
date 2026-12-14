@@ -9,7 +9,7 @@ const site='https://dylanrakotonarivo.com/';
 const person={'@type':'Person','@id':site+'#dylan',name:'Dylan Mickaël Rakotonarivo',jobTitle:'Ingénieur logiciel',url:site,image:site+'assets/og.jpg',address:{'@type':'PostalAddress',addressCountry:'MG'},sameAs:['https://mg.linkedin.com/in/dylan-rakotonarivo','https://github.com/DylanMickael','https://www.facebook.com/dylan.mickael.58']};
 const offer=s=>({'@type':'Service',name:s.name,description:s.lead,url:site+s.path,provider:{'@id':site+'#dylan'},areaServed:'Madagascar',offers:{'@type':'Offer',priceSpecification:{'@type':'PriceSpecification',minPrice:Math.min(...services[s.key].packs),maxPrice:Math.max(...services[s.key].packs),priceCurrency:'MGA'}}});
 const website={'@type':'WebSite','@id':site+'#site',url:site,name:'Dylan Rakotonarivo',inLanguage:'fr',publisher:{'@id':site+'#dylan'}};
-const crumbName={services:'Services et prix',realisations:'Réalisations',formation:'Formations','a-propos':'À propos',questions:'Questions fréquentes',contact:'Contact'};
+const crumbName={services:'Services et prix',realisations:'Réalisations',formations:'Formations','a-propos':'À propos',questions:'Questions fréquentes',contact:'Contact'};
 const crumbs=p=>{const parts=p.path.split('/').filter(Boolean),list=[['Accueil','']];parts.forEach((x,i)=>list.push([i?(p.service?.name||p.work?.name):crumbName[x],parts.slice(0,i+1).join('/')+'/']));return{'@type':'BreadcrumbList',itemListElement:list.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:site+path}))};};
 const faqPage=list=>({'@type':'FAQPage',mainEntity:list.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
 const jsonld=p=>{
@@ -75,6 +75,7 @@ await writeFile('dist/_headers',`/*
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 `);
+await writeFile('dist/_redirects','/formation /formations/ 301\n/formation/ /formations/ 301\n');
 await rm('docs',{recursive:true,force:true});
 await cp('dist','docs',{recursive:true});
 console.log(`Built ${pages.length} pages in dist/ and docs/ (GitHub Pages)`);

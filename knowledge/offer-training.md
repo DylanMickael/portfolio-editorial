@@ -1,6 +1,6 @@
 # Formations / Training
 id: offer-training
-source: https://dylanrakotonarivo.com/formation/
+source: https://dylanrakotonarivo.com/formations/
 tags: wordpress claude agents agent opencode mcp playwright pitch presentation pdf contenu content presentiel accompagnement coaching formation formations former atelier ateliers training trainings workshop workshops train team equipe cours course participant participants groupe personnes people ia eloquence parole
 
 ## fr
