@@ -595,3 +595,4 @@ mark{background:var(--accent-title);color:#fff;padding:0 .12em;margin:0 -.04em;-
 @media(max-width:1000px){.band-cols{grid-template-columns:1fr 1fr}.band-cols>:first-child{grid-column:1/-1}}
 @media(max-width:760px){.proj-grid,.page-lead.cols,.intro-cols,.band-cols{grid-template-columns:1fr}.ed-head{grid-template-columns:1fr}.page-lead.cols,.intro-cols{margin-left:0}.honest p{margin-left:0}
  .timeline li{grid-template-columns:64px minmax(0,1fr)}.timeline .tl-desc{grid-column:2}.tl-year{font-size:28px}.site-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+.footer-grid{justify-content:flex-start;gap:20px clamp(48px,9vw,180px)}.footer-grid h2{font-size:22px;margin-bottom:8px}
