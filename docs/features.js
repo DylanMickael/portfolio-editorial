@@ -19,6 +19,11 @@
   box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;state[b.dataset.filter]=b.dataset.value;box.querySelectorAll(`.chip[data-filter="${b.dataset.filter}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();});
   document.addEventListener('portfolio:language',apply);apply();
  });
+ // Category tabs: show the cards of one need. All cards stay visible without JS.
+ document.querySelectorAll('[data-tabs]').forEach(box=>{
+  const grid=document.getElementById(box.dataset.tabs);if(!grid)return;
+  box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));grid.querySelectorAll('[data-need]').forEach(c=>{c.hidden=!!b.dataset.tab&&c.dataset.need!==b.dataset.tab;});});
+ });
  // Order page: /commande/?offre=<slug>&formule=<modele|cle-en-main|guide>. Sends the same enquiry as the quote form, with a CMD- reference.
  const order=document.querySelector('.order-form');
  if(order){

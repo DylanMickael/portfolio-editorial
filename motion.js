@@ -6,6 +6,7 @@
   // Menu
   const setMenu = open => { header.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', window.t(open ? 'Fermer le menu' : 'Ouvrir le menu')); };
   toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+  $$('.nav-expand').forEach(b => b.addEventListener('click', () => { const item = b.closest('.nav-item'), on = !item.classList.contains('expanded'); item.classList.toggle('expanded', on); b.setAttribute('aria-expanded', String(on)); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && header.classList.contains('open')) { setMenu(false); toggle.focus(); } });
   document.addEventListener('portfolio:language', () => setMenu(header.classList.contains('open')));
 
@@ -77,7 +78,6 @@
   $$('.case-row .frame img').forEach(i => gsap.fromTo(i, {scale: 1.14}, {scale: 1, ease: 'none', scrollTrigger: {trigger: i, start: 'top bottom', end: 'bottom top', scrub: true}}));
   if ($('.method-line')) gsap.from('.method-line path', {drawSVG: '0%', ease: 'none', scrollTrigger: {trigger: '.method-body', start: 'top 75%', end: 'bottom 60%', scrub: .5}});
   $$('[data-count]').forEach(el => { const o = {v: 0}; gsap.to(o, {v: +el.dataset.count, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); }, scrollTrigger: seen(el, 'top 92%')}); });
-  gsap.from('.footer-name', {yPercent: 50, ease: 'none', scrollTrigger: {trigger: '.site-footer', start: 'top bottom', end: 'bottom bottom', scrub: true}});
 
   // Prices draw their own bar, long captures scroll inside their window
   $$('section .bar').forEach(b => gsap.from(b, {scaleX: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform', scrollTrigger: seen(b, 'top 96%')}));

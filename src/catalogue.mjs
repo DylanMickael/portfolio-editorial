@@ -58,3 +58,7 @@ export const catalogue = [
 export const products = [
  {slug:'nom-de-domaine-gratuit',name:'Nom de domaine gratuit et adresse e-mail pro',description:'Un guide PDF illustré, pas à pas : votre adresse web sans payer le domaine, puis votre boîte contact@ prête à écrire aux clients.',parts:['Offre et conditions','Réservation','Activation','DNS','E-mail pro'],pages:15,checkoutUrl:'https://buy.polar.sh/polar_cl_dgeCjIfN7hT4rdyO9GmN8mXa2GQUWMvJOIyOI070GQ7',who:'Indépendants, étudiants, porteurs de projet et développeurs juniors.',result:'Votre domaine actif, relié à votre site, et une adresse contact@ qui arrive en boîte de réception.'}
 ];
+// Guides announced but not on sale yet. They have no price, no checkout and no order page: they appear on /guides/ with the status "bientôt".
+export const upcoming = [
+ {slug:'video-marketing-claude',name:'Vidéo marketing avec Claude',description:'Un guide PDF pour préparer vos vidéos marketing avec Claude. En préparation : le contenu, le prix et la date de sortie seront annoncés ici.',status:'bientot'}
+];
