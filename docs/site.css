@@ -378,3 +378,13 @@ html[data-theme=dark] .offer-order .button.primary{background:var(--accent);bord
 .pay-abroad{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(28px,4vw,80px)}.pay-abroad h3{font-size:clamp(26px,2.9vw,50px);margin-bottom:12px}.pay-abroad p{font-size:19px;max-width:46ch;color:var(--muted)}.pay-note{margin-top:18px}
 @media(max-width:1000px){.pay-abroad{grid-template-columns:1fr}}
 @media(max-width:640px){.columns.columns{grid-template-columns:1fr;row-gap:40px}.columns.columns article{border-left:0;border-top:.5px solid var(--rule);padding:24px 0 0}}
+
+/* Formations page: the guide band reuses the accent band of the closing section, the courses reuse the dark columns. */
+.guide-band{padding-block:clamp(56px,7vw,110px)}.guide-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:34px clamp(30px,5vw,100px);align-items:start}.guide-band h2{font-size:clamp(44px,6.2vw,108px)}.guide-band h3{font-size:clamp(28px,2.5vw,42px);margin-bottom:14px}.guide-band .page-kind{margin-bottom:10px}
+.guide-band p.guide-result{font-family:var(--title);font-weight:700;font-size:clamp(24px,2.4vw,40px);letter-spacing:-.03em;line-height:1.1;max-width:24ch;margin-bottom:22px}
+.guide-meta{display:grid;gap:0;margin-bottom:24px}.guide-meta div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-top:.5px solid #15130f}.guide-meta div:last-child{border-bottom:.5px solid #15130f}.guide-meta dt{font-weight:600}.guide-meta dd{font-size:18px}
+.guide-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.guide-buy .money,.guide-buy .money small{color:#15130f}.guide-buy .money strong{font-size:clamp(34px,3vw,48px);font-weight:600;letter-spacing:-.02em}.guide-buy .text-link{color:#15130f}
+.course-meta{display:grid;gap:12px;font-size:17px;line-height:1.4}.course-meta dt{color:var(--accent);font-weight:600}.course h4{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);padding-top:6px}.course-list li{padding:8px 0;border-top:.5px solid #4a443a;color:#cfc8ba;font-size:17px}.course-list:last-of-type{margin-bottom:8px}.course .offer-order{margin-top:auto}.course .text-link{color:#f2efe8}
+@media(max-width:1250px){.columns.three.columns{grid-template-columns:1fr;row-gap:44px}.columns.three .course{border-left:0;border-top:.5px solid #4a443a;padding-top:28px}}
+@media(max-width:900px){.guide-grid{grid-template-columns:1fr}}@media(max-width:640px){.guide-meta div{grid-template-columns:1fr;gap:4px}}
+.guide-meta .product-parts{color:inherit;font-size:18px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.guide-meta .product-parts li{padding:2px 0;border-top:0}

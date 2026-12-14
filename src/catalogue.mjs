@@ -10,5 +10,5 @@ export const catalogue = [
  {slug:'avis-google',name:'Avis Google : collecte et réponses préparées par IA',problem:'Peu d’avis, et les réponses aux avis restent en attente.',result:'Vos clients reçoivent une demande d’avis, les réponses sont préparées pour vous.'}
 ];
 export const products = [
- {slug:'nom-de-domaine-gratuit',name:'Obtenir et configurer un nom de domaine gratuit',description:'Un guide PDF illustré, pas à pas, pour avoir votre adresse web sans payer.',parts:['Offre et conditions','Réservation','Activation','DNS']}
+ {slug:'nom-de-domaine-gratuit',name:'Obtenir et configurer un nom de domaine gratuit',description:'Un guide PDF illustré, pas à pas, pour avoir votre adresse web sans payer.',parts:['Offre et conditions','Réservation','Activation','DNS'],pages:12,who:'Indépendants, étudiants, porteurs de projet et développeurs juniors.',result:'Votre domaine actif et relié à votre site.'}
 ];
