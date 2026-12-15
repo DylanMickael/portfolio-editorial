@@ -1,10 +1,15 @@
 // Static build: site/ sources -> dist/ (fr at /, en at /en/, mg at /mg/).
 import { mkdir, rm, writeFile, readFile, cp, access } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 import { buildPages } from '../site/pages.mjs';
 import { SITE, LOCALES } from '../site/content/data.mjs';
 
 const out = 'dist';
+// Versioned URLs for the shared CSS and JS, so a browser never pairs new HTML with a cached old file.
+const ver = {};
+for (const f of ['styles.css', 'app.js', 'chat.js', 'forms.js']) ver[f] = createHash('sha256').update(await readFile(`site/${f}`)).digest('hex').slice(0, 10);
+const stamp = html => html.replace(/(href|src)="\/(styles\.css|app\.js|chat\.js|forms\.js)"/g, (m, a, f) => `${a}="/${f}?v=${ver[f]}"`);
 await rm(out, { recursive: true, force: true });
 const exists = p => access(p).then(() => true, () => false);
 const load = async l => {
@@ -23,7 +28,7 @@ for (const l of LOCALES) {
     const base = l === 'fr' ? '' : `/${l}`;
     const file = p.path.endsWith('.html') ? `${out}${base}${p.path}` : `${out}${base}${p.path}index.html`;
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, p.html);
+    await writeFile(file, stamp(p.html));
     for (const m of p.html.matchAll(/\/assets\/[\w.-]+/g)) used.add(m[0]);
   }
 }
