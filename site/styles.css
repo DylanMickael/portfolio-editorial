@@ -835,3 +835,13 @@ a.lx:hover .lx-v img:nth-child(1){transform:translateX(-74%) rotate(-12deg)!impo
 .ch-av4{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal)}
 @media (max-width:640px){.ask.ask4,.ask.ask4:hover{width:58px;height:58px;padding:0}}
 @media (prefers-reduced-motion:reduce){.cb-b,.cb-l,.cb-c{transition:none}}
+/* chat, as in the first portfolio: dark pill that turns orange on hover; a field of living dots behind the conversation */
+.ask.ask1{width:auto;height:56px;padding:0 22px 0 18px;gap:10px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15.5px var(--font);box-shadow:0 8px 28px rgba(21,19,15,.28);transition:background .3s,color .3s,transform .2s var(--e)}
+.ask.ask1:hover{height:56px;padding:0 22px 0 18px;background:var(--teal);color:#fff;transform:translateY(-2px)}
+.ask1 .ask-i{width:22px;height:22px;flex:none}
+.ask1[aria-expanded=true]{background:var(--teal);color:#fff}
+.chat-dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s;z-index:0}
+.chat-dots.on{opacity:1}
+.chat>:not(.chat-dots){position:relative;z-index:1}
+.chat-b,.chat-h{background:transparent}
+@media (max-width:640px){.ask.ask1,.ask.ask1:hover{width:60px;height:60px;padding:0;justify-content:center}.ask1 .ask-t1{display:none}.ask1 .ask-i{width:24px;height:24px}}
