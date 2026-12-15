@@ -27,7 +27,7 @@ export default {
     legal: [['Filazana ara-dalàna', '/mentions-legales/'], ['Fepetra fivarotana', '/cgv/'], ['Fanafoanana', '/cgv/#retractation'], ['Fiarovana ny angona', '/confidentialite/'], ['Fidirana ho an’ny rehetra', '/accessibilite/']],
   },
   chat: {
-    launcher: 'Misy fanontaniana?', title: 'Mpanampy an’i Dylan', sub: 'IA mamaly momba ny tolotra, ny vidiny ary ny dingana', close: 'Hidio', send: 'Alefa', placeholder: 'Ny fanontanianao',
+    launcher: 'Misy fanontaniana?', title: 'Mpanampy an’i Dylan', sub: 'IA mamaly momba ny tolotra, ny vidiny ary ny dingana', tag: 'IA', close: 'Hidio', send: 'Alefa', placeholder: 'Ny fanontanianao',
     hello: 'Manao ahoana, izaho no mpanampy an’i Dylan, IA (faharanitan-tsaina artifisialy) aho. Manontania momba ny tolotra, ny vidiny na ny fiofanana atolony.',
     suggestions: ['Ny vidin’ny site iray', 'Ahoana ny fandoavana?', 'Ny fiofanana'],
   },

@@ -73,9 +73,9 @@ ${body}
  </div>
  <div class="ft"><span>© ${new Date().getFullYear()} ${esc(foot.rights)}</span><nav aria-label="${esc(foot.legalLabel)}">${foot.legal.map(([label, p]) => `<a href="${url(l, p)}">${esc(label)}</a>`).join('')}</nav></div>
 </div></footer>
-${minimal ? '' : `<button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="chat"><span class="bi" aria-hidden="true"><svg><use href="#bot"/></svg></span><span>${esc(t.chat.launcher)}</span></button>
+${minimal ? '' : `<button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="chat"><span class="ask-av" aria-hidden="true"><img src="/assets/dylan-avatar.webp" width="96" height="96" alt=""><svg class="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><i class="ask-on"></i></span><span class="ask-t"><small class="ask-n">${esc(t.chat.title)}</small><span class="ask-l">${esc(t.chat.launcher)}<em>${esc(t.chat.tag)}</em></span></span></button>
 <section class="chat" id="chat" role="dialog" aria-label="${esc(t.chat.title)}" inert>
- <div class="chat-h"><span class="bi" aria-hidden="true"><svg><use href="#bot"/></svg></span><div><b>${esc(t.chat.title)}</b><small>${esc(t.chat.sub)}</small></div><button class="ico" type="button" id="chatx" aria-label="${esc(t.chat.close)}">${icon('x')}</button></div>
+ <div class="chat-h"><span class="ask-av ch-av" aria-hidden="true"><img src="/assets/dylan-avatar.webp" width="96" height="96" alt=""><i class="ask-on"></i></span><div><b>${esc(t.chat.title)}</b><small>${esc(t.chat.sub)}</small></div><button class="ico" type="button" id="chatx" aria-label="${esc(t.chat.close)}">${icon('x')}</button></div>
  <div class="chat-b" id="chatb" aria-live="polite"><div class="a">${esc(t.chat.hello)}</div><div class="chat-s">${t.chat.suggestions.map(s => `<button type="button">${esc(s)}</button>`).join('')}</div></div>
  <form class="chat-f" id="chatf"><input name="q" autocomplete="off" maxlength="500" placeholder="${esc(t.chat.placeholder)}" aria-label="${esc(t.chat.placeholder)}"><button type="submit" aria-label="${esc(t.chat.send)}">${icon('sd')}</button></form>
 </section>`}

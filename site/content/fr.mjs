@@ -27,7 +27,7 @@ export default {
     legal: [['Mentions légales', '/mentions-legales/'], ['CGV', '/cgv/'], ['Rétractation', '/cgv/#retractation'], ['Confidentialité', '/confidentialite/'], ['Accessibilité', '/accessibilite/']],
   },
   chat: {
-    launcher: 'Une question ?', title: 'Assistant de Dylan', sub: 'Une IA qui répond sur les offres, les prix et le parcours', close: 'Fermer', send: 'Envoyer', placeholder: 'Votre question',
+    launcher: 'Une question ?', title: 'Assistant de Dylan', sub: 'Une IA qui répond sur les offres, les prix et le parcours', tag: 'IA', close: 'Fermer', send: 'Envoyer', placeholder: 'Votre question',
     hello: 'Bonjour, je suis l’assistant de Dylan, une IA. Posez vos questions sur ses services, ses prix ou ses formations.',
     suggestions: ['Le prix d’un site', 'Comment payer ?', 'Les formations'],
   },
