@@ -328,7 +328,7 @@ footer.ft-w{background:var(--night);color:rgba(246,238,232,.55);padding:56px 0 4
 .chat-f button{width:42px;height:42px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;cursor:pointer}.chat-f button svg{width:16px;height:16px}
 /* responsive (Lemuria breakpoints) */
 @media (max-width:1060px){.hg,.day .w,.ctl-g,.fq,.end .w,.prod,.co{grid-template-columns:1fr}.nav nav{display:none}.mb{display:grid}.mk{grid-template-columns:1fr}.mk-vis{display:none}.step{min-height:0;opacity:1}.pr,.pr.two{grid-template-columns:1fr}.plan,.plan:first-child,.plan:last-child{padding:36px 0}.plan+.plan{border-left:0;border-top:1px solid var(--line-2)}.plan.rec,.plan.rec:first-child,.plan.rec:last-child{padding:36px 20px;margin:0 -20px}.loc .it{grid-template-columns:1fr;gap:10px}.hz-in{min-height:0}.hz-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.hz-item{width:84vw;scroll-snap-align:center}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-g>div:first-child{grid-column:1/-1}.buy,.sumc{position:static}.nend .btn.hide-m{display:none}}
-@media (max-width:640px){.sec{padding:84px 0}h1{font-size:46px}.ph h1{font-size:42px}.appr{position:relative;inset:auto;width:auto;margin:14px 0 0}.frame{border-radius:var(--r-2)}.tl .r{grid-template-columns:62px minmax(0,1fr);gap:14px}.tl .d{grid-column:2}.row{flex-wrap:wrap}.ans p{padding-right:0}.nav{gap:10px}.nav .btn{padding:0 14px}.seg button{padding:0 14px}.hz-cap{flex-wrap:wrap;gap:6px 14px}.end .cta{flex-direction:column;align-items:stretch}.cards,.cards.two{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.logo b{display:none}.ask span{display:none}.ask{padding:0 6px}.chat{right:10px;left:10px;width:auto;bottom:76px}.ft-g{grid-template-columns:1fr}}
+@media (max-width:640px){.sec{padding:84px 0}h1{font-size:46px}.ph h1{font-size:42px}.appr{position:relative;inset:auto;width:auto;margin:14px 0 0}.frame{border-radius:var(--r-2)}.tl .r{grid-template-columns:62px minmax(0,1fr);gap:14px}.tl .d{grid-column:2}.row{flex-wrap:wrap}.ans p{padding-right:0}.nav{gap:10px}.nav .btn{padding:0 14px}.seg button{padding:0 14px}.hz-cap{flex-wrap:wrap;gap:6px 14px}.end .cta{flex-direction:column;align-items:stretch}.cards,.cards.two{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.logo b{display:none}.ask>span:not(.bi){display:none}.ask{padding:0 6px}.chat{right:10px;left:10px;width:auto;bottom:76px}.ft-g{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.step,.mk-av img,.seg .th,.card .frame img{transition:none}.mk-chat .sw{animation:none}}
 @media print{header.hd,.ask,.chat,.end,footer.ft-w{display:none}body{background:#fff}}
 /* ---- v4: home and shared components ---- */
@@ -446,9 +446,6 @@ footer.ft-w{background:var(--night);color:rgba(246,238,232,.55);padding:56px 0 4
  .card h3,.prod h1,h2{hyphens:manual;-webkit-hyphens:manual}
  .lab,.crumbs,.cv span{font-size:12px}
  .crumbs{align-items:center}.crumbs li{padding:5px 0}
- .ft-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.ft-g>:first-child,.ft-g>:last-child{grid-column:1/-1}
- .ft-g ul{gap:0}.ft-g ul a,.ft nav a{display:inline-block;padding:6px 0}
- .ft nav{margin-left:0;gap:6px 18px}
  .sumc .row .tx{flex:1 1 100%}.row .tx b{overflow-wrap:anywhere}
  .pick{display:flex;background:none;padding:0;gap:8px}.pick button{height:40px;outline:1px solid var(--line-2);outline-offset:-1px}
  .check input{width:20px;height:20px;margin-top:2px}
@@ -487,7 +484,7 @@ footer.ft-w{background:var(--night);color:rgba(246,238,232,.55);padding:56px 0 4
 .vh-who{display:inline-flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line-2);font-size:13.5px;color:var(--ink-2)}
 .vh-who img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:top}
 .vh-who i{width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:-4px;align-self:flex-end;margin-bottom:4px;box-shadow:0 0 0 2px var(--surface)}
-.vh h1{margin-top:24px;font-size:clamp(44px,5.4vw,82px);line-height:1;max-width:12ch}
+.vh h1{font-size:clamp(44px,5.4vw,82px);line-height:1;max-width:12ch}
 .vh .sub{margin-top:24px;max-width:33em}
 .vh .cta{margin-top:30px}
 .vh-st{list-style:none;padding:0;display:flex;gap:clamp(22px,3vw,44px);margin-top:42px}
@@ -628,3 +625,32 @@ a.vb-hero:hover .vb-v.cvr img:first-child{transform:translateX(-30%) rotate(-9de
 .vh-who{font-weight:520;color:var(--ink)}
 .vh h1{max-width:11ch}
 .vh h1 .t{color:var(--teal)}
+/* ariary under every euro price, in small type */
+.card .px small{display:block;font:500 11.5px var(--mono);margin-top:3px;text-align:right}
+.loc .k small.ka{display:block;margin:10px 0 0;font:500 12.5px var(--mono);letter-spacing:.01em}
+.buy .opt em small{display:block;font-size:11px;color:var(--ink-3);text-align:right;margin-top:2px}
+.buybar b small{display:block;font:500 11px var(--mono);color:var(--ink-3);letter-spacing:0}
+.plan .pp .mo{display:block}
+/* hide the chat bubble while the mobile menu is open */
+body:has(.mnav.on) .ask,body:has(.mnav.open) .ask{opacity:0;pointer-events:none}
+/* shop hub: launch spotlight */
+.lx-s{padding-bottom:0}
+.lx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:400px}
+.lx-v{aspect-ratio:auto!important;min-height:360px}
+.lx-v img{width:30%!important}
+.lx-v img:nth-child(1){transform:translateX(-62%) rotate(-9deg)!important}
+.lx-v img:nth-child(2){z-index:2;transform:translateY(-4%) rotate(-1deg)!important}
+.lx-v img:nth-child(3){transform:translateX(62%) rotate(8deg)!important}
+a.lx:hover .lx-v img:nth-child(1){transform:translateX(-74%) rotate(-12deg)!important}a.lx:hover .lx-v img:nth-child(3){transform:translateX(74%) rotate(11deg)!important}
+.lx-x{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.lx-x h2{font-size:clamp(32px,3.4vw,50px);line-height:1.02}
+.lx-x p{color:var(--ink-2);max-width:32em}
+.lx-x .vb-f{margin-top:18px}
+@media (max-width:860px){.lx{grid-template-columns:1fr}.lx-v{min-height:260px}.lx-v img{width:34%!important}}
+/* two-column blocks (method, experience) fold to one column on small screens */
+.g2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,120px)}
+@media (max-width:860px){.g2{grid-template-columns:1fr;gap:28px}}
+/* card prices: euros, then ariary underneath, same alignment */
+.card .px small{text-align:inherit}
+/* the giant closing word always fits the screen width */
+.big{font-size:min(clamp(96px,21vw,340px),calc(158vw / var(--n,5)))}

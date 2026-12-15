@@ -91,11 +91,11 @@ if(sv)sv.addEventListener('pick',e=>{$$('[data-shelf]').forEach(s=>s.hidden=!!e.
 if(sv&&location.hash){const b=$(`button[data-v="${location.hash.slice(1)}"]`,sv);if(b)b.click()}
 
 /* product buy box: price and label follow the chosen option */
-$$('.buyf').forEach(f=>f.addEventListener('change',()=>{const r=f.querySelector('input[name=item]:checked');if(!r)return;const lb=r.closest('label');f.querySelector('[data-buy]').textContent=r.dataset.cta;const em=lb.querySelector('em').textContent;const b=f.querySelector('[data-price]');b.firstChild.textContent=em}));
+$$('.buyf').forEach(f=>f.addEventListener('change',()=>{const r=f.querySelector('input[name=item]:checked');if(!r)return;const lb=r.closest('label');f.querySelector('[data-buy]').textContent=r.dataset.cta;const em=lb.querySelector('em');const b=f.querySelector('[data-price]');b.innerHTML=em.innerHTML}));
 /* v4: carousels and mobile buy bar */
 document.querySelectorAll('.car').forEach(c=>{const t=c.querySelector('.car-t');c.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const w=t.querySelector('.car-i');t.scrollBy({left:+b.dataset.car*(w?w.offsetWidth+18:300),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
 {const bar=document.querySelector('.buybar'),box=document.querySelector('.buy'),ft=document.querySelector('footer');if(bar&&box&&'IntersectionObserver' in window){const seen=new Map();new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));bar.classList.toggle('on',![...seen.values()].some(Boolean))}).observe(box);if(ft)new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));bar.classList.toggle('on',![...seen.values()].some(Boolean))}).observe(ft)}}
-document.querySelectorAll('.buyf').forEach(f=>f.addEventListener('change',()=>{const r=f.querySelector('input[name=item]:checked'),bb=f.querySelector('.buybar');if(!r||!bb)return;bb.querySelector('b').textContent=r.closest('label').querySelector('em').textContent;bb.querySelector('button').textContent=r.dataset.cta}));
+document.querySelectorAll('.buyf').forEach(f=>f.addEventListener('change',()=>{const r=f.querySelector('input[name=item]:checked'),bb=f.querySelector('.buybar');if(!r||!bb)return;bb.querySelector('b').innerHTML=r.closest('label').querySelector('em').innerHTML;bb.querySelector('button').textContent=r.dataset.cta}));
 /* ===== v5 ===== */
 /* launch banner: dismiss once */
 {const x=$('#banx');if(x)x.onclick=()=>{root.classList.remove('has-ban');try{localStorage.setItem('dr-ban','1')}catch(e){}}}

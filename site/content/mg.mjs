@@ -65,7 +65,6 @@ export default {
   },
   v5: {
     banner: { tag: 'Lancement', text: 'Guide : un nom de domaine gratuit et une adresse e-mail pro, en un après-midi.', cta: 'Voir le guide' },
-    who: 'Bonjour, je suis Dylan.',
     h1: 'Soyez trouvé. Soyez choisi. <span class="t">Gagnez du temps.</span>',
     sub: 'Ingénieur logiciel, formateur et orateur. Je construis ce qu’il vous faut, je l’explique sans jargon, et tout reste à vous. En français ou en anglais, où que vous soyez.',
     cta1: 'Racontez-moi votre projet', cta2: 'Voir la boutique',

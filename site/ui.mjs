@@ -64,7 +64,7 @@ export const dayView = ({ id, label, title, sub, tabs, states, note }) => `<sect
 </div></section>`;
 
 // Editorial list: big key, title, text.
-export const locList = items => `<div class="loc">${items.map(it => `<${it.href ? `a href="${it.href}"` : 'div'} class="it"><div class="k">${esc(it.k)}${it.small ? `<small>${esc(it.small)}</small>` : ''}</div><h3>${esc(it.title)}</h3><p>${rich(it.text)}</p></${it.href ? 'a' : 'div'}>`).join('')}</div>`;
+export const locList = items => `<div class="loc">${items.map(it => `<${it.href ? `a href="${it.href}"` : 'div'} class="it"><div class="k">${esc(it.k)}${it.small ? `<small>${esc(it.small)}</small>` : ''}${it.ar ? `<small class="ka">${esc(it.ar)}</small>` : ''}</div><h3>${esc(it.title)}</h3><p>${rich(it.text)}</p></${it.href ? 'a' : 'div'}>`).join('')}</div>`;
 
 // Pricing plans.
 export const plans = (list, cls = '') => `<div class="pr ${cls}">${list.map(p => `<article class="plan${p.rec ? ' rec' : ''}">${p.rec ? `<span class="tg">${esc(p.rec)}</span>` : ''}<h3>${esc(p.name)}</h3>${p.who ? `<p class="who2">${esc(p.who)}</p>` : ''}
@@ -81,7 +81,7 @@ export const faq = ({ id = 'faq', label, title, sub, items, t0 = true }) => `<se
 
 export const endCta = ({ title, text, actions, big }) => `<section class="end"><div class="dots"></div><div class="glow"></div>
  <div class="w"><div><h2 data-split>${title}</h2><p>${esc(text)}</p></div><div class="cta" style="margin:0">${actions}</div></div>
- <div class="big" aria-hidden="true" id="big">${esc(big)}</div>
+ <div class="big" aria-hidden="true" id="big" style="--n:${[...String(big)].length}">${esc(big)}</div>
 </section>`;
 
 // Control block: rows with a pick on the left, a log on the right.
@@ -101,4 +101,4 @@ export const carousel = ({ id, label, items, prev, next }) => `<div class="car" 
 // Vertical numbered steps with a result tag.
 export const steps4 = (list, attrs = '') => `<ol class="st4"${attrs}>${list.map((s, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${s[2] ? `<span class="tag m">${esc(s[2])}</span>` : ''}</div></li>`).join('')}</ol>`;
 // Two-door final call: project (night) / shop (surface).
-export const twoDoors = ({ a, b, big }) => `<section class="end end2"><div class="dots"></div><div class="glow"></div><div class="w"><div class="doors"><div class="door n"><h2 data-split>${esc(a.title)}</h2><p>${esc(a.text)}</p><div class="cta">${a.action}</div></div><div class="door s"><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><div class="cta">${b.action}</div></div></div></div>${big ? `<div class="big" aria-hidden="true" id="big">${esc(big)}</div>` : ''}</section>`;
+export const twoDoors = ({ a, b, big }) => `<section class="end end2"><div class="dots"></div><div class="glow"></div><div class="w"><div class="doors"><div class="door n"><h2 data-split>${esc(a.title)}</h2><p>${esc(a.text)}</p><div class="cta">${a.action}</div></div><div class="door s"><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><div class="cta">${b.action}</div></div></div></div>${big ? `<div class="big" aria-hidden="true" id="big" style="--n:${[...String(big)].length}">${esc(big)}</div>` : ''}</section>`;

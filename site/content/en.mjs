@@ -65,7 +65,6 @@ export default {
   },
   v5: {
     banner: { tag: 'New', text: 'Guide: a free domain name and a professional e-mail address, in one afternoon.', cta: 'See the guide' },
-    who: 'Hi, I’m Dylan.',
     h1: 'Get found. Get chosen. <span class="t">Get time back.</span>',
     sub: 'Software engineer, trainer and speaker. I build what you need, explain it without jargon, and everything stays yours. In English or French, wherever you are.',
     cta1: 'Tell me about your project', cta2: 'Browse the shop',

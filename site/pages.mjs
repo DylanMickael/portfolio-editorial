@@ -22,7 +22,7 @@ export function buildPages(l, t, cat) {
     ...GUIDES.map(g => ({ kind: 'guide', slug: g.slug, glow: g.glow, img: g.cover, name: sh.guides[g.slug].name, text: sh.guides[g.slug].description, kicker: `${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`, from: [g.price, arFromEur(g.price)] })),
     ...TEMPLATES.map(x => { const c = cat.find(c => c.slug === x.slug); return { kind: 'template', slug: x.slug, glow: x.glow, shot: x.shot, name: c.short, text: c.result, kicker: sh.templateKind, from: [x.price[0], arFromEur(x.price[0])] }; }),
   ];
-  const prodCard = p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }, title: p.name, text: p.text, price: `${t.common.from.toLowerCase()} ${eur(p.from[0])}` });
+  const prodCard = p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }, title: p.name, text: p.text, price: `${t.common.from.toLowerCase()} ${eur(p.from[0])}<small>${ar(p.from[1])}</small>` });
 
   // ---------- Home (v5: landing page + personal brand, see ux/06-concept-v5.md) ----------
   const V = t.v5, H = t.home;
@@ -46,7 +46,6 @@ export function buildPages(l, t, cat) {
     jsonld: [person, { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: t.meta.siteName, inLanguage: l, publisher: { '@id': SITE + '#dylan' } }, { '@type': 'ProfessionalService', name: t.meta.siteName, url: SITE, areaServed: 'Worldwide', founder: { '@id': SITE + '#dylan' }, email: CONTACT.email }],
     body: `<section class="vh"><div class="glow a"></div><div class="dots"></div><div class="w vh-g">
  <div class="vh-t">
-  <span class="vh-who" data-up><img src="/assets/profil-dylan.webp" width="64" height="80" alt=""><i></i>${esc(V.who)}</span>
   <h1 data-split>${V.h1}</h1>
   <p class="sub" data-up>${esc(V.sub)}</p>
   <div class="cta" data-up>${btn(V.cta1, lp('/contact/'))}${btn(V.cta2, lp('/boutique/'), 's')}</div>
@@ -86,15 +85,15 @@ export function buildPages(l, t, cat) {
 
 ${faq({ label: t.common.faqLabel, title: esc(H.faqTitle), sub: `[${H.faqMore}](/questions/)`, items: H.faq })}
 
-<section class="sec ve"><div class="w"><div class="ve-c"><div class="dots"></div><div class="glow"></div><h2 data-split>${esc(V.endTitle)}</h2><p>${esc(V.endText)}</p><div class="cta">${btn(V.cta1, lp('/contact/'))}${btn(V.cta2, lp('/boutique/'), 's')}</div></div></div></section>`,
+${twoDoors({ a: { title: V.endTitle, text: V.endText, action: btn(V.cta1, lp('/contact/')) }, b: { ...H.endB, action: btn(V.cta2, lp('/boutique/'), 's') }, big: H.endBig })}`,
   });
 
   // ---------- Services hub ----------
-  const methodBlock = `<section class="sec t0" id="methode"><div class="w day" style="padding:0 var(--pad)"><div class="w" style="padding:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,120px)"><div>${lab(t.method.label)}${h2(t.method.title)}<p style="margin-top:20px">${esc(t.method.sub)}</p></div><div class="tl">${t.method.steps.map(s => `<div class="r"><span class="h">${s[0]}</span><span class="x">${esc(s[1])}<small>${esc(s[2])}</small></span><span class="d g">${esc(s[3])}</span></div>`).join('')}</div></div></div></section>`;
+  const methodBlock = `<section class="sec t0" id="methode"><div class="w day" style="padding:0 var(--pad)"><div class="w g2" style="padding:0"><div>${lab(t.method.label)}${h2(t.method.title)}<p style="margin-top:20px">${esc(t.method.sub)}</p></div><div class="tl">${t.method.steps.map(s => `<div class="r"><span class="h">${s[0]}</span><span class="x">${esc(s[1])}<small>${esc(s[2])}</small></span><span class="d g">${esc(s[3])}</span></div>`).join('')}</div></div></div></section>`;
   P('/services/', {
     title: sv.hubTitle, description: sv.hubDesc, nav: 'services', jsonld: [person, crumbLd([home, [sv.hubLabel, '/services/']])],
     body: `${pageHead({ crumbs: [[t.common.home, lp('/')], [sv.hubLabel]], label: sv.hubLabel, title: sv.hubTitle, sub: sv.hubSub, actions: btn(t.common.quote, lp('/contact/')) })}
-<section class="sec t0"><div class="w">${lab(sv.hubListLabel)}${locList(SERVICES.map(s => ({ href: lp(`/services/${s.slug}/`), k: eur(eurFromAr(s.packs[0])), small: t.common.from.toLowerCase(), title: sv.items[s.slug].name, text: `${sv.items[s.slug].promise} ${sv.items[s.slug].lead}` })))}
+<section class="sec t0"><div class="w">${lab(sv.hubListLabel)}${locList(SERVICES.map(s => ({ href: lp(`/services/${s.slug}/`), k: eur(eurFromAr(s.packs[0])), small: t.common.from.toLowerCase(), ar: ar(s.packs[0]), title: sv.items[s.slug].name, text: `${sv.items[s.slug].promise} ${sv.items[s.slug].lead}` })))}
 <div class="pilot"><div><h3>${esc(sv.shopRow.title)}</h3><p>${esc(sv.shopRow.text)}</p></div>${btn(sv.shopRow.cta, lp('/boutique/'))}</div><p class="note">${esc(t.common.taxNote)}</p></div></section>
 ${methodBlock}
 ${faq({ label: t.common.faqLabel, title: t.questions.groups[0], items: t.generalFaq })}
@@ -125,6 +124,7 @@ ${endCta({ title: t.home.endTitle, text: t.home.endText, actions: btn(t.common.q
   P('/boutique/', {
     title: sh.title, description: sh.desc, nav: 'boutique', jsonld: [person, crumbLd([home, [sh.label, '/boutique/']]), { '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + lp(`/boutique/${p.slug}/`).replace(/^\//, ''), name: p.name })) }],
     body: `${pageHead({ crumbs: [[t.common.home, lp('/')], [sh.label]], label: sh.label, title: esc(sh.title), sub: sh.sub, aside: `<div class="pick" style="margin-top:28px" id="shelves" data-up>${sh.filters.map((f, i) => `<button type="button" aria-pressed="${i === 0}" data-v="${['', 'formations', 'guides', 'automatisations'][i]}">${esc(f)}</button>`).join('')}</div>` })}
+<section class="sec t0 lx-s"><div class="w"><a class="mc lx" href="${lp(`/boutique/${g0.slug}/`)}"><span class="vb-new">${esc(V.launch)}</span><div class="vb-v cvr lx-v" style="--g:${g0.glow}"><img src="${g0.previews[1]}" width="600" height="849" alt="" loading="lazy"><img src="${g0.cover}" width="600" height="849" alt="" loading="lazy"><img src="${g0.previews[0]}" width="600" height="849" alt="" loading="lazy"></div><div class="lx-x"><span class="vb-k">${esc(sh.guideKind)} · ${esc(fill(sh.pagesLabel, { n: g0.pages }))}</span><h2>${esc(G0.name)}</h2><p>${esc(G0.description)}</p><div class="vb-f">${money(g0.price, arFromEur(g0.price))}<span class="btn p">${esc(V.banner.cta)}${icon('ar')}</span></div></div></a></div></section>
 ${shopSection('formations', sh.formationsLabel, sh.formationsTitle, sh.formationsSub, products.filter(p => p.kind === 'formation'))}
 ${shopSection('guides', sh.guidesLabel, sh.guidesTitle, '', products.filter(p => p.kind === 'guide'))}
 ${shopSection('automatisations', sh.templatesLabel, sh.templatesTitle, sh.templatesSub, products.filter(p => p.kind === 'template'))}
@@ -137,10 +137,10 @@ ${endCta({ title: t.home.endTitle, text: t.home.endText, actions: btn(t.nav.cta,
   const related = slug => `<section class="sec t0"><div class="w">${lab(sh.related)}<div class="cards">${products.filter(p => p.slug !== slug).slice(0, 3).map(prodCard).join('')}</div></div></section>`;
   const seller = `<div class="seller"><img src="/assets/dylan-avatar.webp" alt="" width="64" height="64" loading="lazy"><div><b>${esc(sh.sellerTitle)}</b><p>${esc(sh.sellerText)}</p></div></div>`;
   const buyBox = ({ id, options, cta, lines, fine }) => `<aside class="buy" aria-label="${esc(sh.buyCta)}"><form action="${lp('/commande/')}" method="get" class="buyf">
-  <div class="opt" role="radiogroup">${options.map((o, i) => `<label><input type="radio" name="item" value="${o.id}"${i === 0 ? ' checked' : ''} data-cta="${esc(o.cta)}"><div><b>${esc(o.name)}</b><span>${esc(o.text)}</span></div><em>${eur(o.eur)}</em></label>`).join('')}</div>
+  <div class="opt" role="radiogroup">${options.map((o, i) => `<label><input type="radio" name="item" value="${o.id}"${i === 0 ? ' checked' : ''} data-cta="${esc(o.cta)}"><div><b>${esc(o.name)}</b><span>${esc(o.text)}</span></div><em>${eur(o.eur)}<small>${ar(o.ar)}</small></em></label>`).join('')}</div>
   <div class="pp"><b data-price>${eur(options[0].eur)}<small>${ar(options[0].ar)}</small></b><span>${esc(options[0].note || '')}</span></div>
   <button class="btn p full" type="submit" data-buy>${esc(options[0].cta)}</button>
-  <div class="buybar"><b>${eur(options[0].eur)}</b><button class="btn p" type="submit">${esc(options[0].cta)}</button></div>
+  <div class="buybar"><b>${eur(options[0].eur)}<small>${ar(options[0].ar)}</small></b><button class="btn p" type="submit">${esc(options[0].cta)}</button></div>
   ${ckList(lines)}<p class="fine">${rich(fine)}</p></form></aside>`;
   const prodLd = (name, desc, path, offers) => ({ '@type': 'Product', name, description: desc, image: `${SITE}assets/og-${path.split('/')[2]}.jpg`, url: SITE + lp(path).replace(/^\//, ''), brand: { '@id': SITE + '#dylan' }, offers: offers.map(o => ({ '@type': 'Offer', name: o.name, price: o.eur, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' })) });
   const items = catalogItems();
@@ -233,7 +233,7 @@ ${endCta({ title: t.home.endTitle, text: t.home.endText, actions: btn(t.common.q
     title: A.title, description: A.desc, nav: 'a-propos', jsonld: [person, crumbLd([home, [A.label, '/a-propos/']]), { '@type': 'ProfilePage', mainEntity: { '@id': SITE + '#dylan' } }],
     body: `${pageHead({ crumbs: [[t.common.home, lp('/')], [A.label]], label: A.label, title: esc(A.title), sub: A.sub })}
 <section class="sec t0"><div class="w"><div class="hg" style="align-items:center"><div class="frame"><img src="/assets/soutenance-jury-carre.webp" width="1280" height="1280" alt="${esc(A.photoAlt)}"></div><div class="mf"><p data-scrub style="margin-top:0;font-size:clamp(24px,2.6vw,38px)">${esc(A.story)}</p></div></div>${locList(t.home.facts)}</div></section>
-<section class="sec t0"><div class="w day" style="padding:0 var(--pad)"><div style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,120px)" class="fq"><div>${lab(A.xpLabel)}${h2(A.xpTitle)}</div><div class="tl">${A.xp.map(x => `<div class="r"><span class="h">${esc(x[0])}</span><span class="x">${esc(x[1])}<small>${esc(x[2])}</small></span><span class="d">${esc(x[3])}</span></div>`).join('')}</div></div></div></section>
+<section class="sec t0"><div class="w day" style="padding:0 var(--pad)"><div class="fq g2"><div>${lab(A.xpLabel)}${h2(A.xpTitle)}</div><div class="tl">${A.xp.map(x => `<div class="r"><span class="h">${esc(x[0])}</span><span class="x">${esc(x[1])}<small>${esc(x[2])}</small></span><span class="d">${esc(x[3])}</span></div>`).join('')}</div></div></div></section>
 <section class="sec t0"><div class="w">${lab(A.awardsLabel)}${h2(A.awardsTitle, 'margin-top:18px;max-width:18ch')}<div class="aw">${A.awards.map((a, i) => { const ph = awardPh[i]; return `<article>${ph ? `<img src="/assets/${ph}" alt="${esc(a[0])}" loading="lazy" width="600" height="450">` : '<div class="ph0" aria-hidden="true"></div>'}<div class="t"><span class="tag">${esc(a[2])}</span><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div></article>`; }).join('')}</div><p class="note">${esc(A.awardsNote)}</p></div></section>
 <section class="sec t0"><div class="w">${lab(t.home.meLabel)}${carousel({ id: 'events', label: t.home.meLabel, items: events, prev: H.prev, next: H.next })}</div></section>
 ${endCta({ title: A.endTitle, text: A.endText, actions: btn(t.nav.cta, lp('/contact/')), big: 'Dylan' })}`,
