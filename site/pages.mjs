@@ -18,15 +18,15 @@ export function buildPages(l, t, cat) {
 
   // Products of the shop, in one list (formations, guides, automations).
   const products = [
-    ...FORMATIONS.map(f => ({ kind: 'formation', slug: f.slug, glow: f.glow, name: fo.items[f.slug].name, text: fo.items[f.slug].promise, kicker: `${sh.formationKind} · ${fill(fo.hours, { n: f.hours })}`, from: [eurFromAr(FORMATION_PACKS[0]), FORMATION_PACKS[0]] })),
-    ...GUIDES.map(g => ({ kind: 'guide', slug: g.slug, glow: g.glow, name: sh.guide.name, text: sh.guide.description, kicker: `${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`, from: [g.price, arFromEur(g.price)] })),
+    ...FORMATIONS.map(f => ({ kind: 'formation', slug: f.slug, glow: f.glow, img: `/assets/cover-${f.slug}.webp`, name: fo.items[f.slug].name, text: fo.items[f.slug].promise, kicker: `${sh.formationKind} · ${fill(fo.hours, { n: f.hours })}`, from: [eurFromAr(FORMATION_PACKS[0]), FORMATION_PACKS[0]] })),
+    ...GUIDES.map(g => ({ kind: 'guide', slug: g.slug, glow: g.glow, img: g.cover, name: sh.guides[g.slug].name, text: sh.guides[g.slug].description, kicker: `${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`, from: [g.price, arFromEur(g.price)] })),
     ...TEMPLATES.map(x => { const c = cat.find(c => c.slug === x.slug); return { kind: 'template', slug: x.slug, glow: x.glow, name: c.short, text: c.result, kicker: sh.templateKind, from: [x.price[0], arFromEur(x.price[0])] }; }),
   ];
-  const prodCard = p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow }, title: p.name, text: p.text, price: `${t.common.from.toLowerCase()} ${eur(p.from[0])}` });
+  const prodCard = p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img }, title: p.name, text: p.text, price: `${t.common.from.toLowerCase()} ${eur(p.from[0])}` });
 
   // ---------- Home (v4: one real proof per screen) ----------
   const H = t.home;
-  const pathImg = [`<img src="/assets/miel-desktop-720.webp" width="720" height="450" alt="" loading="lazy">`, cover({ kicker: `${sh.guideKind} · PDF`, title: sh.guide.name, glow: '#ffb48c' }), `<img src="/assets/voice.webp" width="590" height="393" alt="" loading="lazy">`];
+  const pathImg = [`<img src="/assets/miel-desktop-720.webp" width="720" height="450" alt="" loading="lazy">`, cover({ kicker: `${sh.guideKind} · PDF`, title: sh.guides[GUIDES[0].slug].name, glow: GUIDES[0].glow, img: GUIDES[0].cover }), `<img src="/assets/voice.webp" width="590" height="393" alt="" loading="lazy">`];
   const events = [['cyber.webp', 555, 695], ['slam.webp', 542, 720], ['facebook-0.webp', 960, 685], ['voice.webp', 590, 393], ['gameload.webp', 600, 800], ['soutenance-jury-carre.webp', 1280, 1280]].map(([f, w, h], i) => ({ img: `/assets/${f}`, w, h, cap: H.events[i] }));
   const homeProducts = ['nom-de-domaine-gratuit', 'relance-factures', 'devis-pdf', 'agents-ia'].map(s => products.find(p => p.slug === s));
   const miel = WORKS[0];
@@ -49,7 +49,7 @@ export function buildPages(l, t, cat) {
  <div class="mini">${WORKS.slice(1).map(w => `<a href="${lp(`/realisations/${w.slug}/`)}"><img src="${w.img.replace('.webp', '-720.webp')}" width="720" height="450" alt="" loading="lazy"><div><b>${esc(wk.items[w.slug].name)}</b><span>${esc(wk.items[w.slug].sector)}</span></div></a>`).join('')}</div>
  <p style="margin-top:28px">${lnk(H.otherWorks, lp('/realisations/'))}</p></div></section>
 <section class="sec" id="boutique" style="background:var(--surface-2)"><div class="w"><div class="hg" style="align-items:end"><div>${lab(H.shopLabel)}${h2(esc(H.shopTitle), 'margin-top:18px;max-width:16ch')}</div><div><p>${esc(H.shopSub)}</p><p style="margin-top:18px">${lnk(H.cta2, lp('/boutique/'))}</p></div></div>
- <div class="cards four">${homeProducts.map(p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow }, title: p.name, text: p.text })).join('')}</div></div></section>
+ <div class="cards four">${homeProducts.map(p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img }, title: p.name, text: p.text })).join('')}</div></div></section>
 <section class="sec" id="deroule"><div class="w how"><div>${lab(H.howLabel)}${h2(esc(H.howTitle))}
   <div class="seg" role="tablist" id="seg"><span class="th" id="segth"></span>${H.howTabs.map((x, i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-v="${i}">${esc(x)}</button>`).join('')}</div>
   <p style="margin-top:28px">${lnk(H.howMore, lp('/paiement/'))}</p></div>
@@ -115,19 +115,19 @@ ${endCta({ title: t.home.endTitle, text: t.home.endText, actions: btn(t.nav.cta,
   <button class="btn p full" type="submit" data-buy>${esc(options[0].cta)}</button>
   <div class="buybar"><b>${eur(options[0].eur)}</b><button class="btn p" type="submit">${esc(options[0].cta)}</button></div>
   ${ckList(lines)}<p class="fine">${rich(fine)}</p></form></aside>`;
-  const prodLd = (name, desc, path, offers) => ({ '@type': 'Product', name, description: desc, url: SITE + lp(path).replace(/^\//, ''), brand: { '@id': SITE + '#dylan' }, offers: offers.map(o => ({ '@type': 'Offer', name: o.name, price: o.eur, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' })) });
+  const prodLd = (name, desc, path, offers) => ({ '@type': 'Product', name, description: desc, image: `${SITE}assets/og-${path.split('/')[2]}.jpg`, url: SITE + lp(path).replace(/^\//, ''), brand: { '@id': SITE + '#dylan' }, offers: offers.map(o => ({ '@type': 'Offer', name: o.name, price: o.eur, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' })) });
   const items = catalogItems();
 
   // Guides
   for (const g of GUIDES) {
-    const G = sh.guide, path = `/boutique/${g.slug}/`;
+    const G = sh.guides[g.slug], path = `/boutique/${g.slug}/`;
     const opt = [{ id: `guide:${g.slug}:0`, name: sh.guideKind, text: fill(sh.pagesLabel, { n: g.pages }), eur: g.price, ar: arFromEur(g.price), cta: sh.buyCta }];
     P(path, {
-      title: G.name, description: G.description, nav: 'boutique', jsonld: [crumbLd([home, [sh.label, '/boutique/'], [G.short, path]]), prodLd(G.name, G.description, path, opt)],
+      title: G.name, description: G.description, nav: 'boutique', og: `og-${g.slug}.jpg`, jsonld: [crumbLd([home, [sh.label, '/boutique/'], [G.short, path]]), prodLd(G.name, G.description, path, opt)],
       body: `<section class="ph">${deco('a')}<div class="w prod"><div>${pageHead.crumbsOnly ?? ''}<ol class="crumbs" data-up><li><a href="${lp('/')}">${esc(t.common.home)}</a></li><li><a href="${lp('/boutique/#guides')}">${esc(sh.label)}</a></li><li aria-current="page">${esc(sh.guidesLabel)}</li></ol>
-  ${cover({ kicker: `${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`, title: G.name, glow: g.glow }).replace('class="cv"', 'class="cv card-cv" style="--cv:' + g.glow + ';border-radius:28px;aspect-ratio:4/3"')}
+  ${cover({ kicker: `${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`, title: G.name, glow: g.glow, img: g.cover }).replace('class="cv"', 'class="cv card-cv" style="--cv:' + g.glow + ';border-radius:28px;aspect-ratio:4/3"')}
   <h1 data-split style="margin-top:44px;font-size:clamp(38px,4.6vw,68px)">${esc(G.name)}</h1><p class="sub" style="margin-top:22px">${esc(G.description)}</p>
-  <div class="prose" style="margin-top:48px"><h2>${esc(sh.resultLabel)}</h2><p>${esc(G.result)}</p><h2>${esc(sh.partsLabel)}</h2></div><ol class="inside">${G.parts.map(p => `<li><div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div></li>`).join('')}</ol>
+  <div class="pv">${g.previews.map((src, k) => `<img src="${src}" width="800" height="1132" alt="${esc(G.name)}, page ${k + 2}" loading="lazy">`).join('')}</div><div class="prose" style="margin-top:48px"><h2>${esc(sh.resultLabel)}</h2><p>${esc(G.result)}</p><h2>${esc(sh.partsLabel)}</h2></div><ol class="inside">${G.parts.map(p => `<li><div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div></li>`).join('')}</ol>
   <div class="prose"><h2>${esc(t.common.who)}</h2><p>${esc(G.who)}</p></div>${seller}</div>
   ${buyBox({ options: opt, lines: [sh.delivery, fill(sh.pagesLabel, { n: g.pages }) + ' · PDF'], fine: `${t.common.payLine} ${t.common.refundLine}` })}</div></section>
 ${faq({ label: t.common.faqLabel, title: esc(G.short), items: G.faq.concat(sh.faq.slice(0, 2)), t0: true })}
@@ -140,7 +140,7 @@ ${related(g.slug)}`,
     const c = cat.find(c => c.slug === x.slug), path = `/boutique/${x.slug}/`;
     const opt = [{ id: `template:${x.slug}:0`, name: sh.diy, text: sh.diyText, eur: x.price[0], ar: arFromEur(x.price[0]), cta: sh.buyCta, note: sh.delivery }, { id: `template:${x.slug}:1`, name: sh.turnkey, text: sh.turnkeyText, eur: x.price[1], ar: arFromEur(x.price[1]), cta: sh.orderCta, note: sh.turnkeyDelivery }];
     P(path, {
-      title: c.name, description: `${c.problem} ${c.result}`, nav: 'boutique', jsonld: [crumbLd([home, [sh.label, '/boutique/'], [c.short, path]]), prodLd(c.name, c.result, path, opt)],
+      title: c.name, description: `${c.problem} ${c.result}`, nav: 'boutique', og: `og-${x.slug}.jpg`, jsonld: [crumbLd([home, [sh.label, '/boutique/'], [c.short, path]]), prodLd(c.name, c.result, path, opt)],
       body: `<section class="ph">${deco('a')}<div class="w prod"><div><ol class="crumbs" data-up><li><a href="${lp('/')}">${esc(t.common.home)}</a></li><li><a href="${lp('/boutique/#automatisations')}">${esc(sh.label)}</a></li><li aria-current="page">${esc(sh.templatesLabel)}</li></ol>
   ${cover({ kicker: sh.templateKind, title: c.short, glow: x.glow }).replace('class="cv"', 'class="cv card-cv" style="--cv:' + x.glow + ';border-radius:28px;aspect-ratio:4/3"')}
   <h1 data-split style="margin-top:44px;font-size:clamp(38px,4.6vw,68px)">${esc(c.name)}</h1>
@@ -159,10 +159,10 @@ ${related(x.slug)}`,
     const F = fo.items[f.slug], path = `/boutique/${f.slug}/`;
     const opt = FORMATION_PACKS.map((a, i) => ({ id: `formation:${f.slug}:${i}`, name: fo.packs[i][0], text: `${fo.packs[i][1]} · ${fo.packs[i][2][1]}`, eur: eurFromAr(a), ar: a, cta: fo.packCta[i], note: t.common.perPerson }));
     P(path, {
-      title: F.name, description: `${F.promise} ${t.common.from} ${ar(FORMATION_PACKS[0])} ${t.common.perPerson}.`, nav: 'boutique',
-      jsonld: [crumbLd([home, [sh.label, '/boutique/'], [F.name, path]]), { '@type': 'Course', name: F.name, description: F.promise, provider: { '@id': SITE + '#dylan' }, inLanguage: l, offers: opt.map(o => ({ '@type': 'Offer', name: o.name, price: o.ar, priceCurrency: 'MGA', category: 'Paid' })) }],
+      title: F.name, description: `${F.promise} ${t.common.from} ${ar(FORMATION_PACKS[0])} ${t.common.perPerson}.`, nav: 'boutique', og: `og-${f.slug}.jpg`,
+      jsonld: [crumbLd([home, [sh.label, '/boutique/'], [F.name, path]]), { '@type': 'Course', name: F.name, description: F.promise, image: `${SITE}assets/og-${f.slug}.jpg`, provider: { '@id': SITE + '#dylan' }, inLanguage: l, offers: opt.map(o => ({ '@type': 'Offer', name: o.name, price: o.ar, priceCurrency: 'MGA', category: 'Paid' })) }],
       body: `<section class="ph">${deco('a')}<div class="w prod"><div><ol class="crumbs" data-up><li><a href="${lp('/')}">${esc(t.common.home)}</a></li><li><a href="${lp('/boutique/#formations')}">${esc(sh.label)}</a></li><li aria-current="page">${esc(sh.formationsLabel)}</li></ol>
-  ${cover({ kicker: `${sh.formationKind} · ${fill(fo.hours, { n: f.hours })}`, title: F.name, glow: f.glow }).replace('class="cv"', 'class="cv card-cv" style="--cv:' + f.glow + ';border-radius:28px;aspect-ratio:4/3"')}
+  ${cover({ kicker: `${sh.formationKind} · ${fill(fo.hours, { n: f.hours })}`, title: F.name, glow: f.glow, img: `/assets/cover-${f.slug}.webp` }).replace('class="cv"', 'class="cv card-cv" style="--cv:' + f.glow + ';border-radius:28px;aspect-ratio:4/3"')}
   <h1 data-split style="margin-top:44px;font-size:clamp(38px,4.6vw,68px)">${esc(F.name)}</h1><p class="sub" style="margin-top:22px">${esc(F.promise)}</p>
   <div class="prose" style="margin-top:48px"><h2>${esc(fo.outcomesLabel)}</h2></div>${`<div class="plan" style="padding:20px 0 0">${ckList(F.outcomes)}</div>`}
   <div class="prose" style="margin-top:48px"><h2>${esc(fo.modulesLabel)}</h2></div><ol class="inside">${F.modules.map(m => `<li><div><b>${esc(m)}</b></div></li>`).join('')}</ol>
@@ -246,7 +246,7 @@ ${endCta({ title: A.endTitle, text: A.endText, actions: btn(t.nav.cta, lp('/cont
   // ---------- Checkout: one page, three states, driven by checkout.js ----------
   const K = t.checkout;
   const catJson = items.map(i => {
-    const name = i.kind === 'guide' ? sh.guide.name : i.kind === 'template' ? cat.find(c => c.slug === i.slug).short : fo.items[i.slug].name;
+    const name = i.kind === 'guide' ? sh.guides[i.slug].name : i.kind === 'template' ? cat.find(c => c.slug === i.slug).short : fo.items[i.slug].name;
     const option = i.kind === 'guide' ? sh.guideKind : i.kind === 'template' ? [sh.diy, sh.turnkey][i.option] : fo.packs[i.option][0];
     return { ...i, name, option, href: lp(`/boutique/${i.slug}/`), eurTxt: eur(i.eur), arTxt: ar(i.ar), digital: i.payNow };
   });

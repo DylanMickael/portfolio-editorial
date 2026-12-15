@@ -49,6 +49,20 @@ export default {
     payLine: 'Paiement par MVola, Orange Money, Taptap Send ou virement. Livraison par e-mail sous 24 h ouvrées après vérification.',
     refundLine: 'Remboursé si la commande ne peut pas être livrée. [Conditions](/cgv/#remboursement).',
   },
+  seo: {
+    '/': ['Dylan Rakotonarivo, développeur web et IA à Madagascar', 'Ingénieur logiciel à Antananarivo : sites web, applications métier, automatisations IA et formations. Guides et workflows n8n prêts à l’emploi.'],
+    '/services/': ['Sites web, applications et IA à Madagascar', 'Création de site web, application de gestion, automatisation n8n et agents IA, accompagnement : quatre services sur devis à Antananarivo.'],
+    '/services/site-web/': ['Création de site web à Madagascar, dès 140 €', 'Site vitrine ou catalogue rapide sur téléphone, relié à WhatsApp, référencement de départ inclus. Création de site web à Antananarivo, devis gratuit.'],
+    '/services/application-metier/': ['Application de gestion sur mesure à Madagascar', 'Remplacez vos fichiers Excel par une application métier : ventes, stocks ou dossiers au même endroit, accès par rôle, données reprises. Devis gratuit.'],
+    '/services/automatisation-ia/': ['Automatisation n8n et agents IA à Madagascar', 'Automatisez relances, devis, rapports et réponses avec n8n et des agents IA supervisés. Vos outils reliés, une personne valide toujours.'],
+    '/services/accompagnement/': ['Conseil en transformation numérique à Madagascar', 'Diagnostic de vos outils, feuille de route chiffrée et suivi hebdomadaire pour numériser votre entreprise. À Antananarivo ou à distance.'],
+    '/boutique/': ['Formations IA, guides PDF et workflows n8n', 'Formations IA et web, guides PDF pas à pas et automatisations n8n prêtes à installer. Paiement MVola, Orange Money ou Taptap Send, livraison par e-mail.'],
+    '/realisations/': ['Réalisations : sites web et agents IA à Madagascar', 'Sites pour MIEL, JK Glow et l’association Gazela, agents IA pour ADES Madagascar : le besoin, la réponse et les outils de chaque projet.'],
+    '/a-propos/': ['Dylan Rakotonarivo, ingénieur logiciel à Antananarivo', 'Parcours, expériences, huit distinctions en concours et prises de parole de Dylan Rakotonarivo, ingénieur logiciel formé à l’ENI de Fianarantsoa.'],
+    '/contact/': ['Demander un devis gratuit · Dylan Rakotonarivo', 'Devis gratuit pour votre site, application, automatisation ou formation. Réponse par e-mail, ou sur WhatsApp du lundi au vendredi.'],
+    '/paiement/': ['Payer par MVola, Orange Money ou Taptap Send', 'Comment payer une commande sans carte bancaire : MVola, Orange Money, Taptap Send depuis l’étranger ou virement. Référence, preuve, livraison.'],
+    '/questions/': ['Questions fréquentes : prix, délais et paiement', 'Réponses sur les prix, les délais, la propriété du code, le paiement par Mobile Money et la livraison des produits de la boutique.'],
+  },
   home: {
     badge: 'Disponible pour de nouveaux projets',
     h1: 'Le numérique qui fait <span class="t">avancer votre entreprise.</span>',
@@ -162,7 +176,8 @@ export default {
     hostingNote: 'Hébergement n8n et abonnements aux outils à votre charge.',
     sellerTitle: 'Créé par Dylan Rakotonarivo', sellerText: 'Ingénieur logiciel à Antananarivo. Chaque produit est utilisé et testé avant d’être vendu.',
     related: 'Autres produits', buyCta: 'Acheter', orderCta: 'Commander',
-    guide: {
+    guides: {
+    'nom-de-domaine-gratuit': {
       name: 'Nom de domaine gratuit et adresse e-mail pro',
       short: 'Nom de domaine gratuit',
       description: 'Un guide PDF illustré, pas à pas : votre adresse web sans payer le domaine, puis votre boîte contact@ prête à écrire aux clients.',
@@ -170,6 +185,16 @@ export default {
       who: 'Indépendants, étudiants, porteurs de projet et développeurs juniors.',
       parts: [['Offre et conditions', 'Ce qui est vraiment gratuit, et pour combien de temps.'], ['Réservation', 'Choisir le nom et le réserver sans carte bancaire.'], ['Activation', 'Valider le domaine et éviter les pièges.'], ['DNS', 'Relier le domaine à votre site, étape par étape.'], ['E-mail pro', 'Créer contact@ et écrire depuis votre boîte habituelle.']],
       faq: [['Le domaine est-il vraiment gratuit ?', 'Oui, avec les conditions de l’offre expliquées dans la première partie, y compris sa durée.'], ['Faut-il une carte bancaire ?', 'Non, ni pour le guide ni pour l’offre décrite.'], ['Sous quel format le reçoit-on ?', 'Un PDF de 15 pages, envoyé par e-mail après vérification du paiement.']],
+    },
+    'video-marketing-claude': {
+      name: 'Créer des vidéos marketing pro avec Claude',
+      short: 'Vidéos marketing avec Claude',
+      description: 'Un guide PDF de 28 pages : produire une vidéo promo verticale de 60 secondes d’un vrai site ou d’une vraie application avec Claude Code et Remotion, puis la vendre comme service.',
+      result: 'Une vidéo MP4 9:16 propre et fidèle au produit, un prompt réutilisable, un contrôle qualité en dix points et une trame de prestation pour la proposer à un client.',
+      who: 'Freelances, développeurs, petites agences et équipes marketing qui veulent présenter un site ou une application en vidéo courte.',
+      parts: [['Le format', 'Pourquoi la vidéo verticale courte, et ce qui la rend professionnelle.'], ['La chaîne de production', 'Claude Code, Node, ffmpeg et Remotion, leur rôle et leur coût, puis le prompt maître.'], ['Captures et storyboard', 'Capturer de vrais écrans et ne dire que ce que le site dit.'], ['Animation et musique', 'Architecture Remotion, animation déterministe et son calé sur les scènes.'], ['Contrôle, livraison et vente', 'Le contrôle qualité, la livraison au client et une trame pour vendre la prestation.']],
+      faq: [['Faut-il savoir faire du montage vidéo ?', 'Non. La vidéo est écrite en code par Claude Code avec Remotion ; le guide vous explique chaque fichier.'], ['Quels outils faut-il ?', 'Claude Code (abonnement payant ou accès API), Node.js, ffmpeg et Remotion. Un ordinateur modeste suffit pour des essais.'], ['Le guide promet-il des ventes ?', 'Non. Il enseigne une méthode de fabrication ; les prix et canaux de vente sont des suggestions à adapter à votre marché.']],
+    },
     },
     faq: [
       ['Quand est-ce que je reçois mon produit ?', 'Par e-mail, sous 24 h ouvrées après vérification du paiement (du lundi au vendredi, 8 h à 18 h, heure de Madagascar). Clé en main : la date d’installation est fixée avec vous.'],

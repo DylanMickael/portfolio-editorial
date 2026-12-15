@@ -49,6 +49,20 @@ export default {
     payLine: 'Fandoavam-bola amin’ny MVola, Orange Money, Taptap Send na virement. Alefa amin’ny e-mail ao anatin’ny 24 ora iasana aorian’ny fanamarinana.',
     refundLine: 'Averina ny vola raha tsy azo atolotra ny kaomandy. [Fepetra](/cgv/#remboursement).',
   },
+  seo: {
+    '/': ['Dylan Rakotonarivo, mpamorona tranokala sy IA eto Madagasikara', 'Injeniera rindrambaiko any Antananarivo: tranokala, rindrambaiko fitantanana, fanaovana ho azy amin’ny IA ary fiofanana. Torolalana sy workflow n8n vonona.'],
+    '/services/': ['Tranokala, rindrambaiko ary IA eto Madagasikara', 'Famoronana tranokala, rindrambaiko fitantanana, fanaovana ho azy n8n sy mpiasa IA, fanoroan-kevitra: tolotra efatra amin’ny tolo-bidy any Antananarivo.'],
+    '/services/site-web/': ['Famoronana tranokala eto Madagasikara, manomboka 140 €', 'Tranokala haingana amin’ny finday, mifandray amin’ny WhatsApp, miaraka amin’ny SEO fototra. Famoronana tranokala any Antananarivo, tolo-bidy maimaim-poana.'],
+    '/services/application-metier/': ['Rindrambaiko fitantanana natao manokana', 'Soloy rindrambaiko ny rakitra Excel-nao: varotra, entana na antontan-taratasy amin’ny toerana iray, fidirana araka ny andraikitra. Tolo-bidy maimaim-poana.'],
+    '/services/automatisation-ia/': ['Fanaovana ho azy n8n sy mpiasa IA eto Madagasikara', 'Ataovy ho azy ny fampahatsiahivana, tolo-bidy, tatitra ary valiny amin’ny n8n sy mpiasa IA arahi-maso. Olona iray no manamarina foana.'],
+    '/services/accompagnement/': ['Fanoroan-kevitra momba ny nomerika eto Madagasikara', 'Fandinihana ny fitaovanao, drafitra misy vidiny ary fanarahana isan-kerinandro hanovana ny orinasanao ho nomerika. Any Antananarivo na lavitra.'],
+    '/boutique/': ['Fiofanana IA, torolalana PDF ary workflow n8n', 'Fiofanana IA sy tranokala, torolalana PDF tsikelikely ary fanaovana ho azy n8n vonona hapetraka. Mandoa amin’ny MVola, Orange Money na Taptap Send.'],
+    '/realisations/': ['Zava-bita: tranokala sy mpiasa IA eto Madagasikara', 'Tranokala ho an’i MIEL, JK Glow ary ny fikambanana Gazela, mpiasa IA ho an’i ADES Madagascar: ny filana, ny valiny ary ny fitaovana.'],
+    '/a-propos/': ['Dylan Rakotonarivo, injeniera rindrambaiko any Antananarivo', 'Ny diany, ny traikefany, loka valo tamin’ny fifaninanana ary ny kabariny: Dylan Rakotonarivo, injeniera rindrambaiko nianatra tao amin’ny ENI Fianarantsoa.'],
+    '/contact/': ['Mangataka tolo-bidy maimaim-poana · Dylan Rakotonarivo', 'Tolo-bidy maimaim-poana ho an’ny tranokala, rindrambaiko, fanaovana ho azy na fiofanana. Valiny amin’ny mailaka, na WhatsApp alatsinainy ka hatramin’ny zoma.'],
+    '/paiement/': ['Mandoa amin’ny MVola, Orange Money na Taptap Send', 'Ahoana ny fandoavana kaomandy tsy misy karatra banky: MVola, Orange Money, Taptap Send avy any ivelany na famindrana. Laharana, porofo, fanaterana.'],
+    '/questions/': ['Fanontaniana matetika: vidiny, faharetany, fandoavana', 'Valiny momba ny vidiny, ny faharetany, ny fananana ny kaody, ny fandoavana amin’ny Mobile Money ary ny fanaterana ny vokatra.'],
+  },
   home: {
     badge: 'Vonona amin’ny tetikasa vaovao',
     h1: 'Teknolojia nomerika mampandroso <span class="t">ny orinasanao.</span>',
@@ -162,7 +176,8 @@ export default {
     hostingNote: 'Anao ny saran’ny hébergement n8n sy ny abonnement amin’ny fitaovana.',
     sellerTitle: 'Noforonin’i Dylan Rakotonarivo', sellerText: 'Injeniera lojisialy any Antananarivo. Ampiasaina sy andramana avokoa ny vokatra tsirairay alohan’ny hamidiana azy.',
     related: 'Vokatra hafa', buyCta: 'Hividy', orderCta: 'Hanafatra',
-    guide: {
+    guides: {
+    'nom-de-domaine-gratuit': {
       name: 'Nom de domaine maimaimpoana sy adiresy e-mail matihanina',
       short: 'Nom de domaine maimaimpoana',
       description: 'Torolalana PDF misy sary, dingana tsirairay: ny adiresinao amin’ny Internet tsy mandoa ny domaine, avy eo ny boaty contact@-nao vonona hanoratana amin’ny mpanjifa.',
@@ -170,6 +185,16 @@ export default {
       who: 'Mpiasa tsy miankina, mpianatra, mpitarika tetikasa ary développeur vao manomboka.',
       parts: [['Tolotra sy fepetra', 'Izay tena maimaimpoana, sy mandritra ny fotoana hafiriana.'], ['Famandrihana', 'Mifidy ny anarana ary mamandrika azy tsy mila carte bancaire.'], ['Fampandehanana', 'Manamarina ny domaine ary misoroka ny fandrika.'], ['DNS', 'Mampifandray ny domaine amin’ny site-nao, dingana tsirairay.'], ['E-mail matihanina', 'Mamorona contact@ ary manoratra avy amin’ny boatinao mahazatra.']],
       faq: [['Tena maimaimpoana ve ny domaine?', 'Eny, araka ny fepetran’ny tolotra voazava ao amin’ny fizarana voalohany, anisan’izany ny faharetany.'], ['Mila carte bancaire ve?', 'Tsia, na ho an’ny torolalana na ho an’ny tolotra voalaza.'], ['Amin’ny endrika inona no handraisana azy?', 'PDF 15 pejy, alefa amin’ny e-mail aorian’ny fanamarinana ny fandoavam-bola.']],
+    },
+    'video-marketing-claude': {
+      name: 'Hamorona horonan-tsary marketing matihanina miaraka amin’i Claude',
+      short: 'Horonan-tsary marketing miaraka amin’i Claude',
+      description: 'Torolalana PDF 28 pejy (amin’ny teny frantsay): mamokatra horonan-tsary dokam-barotra mitsangana 60 segondra amin’ny tranokala na rindrambaiko tena izy miaraka amin’i Claude Code sy Remotion, ary mivarotra izany ho tolotra.',
+      result: 'MP4 9:16 madio sy marina amin’ny vokatra, prompt azo ampiasaina indray, fanaraha-maso kalitao folo dingana ary drafitra tolotra hanolorana azy amin’ny mpanjifa.',
+      who: 'Freelance, mpamorona rindrambaiko, ajansy kely ary ekipa marketing te hampiseho tranokala na rindrambaiko amin’ny horonan-tsary fohy.',
+      parts: [['Ny endrika', 'Nahoana ny horonan-tsary mitsangana fohy, ary inona no mahatonga azy ho matihanina.'], ['Ny fitaovana famokarana', 'Claude Code, Node, ffmpeg ary Remotion, ny anjara asany sy ny vidiny, avy eo ny prompt fototra.'], ['Sary sy storyboard', 'Maka sarin’ny efijery tena izy ary tsy milaza afa-tsy izay lazain’ny tranokala.'], ['Hetsika sy mozika', 'Rafitra Remotion, hetsika voafaritra ary feo mifanaraka amin’ny sehatra.'], ['Kalitao, fanaterana ary varotra', 'Ny fanaraha-maso kalitao, ny fanaterana amin’ny mpanjifa ary drafitra hivarotana ny tolotra.']],
+      faq: [['Mila mahay manao montage ve?', 'Tsia. Soratan’i Claude Code amin’ny kaody miaraka amin’i Remotion ny horonan-tsary; hazavain’ny torolalana ny rakitra tsirairay.'], ['Inona avy ireo fitaovana ilaina?', 'Claude Code (famandrihana mandoa na fidirana API), Node.js, ffmpeg ary Remotion. Ampy ny solosaina tsotra hanandramana.'], ['Mampanantena varotra ve ny torolalana?', 'Tsia. Mampianatra fomba famokarana izy; soso-kevitra azo amboarina araka ny tsenanao ny vidiny sy ny fantsona varotra.']],
+    },
     },
     faq: [
       ['Rahoviana aho no handray ny vokatra?', 'Amin’ny e-mail, ao anatin’ny 24 ora iasana aorian’ny fanamarinana ny fandoavam-bola (Alatsinainy ka hatramin’ny Zoma, 8 ora maraina ka hatramin’ny 6 ora hariva, ora eto Madagasikara). Vonona tanteraka: ifanarahana aminao ny daty fametrahana.'],

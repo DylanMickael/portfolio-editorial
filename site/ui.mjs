@@ -87,7 +87,7 @@ export const control = ({ left, right }) => `<div class="ctl-g"><div><div class=
  <div><div class="col-h"><h3>${esc(right.title)}</h3><span>${esc(right.meta)}</span></div><ul class="log">${right.items.map(it => `<li>${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : `<span class="dotc">${esc(it.n)}</span>`}<span>${rich(it.text)}</span><time>${esc(it.time)}</time></li>`).join('')}</ul></div></div>`;
 
 // Product / workshop cover in the night-pane style (no fake mockups).
-export const cover = ({ kicker, title, glow = '#ffb48c' }) => `<div class="cv" style="--cv:${glow}"><div class="dots"></div><div class="glow"></div><span>${esc(kicker)}</span><b>${esc(title)}</b></div>`;
+export const cover = ({ kicker, title, glow = '#ffb48c', img }) => img ? `<div class="cv pdf" style="--cv:${glow}"><div class="dots"></div><div class="glow"></div><span>${esc(kicker)}</span><img class="sheet" src="${img}" width="600" height="849" alt="" loading="lazy"></div>` : `<div class="cv" style="--cv:${glow}"><div class="dots"></div><div class="glow"></div><span>${esc(kicker)}</span><b>${esc(title)}</b></div>`;
 
 export const card = ({ href, img, alt = '', cv, title, text, price, tags = [] }) => `<a class="card" href="${href}">${img ? `<div class="frame"><img loading="lazy" src="${img}" width="1440" height="900" alt="${esc(alt)}"></div>` : cover(cv)}<div class="meta"><h3>${esc(title)}</h3>${price ? `<span class="px">${price}</span>` : ''}</div>${text ? `<p>${esc(text)}</p>` : ''}${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag${t[1] ? ' ' + t[1] : ''}">${esc(t[0])}</span>`).join('')}</div>` : ''}</a>`;
 

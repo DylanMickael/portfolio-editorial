@@ -8,7 +8,11 @@ export const url = (l, path = '/') => `${prefix(l)}${path}`;
 const ogLocale = { fr: 'fr_FR', en: 'en_US', mg: 'mg_MG' };
 
 export function layout({ l, t, path, title, description, body, nav, jsonld = [], noindex = false, scripts = [], og = 'og.jpg', bodyClass = '', minimal = false }) {
-  const full = title === t.meta.siteName ? title : `${title} · ${t.meta.siteName}`;
+  const ov = t.seo?.[path];
+  const clean = x => String(x).replace(/\.$/, '');
+  const full = ov ? ov[0] : (title === t.meta.siteName || `${clean(title)} · ${t.meta.siteName}`.length > 62) ? clean(title) : `${clean(title)} · ${t.meta.siteName}`;
+  // Descriptions: the override, else the page text cut at a word near 158 characters.
+  description = ov ? ov[1] : description.length <= 160 ? description : description.slice(0, 158).replace(/[\s,;:–—-]+\S*$/, '') + '…';
   const canon = SITE + url(l, path).replace(/^\//, '');
   const alts = LOCALES.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${url(x, path).replace(/^\//, '')}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${path.replace(/^\//, '')}">`;
   const navItems = t.nav.items.map(([k, label, p]) => `<a href="${url(l, p)}"${nav === k ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');

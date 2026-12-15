@@ -49,6 +49,20 @@ export default {
     payLine: 'Pay with MVola, Orange Money, Taptap Send or bank transfer. Delivered by e-mail within 24 working hours after verification.',
     refundLine: 'Refunded if the order cannot be delivered. [Terms](/cgv/#remboursement).',
   },
+  seo: {
+    '/': ['Dylan Rakotonarivo, web and AI developer in Madagascar', 'Software engineer in Antananarivo: websites, business apps, AI automations and training. Ready-to-use guides and n8n workflows.'],
+    '/services/': ['Websites, business apps and AI in Madagascar', 'Website design, management apps, n8n automation and AI agents, advisory: four services on quote, based in Antananarivo.'],
+    '/services/site-web/': ['Website design in Madagascar, from €140', 'A fast, mobile-first business website or catalogue, linked to WhatsApp, with basic SEO included. Web design in Antananarivo, free quote.'],
+    '/services/application-metier/': ['Custom business management app in Madagascar', 'Replace your Excel files with a business app: sales, stock or records in one place, role-based access, your data migrated. Free quote.'],
+    '/services/automatisation-ia/': ['n8n automation and AI agents in Madagascar', 'Automate reminders, quotes, reports and replies with n8n and supervised AI agents. Your tools connected, a person always approves.'],
+    '/services/accompagnement/': ['Digital transformation advisory in Madagascar', 'An audit of your tools, a costed roadmap and weekly follow-up to digitise your business. In Antananarivo or remotely.'],
+    '/boutique/': ['AI training, PDF guides and n8n workflows', 'AI and web training, step-by-step PDF guides and ready-to-install n8n automations. Pay with MVola, Orange Money or Taptap Send, delivered by e-mail.'],
+    '/realisations/': ['Projects: websites and AI agents in Madagascar', 'Websites for MIEL, JK Glow and the Gazela association, AI agents for ADES Madagascar: the need, the answer and the tools of each project.'],
+    '/a-propos/': ['Dylan Rakotonarivo, software engineer in Antananarivo', 'Background, experience, eight competition awards and talks by Dylan Rakotonarivo, software engineer trained at ENI Fianarantsoa.'],
+    '/contact/': ['Request a free quote · Dylan Rakotonarivo', 'Free quote for your website, app, automation or training. Answer by e-mail, or on WhatsApp Monday to Friday.'],
+    '/paiement/': ['Pay with MVola, Orange Money or Taptap Send', 'How to pay an order without a bank card: MVola, Orange Money, Taptap Send from abroad or bank transfer. Reference, proof, delivery.'],
+    '/questions/': ['FAQ: prices, timelines and payment', 'Answers about prices, timelines, code ownership, Mobile Money payment and delivery of shop products.'],
+  },
   home: {
     badge: 'Available for new projects',
     h1: 'Digital work that <span class="t">moves your business forward.</span>',
@@ -162,7 +176,8 @@ export default {
     hostingNote: 'n8n hosting and tool subscriptions are at your expense.',
     sellerTitle: 'Created by Dylan Rakotonarivo', sellerText: 'Software engineer in Antananarivo. Every product is used and tested before it is sold.',
     related: 'Other products', buyCta: 'Buy', orderCta: 'Order',
-    guide: {
+    guides: {
+    'nom-de-domaine-gratuit': {
       name: 'Free domain name and professional e-mail address',
       short: 'Free domain name',
       description: 'An illustrated, step-by-step PDF guide: your web address without paying for the domain, then your contact@ mailbox ready to write to customers.',
@@ -170,6 +185,16 @@ export default {
       who: 'Freelancers, students, project founders and junior developers.',
       parts: [['Offer and conditions', 'What is really free, and for how long.'], ['Registration', 'Choose the name and register it without a bank card.'], ['Activation', 'Validate the domain and avoid the pitfalls.'], ['DNS', 'Connect the domain to your site, step by step.'], ['Professional e-mail', 'Create contact@ and write from your usual mailbox.']],
       faq: [['Is the domain really free?', 'Yes, under the offer conditions explained in the first part, including its duration.'], ['Do I need a bank card?', 'No, neither for the guide nor for the offer described.'], ['In what format do I receive it?', 'A 15-page PDF, sent by e-mail after payment is verified.']],
+    },
+    'video-marketing-claude': {
+      name: 'Make professional marketing videos with Claude',
+      short: 'Marketing videos with Claude',
+      description: 'A 28-page PDF guide (in French): produce a 60-second vertical promo video of a real website or app with Claude Code and Remotion, then sell it as a service.',
+      result: 'A clean 9:16 MP4 that is true to the product, a reusable prompt, a ten-point quality check and a service outline to offer it to a client.',
+      who: 'Freelancers, developers, small agencies and marketing teams who want to present a website or an app in a short video.',
+      parts: [['The format', 'Why short vertical video, and what makes it professional.'], ['The production chain', 'Claude Code, Node, ffmpeg and Remotion, their role and cost, then the master prompt.'], ['Captures and storyboard', 'Capture real screens and only say what the site says.'], ['Animation and music', 'Remotion architecture, deterministic animation and sound timed to the scenes.'], ['Quality, delivery and sales', 'The quality check, delivery to the client and an outline to sell the service.']],
+      faq: [['Do I need video editing skills?', 'No. The video is written in code by Claude Code with Remotion; the guide explains every file.'], ['Which tools do I need?', 'Claude Code (paid plan or API access), Node.js, ffmpeg and Remotion. A modest computer is enough to try.'], ['Does the guide promise sales?', 'No. It teaches a production method; prices and sales channels are suggestions to adapt to your market.']],
+    },
     },
     faq: [
       ['When do I receive my product?', 'By e-mail, within 24 working hours after payment is verified (Monday to Friday, 8 am to 6 pm, Madagascar time). Done for you: the installation date is set with you.'],
