@@ -814,3 +814,10 @@ a.lx:hover .lx-v img:nth-child(1){transform:translateX(-74%) rotate(-12deg)!impo
 /* phone: squarer corners */
 .dev-p{border-radius:clamp(11px,1.5vw,20px)}
 .dev-ps{border-radius:clamp(8px,1.15vw,16px)}
+/* launcher: message icon on an orange disc instead of the photo */
+.ask-av{border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+.ask-av .i-m{width:52%;height:52%;transition:opacity .2s,transform .3s var(--e)}
+.ask[aria-expanded=true] .ask-av .i-m{opacity:0;transform:rotate(90deg) scale(.6)}
+.ask[aria-expanded=true] .ask-av:before{opacity:0}
+.ask .i-x{color:#fff}
+.chat-h .ch-av .i-m{width:22px;height:22px}
