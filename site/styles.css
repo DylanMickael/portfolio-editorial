@@ -805,3 +805,12 @@ a.lx:hover .lx-v img:nth-child(1){transform:translateX(-74%) rotate(-12deg)!impo
  .ask-on{width:12px;height:12px}
 }
 @media (prefers-reduced-motion:reduce){.ask-on{animation:none}}
+/* mobile wall = exactly the first v5 settings: 4 columns, vertical fade only */
+@media (max-width:640px){
+ .vwb .vw{height:380px;margin:0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)}
+ .vwb .vw-in{inset:-40% -40% -40% -30%;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .vwb .vw-c:nth-child(n+5){display:none}
+}
+/* phone: squarer corners */
+.dev-p{border-radius:clamp(11px,1.5vw,20px)}
+.dev-ps{border-radius:clamp(8px,1.15vw,16px)}
