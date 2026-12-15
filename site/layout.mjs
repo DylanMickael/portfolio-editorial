@@ -1,0 +1,89 @@
+// Page shell: head (SEO, hreflang, JSON-LD), glass header, night footer, assistant.
+import { esc, icon, SPRITE } from './ui.mjs';
+import { SITE, LOCALES } from './content/data.mjs';
+
+export const prefix = l => (l === 'fr' ? '' : `/${l}`);
+export const url = (l, path = '/') => `${prefix(l)}${path}`;
+
+const ogLocale = { fr: 'fr_FR', en: 'en_US', mg: 'mg_MG' };
+
+export function layout({ l, t, path, title, description, body, nav, jsonld = [], noindex = false, scripts = [], og = 'og.jpg', bodyClass = '', minimal = false }) {
+  const full = title === t.meta.siteName ? title : `${title} · ${t.meta.siteName}`;
+  const canon = SITE + url(l, path).replace(/^\//, '');
+  const alts = LOCALES.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${url(x, path).replace(/^\//, '')}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${path.replace(/^\//, '')}">`;
+  const navItems = t.nav.items.map(([k, label, p]) => `<a href="${url(l, p)}"${nav === k ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
+  const langMenu = `<div class="lang"><button type="button" aria-expanded="false" aria-label="${esc(t.nav.language)}">${icon('gl')}<span>${l.toUpperCase()}</span></button><ul>${LOCALES.map(x => `<li><a href="${url(x, path)}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="true"' : ''}>${esc(t.langNames[x])}<small>${x.toUpperCase()}</small></a></li>`).join('')}</ul></div>`;
+  const graph = jsonld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }).replace(/</g, '\\u003c')}</script>` : '';
+  const foot = t.footer;
+  return `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
+<meta name="theme-color" content="#f8f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13100e" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="${canon}">
+${noindex ? '' : alts}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(t.meta.siteName)}">
+<meta property="og:locale" content="${ogLocale[l]}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="${SITE}assets/${og}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>(function(){try{var t=localStorage.getItem('dr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+${graph}
+</head>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+${SPRITE}
+<a class="skip" href="#main">${esc(t.nav.skip)}</a>
+<header class="hd" id="hd"><div class="w nav">
+ <a class="logo" href="${url(l, '/')}" aria-label="${esc(t.nav.homeLabel)}"><img src="/brand/mark.svg" alt="" width="32" height="32"><b>${esc(t.meta.brand)}</b></a>
+ ${minimal ? '' : `<nav aria-label="${esc(t.nav.label)}">${navItems}</nav>`}
+ <div class="nend">
+  ${langMenu}
+  <button class="ico" id="th" type="button" aria-label="${esc(t.nav.theme)}"><svg class="su"><use href="#su"/></svg><svg class="mo"><use href="#mo"/></svg></button>
+  ${minimal ? '' : `<a class="btn p hide-m" href="${url(l, '/contact/')}">${esc(t.nav.cta)}</a>
+  <button class="ico mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="${esc(t.nav.menu)}">${icon('mn')}</button>`}
+ </div>
+</div></header>
+${minimal ? '' : `<nav class="mnav" id="mnav" aria-label="${esc(t.nav.label)}">${t.nav.items.map(([k, label, p]) => `<a href="${url(l, p)}"${nav === k ? ' aria-current="page"' : ''}>${esc(label)}${icon('ar')}</a>`).join('')}<a class="btn p" href="${url(l, '/contact/')}">${esc(t.nav.cta)}</a></nav>`}
+<main id="main">
+${body}
+</main>
+<footer class="ft-w"><div class="w">
+ <div class="ft-g">
+  <div><a class="logo" href="${url(l, '/')}"><img src="/brand/mark.svg" alt="" width="28" height="28"><b>${esc(t.meta.brand)}</b></a><p>${esc(foot.tagline)}</p></div>
+  ${foot.cols.map(c => `<div><h4>${esc(c.title)}</h4><ul>${c.links.map(([label, p]) => `<li><a href="${/^(https?:|mailto:)/.test(p) ? p : url(l, p)}"${/^https?:/.test(p) ? ' rel="noopener" target="_blank"' : ''}>${esc(label)}</a></li>`).join('')}</ul></div>`).join('')}
+ </div>
+ <div class="ft"><span>© ${new Date().getFullYear()} ${esc(foot.rights)}</span><nav aria-label="${esc(foot.legalLabel)}">${foot.legal.map(([label, p]) => `<a href="${url(l, p)}">${esc(label)}</a>`).join('')}</nav></div>
+</div></footer>
+${minimal ? '' : `<button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="chat"><span class="bi" aria-hidden="true"><svg><use href="#bot"/></svg></span><span>${esc(t.chat.launcher)}</span></button>
+<section class="chat" id="chat" role="dialog" aria-label="${esc(t.chat.title)}" inert>
+ <div class="chat-h"><span class="bi" aria-hidden="true"><svg><use href="#bot"/></svg></span><div><b>${esc(t.chat.title)}</b><small>${esc(t.chat.sub)}</small></div><button class="ico" type="button" id="chatx" aria-label="${esc(t.chat.close)}">${icon('x')}</button></div>
+ <div class="chat-b" id="chatb" aria-live="polite"><div class="a">${esc(t.chat.hello)}</div><div class="chat-s">${t.chat.suggestions.map(s => `<button type="button">${esc(s)}</button>`).join('')}</div></div>
+ <form class="chat-f" id="chatf"><input name="q" autocomplete="off" maxlength="500" placeholder="${esc(t.chat.placeholder)}" aria-label="${esc(t.chat.placeholder)}"><button type="submit" aria-label="${esc(t.chat.send)}">${icon('sd')}</button></form>
+</section>`}
+<script>window.DR={lang:${JSON.stringify(l)},api:${JSON.stringify('https://ubocmvvgozuzmigwjoga.supabase.co/functions/v1/portfolio-api')},t:${JSON.stringify(t.js).replace(/</g, '\\u003c')}}</script>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/vendor/SplitText.min.js" defer></script>
+<script src="/vendor/lenis.min.js" defer></script>
+<script src="/app.js" defer></script>
+${minimal ? '' : '<script src="/chat.js" defer></script>'}
+${scripts.map(s => `<script src="${s}" defer></script>`).join('\n')}
+</body>
+</html>
+`;
+}

@@ -1,0 +1,65 @@
+// Language-neutral data: prices, slugs, images, contacts. Texts live in fr.mjs / en.mjs / mg.mjs.
+// Prices: the ONLY place to change them. Services and formations in ariary, shop in euros.
+export const SITE = 'https://dylanrakotonarivo.com/';
+export const LOCALES = ['fr', 'en', 'mg'];
+export const RATE = 4980; // Ar per euro, indicative (4 979 Ar on 2026-12-01)
+
+export const CONTACT = {
+  email: 'contact@dylanrakotonarivo.com',
+  whatsapp: '261328040860',
+  orange: '032 80 408 60', orangeIntl: '+261 32 80 408 60',
+  mvola: '034 50 156 58', mvolaIntl: '+261 34 50 156 58',
+  github: 'https://github.com/DylanMickael',
+  linkedin: 'https://mg.linkedin.com/in/dylan-rakotonarivo',
+  facebook: 'https://www.facebook.com/dylan.mickael.58',
+};
+
+// Euros shown first, ariary below (owner rule). Euro rounded to 5, ariary to 1 000.
+export const eurFromAr = ar => Math.round(ar / RATE / 5) * 5;
+export const arFromEur = eur => Math.round(eur * RATE / 1000) * 1000;
+
+// Services (quote-based). `key` matches the API enum.
+export const SERVICES = [
+  { slug: 'site-web', thumb: '/assets/gazela-desktop-720.webp', key: 'presence', packs: [699000, 1200000, 2000000], works: ['miel', 'jk', 'gazela'], img: '/assets/miel-desktop.webp', glow: '#ffb48c', bg: '#22150e', avatar: '/assets/miel-mobile.webp' },
+  { slug: 'application-metier', thumb: '/assets/ades-workbench-720.webp', key: 'digital', packs: [990000, 1500000, 2000000], works: ['ades'], img: '/assets/ades-workbench.webp', glow: '#ffcf87', bg: '#221a0d', avatar: '/assets/ades-mobile.webp' },
+  { slug: 'automatisation-ia', thumb: '/assets/ades-terminal-720.webp', key: 'automation', packs: [699000, 1100000, 1800000], works: ['ades'], img: '/assets/ades-knowledge.webp', glow: '#ff9c8c', bg: '#261210', avatar: '/assets/ades-mobile.webp' },
+  { slug: 'accompagnement', thumb: '/assets/soutenance-jury.webp', key: 'advisory', packs: [699000, 990000, 1900000], works: ['ades', 'miel'], img: '/assets/dylan-at-work.webp', glow: '#c8d2de', bg: '#14181e', avatar: '/assets/dylan-avatar.webp' },
+];
+
+// Formations: price per person, ariary. Pack 0 is the PDF course (bought online), 1-2 need a date.
+export const FORMATION_PACKS = [49000, 179000, 399000];
+export const FORMATIONS = [
+  { slug: 'site-claude', hours: 5, glow: '#ffb48c' },
+  { slug: 'agents-ia', hours: 6, glow: '#bda8ff' },
+  { slug: 'pitch-presentation', hours: 6, glow: '#ffcf87' },
+];
+
+// Shop: guides and automation templates, euros. Templates: [DIY, turnkey].
+export const GUIDES = [{ slug: 'nom-de-domaine-gratuit', price: 9, pages: 15, glow: '#8cbcff' }];
+export const TEMPLATES = [
+  { slug: 'relance-factures', price: [39, 290], cat: 'finance', glow: '#ffb48c' },
+  { slug: 'prospects-crm', price: [39, 299], cat: 'sales', glow: '#ffcf87' },
+  { slug: 'rendez-vous-rappels', price: [29, 149], cat: 'booking', glow: '#8cbcff' },
+  { slug: 'onboarding-client', price: [49, 390], cat: 'clients', glow: '#bda8ff' },
+  { slug: 'devis-pdf', price: [39, 249], cat: 'finance', glow: '#ffb48c' },
+  { slug: 'publication-reseaux', price: [29, 199], cat: 'marketing', glow: '#ff9c8c' },
+  { slug: 'support-email-ia', price: [49, 349], cat: 'clients', glow: '#bda8ff' },
+  { slug: 'avis-google', price: [19, 129], cat: 'marketing', glow: '#ff9c8c' },
+];
+
+// Case studies (fixed list of four, owner decision).
+export const WORKS = [
+  { slug: 'miel', url: 'https://mielcorporate.com/fr/', img: '/assets/miel-desktop.webp', mobile: '/assets/miel-mobile.webp', long: '/assets/miel-page.webp', og: 'og-miel.jpg', tools: ['WordPress', 'Roots Sage'] },
+  { slug: 'jk', url: 'https://jk-glow.com/', img: '/assets/jk-desktop.webp', mobile: '/assets/jk-mobile.webp', long: '/assets/jk-page.webp', og: 'og-jk.jpg', tools: ['WordPress', 'Roots Sage'] },
+  { slug: 'gazela', url: 'https://association-gazela.com/', img: '/assets/gazela-desktop.webp', mobile: '/assets/gazela-mobile.webp', og: 'og-gazela.jpg', tools: ['WordPress'] },
+  { slug: 'ades', url: '', img: '/assets/ades-workbench.webp', mobile: '/assets/ades-mobile.webp', extra: ['/assets/ades-knowledge.webp', '/assets/ades-terminal.webp'], og: 'og-ades.jpg', tools: ['LLM', 'MCP', 'Salesforce', 'Docker'] },
+];
+
+// Everything that can be put in the basket. id = "<kind>:<slug>:<option>".
+export function catalogItems() {
+  const items = [];
+  for (const g of GUIDES) items.push({ id: `guide:${g.slug}:0`, kind: 'guide', slug: g.slug, option: 0, eur: g.price, payNow: true, api: 'training' });
+  for (const t of TEMPLATES) t.price.forEach((p, o) => items.push({ id: `template:${t.slug}:${o}`, kind: 'template', slug: t.slug, option: o, eur: p, payNow: o === 0, api: 'automation' }));
+  for (const f of FORMATIONS) FORMATION_PACKS.forEach((ar, o) => items.push({ id: `formation:${f.slug}:${o}`, kind: 'formation', slug: f.slug, option: o, ar, eur: eurFromAr(ar), payNow: o === 0, api: 'training' }));
+  return items.map(i => ({ ...i, ar: i.ar ?? arFromEur(i.eur) }));
+}
