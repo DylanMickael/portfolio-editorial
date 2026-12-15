@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { buildPages } from '../site/pages.mjs';
 import { SITE, LOCALES } from '../site/content/data.mjs';
 
-const out = 'dist';
+const out = process.env.OUT || 'dist';
 // Versioned URLs for the shared CSS and JS, so a browser never pairs new HTML with a cached old file.
 const ver = {};
 for (const f of ['styles.css', 'app.js', 'chat.js', 'forms.js']) ver[f] = createHash('sha256').update(await readFile(`site/${f}`)).digest('hex').slice(0, 10);
@@ -59,6 +59,8 @@ await writeFile(`${out}/_headers`, `/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 /vendor/*
   Cache-Control: public, max-age=604800
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
 `);
 // Old addresses keep working.
 const old = [['/formations', '/boutique/#formations'], ['/formations/', '/boutique/#formations'], ['/formation/', '/boutique/#formations'], ['/automatisations/', '/boutique/#automatisations'], ['/guides/', '/boutique/#guides'], ['/confirmation/', '/commande/'], ['/cookies/', '/confidentialite/#cookies']];

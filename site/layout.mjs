@@ -7,6 +7,9 @@ export const url = (l, path = '/') => `${prefix(l)}${path}`;
 
 const ogLocale = { fr: 'fr_FR', en: 'en_US', mg: 'mg_MG' };
 
+// Parts of every page, for the Next.js app: metadata for the head, and the body markup. Keyed by locale and path.
+export const PARTS = new Map();
+
 export function layout({ l, t, path, title, description, body, nav, jsonld = [], noindex = false, scripts = [], og = 'og.jpg', bodyClass = '', minimal = false }) {
   const ov = t.seo?.[path];
   const clean = x => String(x).replace(/\.$/, '');
@@ -19,7 +22,7 @@ export function layout({ l, t, path, title, description, body, nav, jsonld = [],
   const langMenu = `<div class="lang"><button type="button" aria-expanded="false" aria-label="${esc(t.nav.language)}">${icon('gl')}<span>${l.toUpperCase()}</span></button><ul>${LOCALES.map(x => `<li><a href="${url(x, path)}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="true"' : ''}>${esc(t.langNames[x])}<small>${x.toUpperCase()}</small></a></li>`).join('')}</ul></div>`;
   const graph = jsonld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }).replace(/</g, '\\u003c')}</script>` : '';
   const foot = t.footer;
-  return `<!DOCTYPE html>
+  const doc = `<!DOCTYPE html>
 <html lang="${l}">
 <head>
 <meta charset="utf-8">
@@ -91,4 +94,11 @@ ${scripts.map(s => `<script src="${s}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
+  PARTS.set(l + path, {
+    lang: l, title: full, description, noindex, canonical: canon, og, siteName: t.meta.siteName, ogLocale: ogLocale[l],
+    alternates: noindex ? null : Object.fromEntries([...LOCALES.map(x => [x, SITE + url(x, path).replace(/^\//, '')]), ['x-default', SITE + path.replace(/^\//, '')]]),
+    jsonld: jsonld.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }).replace(/</g, '\\u003c') : '',
+    bodyClass, body: doc.slice(doc.indexOf('>', doc.indexOf('<body')) + 1, doc.lastIndexOf('</body>')),
+  });
+  return doc;
 }
