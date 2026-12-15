@@ -8,6 +8,8 @@ export const rich = (s = '') => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</st
 const nb = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 export const ar = n => `${nb(n)}\u00a0Ar`;
 export const eur = n => (LOC === 'en' ? `€${n}` : `${n}\u00a0€`);
+// Price block used everywhere: euros first, ariary underneath in small type.
+export const money = (e, a, pre = '') => `<span class="mo">${pre ? `<i>${esc(pre)}</i>` : ''}<b>${eur(e)}</b><small>${ar(a)}</small></span>`;
 export const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 
 export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">

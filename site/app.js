@@ -96,3 +96,20 @@ $$('.buyf').forEach(f=>f.addEventListener('change',()=>{const r=f.querySelector(
 document.querySelectorAll('.car').forEach(c=>{const t=c.querySelector('.car-t');c.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const w=t.querySelector('.car-i');t.scrollBy({left:+b.dataset.car*(w?w.offsetWidth+18:300),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
 {const bar=document.querySelector('.buybar'),box=document.querySelector('.buy'),ft=document.querySelector('footer');if(bar&&box&&'IntersectionObserver' in window){const seen=new Map();new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));bar.classList.toggle('on',![...seen.values()].some(Boolean))}).observe(box);if(ft)new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));bar.classList.toggle('on',![...seen.values()].some(Boolean))}).observe(ft)}}
 document.querySelectorAll('.buyf').forEach(f=>f.addEventListener('change',()=>{const r=f.querySelector('input[name=item]:checked'),bb=f.querySelector('.buybar');if(!r||!bb)return;bb.querySelector('b').textContent=r.closest('label').querySelector('em').textContent;bb.querySelector('button').textContent=r.dataset.cta}));
+/* ===== v5 ===== */
+/* launch banner: dismiss once */
+{const x=$('#banx');if(x)x.onclick=()=>{root.classList.remove('has-ban');try{localStorage.setItem('dr-ban','1')}catch(e){}}}
+/* services: sticky scroll, the frame follows the item in the middle of the screen */
+{const items=$$('.vs-i'),imgs=$$('.vs-im img'),u=$('#vsu');
+ const on=i=>{items.forEach((x,j)=>x.classList.toggle('on',j===i));imgs.forEach((x,j)=>x.classList.toggle('on',j===i));if(u&&imgs[i])u.textContent=imgs[i].dataset.u||''};
+ if(items.length){on(0);if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)on(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});items.forEach(x=>io.observe(x))}}}
+/* works: carousel arrows + expandable dialogs */
+{const tr=$('#vat');$$('[data-va]').forEach(b=>b.onclick=()=>{const c=tr&&tr.querySelector('.va-c');if(tr)tr.scrollBy({left:+b.dataset.va*(c?c.offsetWidth+18:320),behavior:RM?'auto':'smooth'})});
+ $$('.va-c').forEach(c=>c.onclick=()=>{const d=document.getElementById(c.dataset.dlg);if(!d||!d.showModal)return;d.showModal();if(window.lenis)window.lenis.stop()});
+ $$('dialog.vd').forEach(d=>{d.addEventListener('close',()=>{if(window.lenis)window.lenis.start()});d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})})}
+/* magic cards: the border light follows the pointer */
+$$('.mc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+/* timeline: the line fills with scroll, steps light up as they pass */
+{const tls=$$('.vtl');
+ const upd=()=>{const mid=innerHeight*.62;tls.forEach(tl=>{if(tl.hidden)return;const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(mid-r.top)/r.height));tl.style.setProperty('--p',RM?1:p);$$('li',tl).forEach(li=>li.classList.toggle('on',RM||li.getBoundingClientRect().top<mid))})};
+ if(tls.length){addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);const sg=$('#seg');if(sg)sg.addEventListener('click',()=>requestAnimationFrame(upd));upd()}}

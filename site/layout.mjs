@@ -46,13 +46,13 @@ ${noindex ? '' : alts}
 <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<script>(function(){try{var t=localStorage.getItem('dr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('dr-theme');if(t)d.dataset.theme=t;if(!localStorage.getItem('dr-ban'))d.classList.add('has-ban')}catch(e){d.classList.add('has-ban')}})()</script>
 ${graph}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 ${SPRITE}
 <a class="skip" href="#main">${esc(t.nav.skip)}</a>
-<header class="hd" id="hd"><div class="w nav">
+<header class="hd" id="hd">${minimal || path.includes('nom-de-domaine-gratuit') ? '' : `<div class="ban" id="ban"><span class="ban-t">${esc(t.v5.banner.tag)}</span><span class="ban-x">${esc(t.v5.banner.text)}</span><a href="${url(l, '/boutique/nom-de-domaine-gratuit/')}">${esc(t.v5.banner.cta)}${icon('ar')}</a><button type="button" id="banx" aria-label="${esc(t.v5.close)}">${icon('x')}</button></div>`}<div class="w nav">
  <a class="logo" href="${url(l, '/')}" aria-label="${esc(t.nav.homeLabel)}"><img src="/brand/mark.svg" alt="" width="32" height="32"><b>${esc(t.meta.brand)}</b></a>
  ${minimal ? '' : `<nav aria-label="${esc(t.nav.label)}">${navItems}</nav>`}
  <div class="nend">

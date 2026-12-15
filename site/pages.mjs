@@ -1,5 +1,5 @@
 // Every page of the site, assembled from ui.mjs components. One call per locale.
-import { esc, rich, icon, lab, btn, lnk, deco, h2, ckList, pageHead, locList, plans, faq, endCta, cover, card, lp, ar, eur, setLoc, mockup, carousel, steps4, twoDoors } from './ui.mjs';
+import { esc, rich, icon, lab, btn, lnk, deco, h2, ckList, pageHead, locList, plans, faq, endCta, cover, card, lp, ar, eur, setLoc, mockup, carousel, steps4, twoDoors, money } from './ui.mjs';
 import { layout } from './layout.mjs';
 import { SITE, CONTACT, SERVICES, FORMATIONS, FORMATION_PACKS, GUIDES, TEMPLATES, WORKS, eurFromAr, arFromEur, catalogItems } from './content/data.mjs';
 
@@ -12,7 +12,7 @@ export function buildPages(l, t, cat) {
   const pages = [];
   const P = (path, opts) => pages.push({ path, html: layout({ l, t, path, ...opts }) });
   const sv = t.services, sh = t.shop, fo = t.formations, wk = t.works;
-  const person = { '@type': 'Person', '@id': SITE + '#dylan', name: 'Dylan Mickaël Rakotonarivo', jobTitle: t.meta.jobTitle, url: SITE, image: SITE + 'assets/profil-dylan.webp', address: { '@type': 'PostalAddress', addressLocality: 'Antananarivo', addressCountry: 'MG' }, sameAs: [CONTACT.github, CONTACT.linkedin, CONTACT.facebook] };
+  const person = { '@type': 'Person', '@id': SITE + '#dylan', name: 'Dylan Mickaël Rakotonarivo', jobTitle: t.meta.jobTitle, url: SITE, image: SITE + 'assets/profil-dylan.webp', address: { '@type': 'PostalAddress', addressCountry: 'MG' }, sameAs: [CONTACT.github, CONTACT.linkedin, CONTACT.facebook] };
   const crumbLd = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + lp(path).replace(/^\//, '') })) });
   const home = [t.common.home, '/'];
 
@@ -24,42 +24,69 @@ export function buildPages(l, t, cat) {
   ];
   const prodCard = p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }, title: p.name, text: p.text, price: `${t.common.from.toLowerCase()} ${eur(p.from[0])}` });
 
-  // ---------- Home (v4: one real proof per screen) ----------
-  const H = t.home;
-  const pathImg = [`<img src="/assets/jk-desktop-720.webp" width="720" height="450" alt="" loading="lazy">`, cover({ kicker: sh.templateKind, title: '', glow: TEMPLATES[0].glow, shot: TEMPLATES[0].shot }), `<img src="/assets/voice.webp" width="590" height="393" alt="" loading="lazy">`];
+  // ---------- Home (v5: landing page + personal brand, see ux/06-concept-v5.md) ----------
+  const V = t.v5, H = t.home;
+  const shotsWall = [['miel-desktop-720', 'wf-relance-factures', 'ades-workbench-720', 'wf-avis-google'], ['wf-prospects-crm', 'jk-desktop-720', 'wf-onboarding-client', 'gazela-desktop-720'], ['ades-knowledge-720', 'wf-devis-pdf', 'miel-page-720', 'wf-rendez-vous-rappels'], ['wf-publication-reseaux', 'ades-terminal-720', 'wf-support-email-ia', 'jk-page-720']];
+  const wall = `<div class="vw" aria-hidden="true"><div class="vw-in">${shotsWall.map((col, i) => `<div class="vw-c" style="--d:${[38, 46, 42, 50][i]}s">${[...col, ...col].map(f => `<img src="/assets/${f}.webp" width="720" height="450" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('')}</div>`).join('')}</div></div>`;
+  const svc = k => SERVICES.find(x => x.slug === k).packs[0];
+  const cheapest = Math.min(...TEMPLATES.map(x => x.price[0]));
+  const DOORS = [
+    { k: 'found', img: '/assets/jk-desktop.webp', u: 'jk-glow.com', price: money(eurFromAr(svc('site-web')), svc('site-web'), V.from), to: '/services/site-web/' },
+    { k: 'chosen', img: '/assets/wf-prospects-crm.webp', u: 'n8n · prospects → CRM', price: money(cheapest, arFromEur(cheapest), V.from), to: '/boutique/#automatisations' },
+    { k: 'time', img: '/assets/ades-workbench.webp', u: 'ades · workspace', price: money(eurFromAr(svc('automatisation-ia')), svc('automatisation-ia'), V.from), to: '/services/automatisation-ia/' },
+    { k: 'start', img: '/assets/soutenance-jury.webp', u: 'dylanrakotonarivo.com', price: money(eurFromAr(svc('accompagnement')), svc('accompagnement'), V.from), to: '/services/accompagnement/' },
+  ];
+  const g0 = GUIDES[0], G0 = sh.guides[g0.slug];
+  const shopTile = (p, cls = '') => `<a class="mc vb-t ${cls}" href="${lp(`/boutique/${p.slug}/`)}"><div class="vb-v${p.shot ? ' sh' : ' cvr'}" style="--g:${p.glow}">${p.shot ? `<img src="${p.shot}" width="1200" height="750" alt="" loading="lazy">` : `<img src="${p.img}" width="600" height="849" alt="" loading="lazy">`}</div><div class="vb-x"><span class="vb-k">${esc(p.kicker)}</span><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${money(p.from[0], p.from[1], p.kind === 'formation' || p.kind === 'template' ? t.common.from : '')}</div></a>`;
+  const pick = s => products.find(p => p.slug === s);
+  const fan = [['cyber.webp', 555, 695], ['slam.webp', 542, 720], ['gameload.webp', 600, 800], ['hajaina.webp', 1440, 900], ['facebook-0-720.webp', 720, 514]];
   const events = [['cyber.webp', 555, 695], ['slam.webp', 542, 720], ['facebook-0.webp', 960, 685], ['voice.webp', 590, 393], ['gameload.webp', 600, 800], ['soutenance-jury-carre.webp', 1280, 1280]].map(([f, w, h], i) => ({ img: `/assets/${f}`, w, h, cap: H.events[i] }));
-  const homeProducts = ['nom-de-domaine-gratuit', 'relance-factures', 'devis-pdf', 'agents-ia'].map(s => products.find(p => p.slug === s));
-  const miel = WORKS[0];
   P('/', {
     title: t.meta.homeTitle, description: t.meta.homeDesc, nav: '',
-    jsonld: [person, { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: t.meta.siteName, inLanguage: l, publisher: { '@id': SITE + '#dylan' } }, { '@type': 'ProfessionalService', name: t.meta.siteName, url: SITE, areaServed: ['MG', 'FR'], address: person.address, founder: { '@id': SITE + '#dylan' }, email: CONTACT.email }],
-    body: `<section class="hero hp">${deco('ab')}<div class="w"><div class="hp-g">
-  <div><div class="eyebrow" data-up><b>${esc(t.meta.jobTitle)}</b>Antananarivo</div><h1 data-split style="margin-top:26px">${H.h1}</h1><p class="sub" data-up>${esc(H.sub)}</p>
-   <div class="cta" data-up>${btn(t.nav.cta, lp('/contact/'))}${btn(H.cta2, lp('/boutique/'), 's')}</div>
-   <ul class="proof" data-up>${H.proof.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-  <figure class="hp-ph" data-up><img src="/assets/dylan-at-work.webp" width="1600" height="1066" alt="${esc(H.photoAlt)}" fetchpriority="high"><figcaption class="hp-tag"><i></i>${esc(H.badge)}</figcaption></figure></div>
-  <div class="logos" data-up>${lab(H.projectsLabel)}<ul>${WORKS.map(w => `<li><a href="${lp(`/realisations/${w.slug}/`)}">${esc(wk.items[w.slug].name)}</a></li>`).join('')}</ul></div>
- </div></section>
-<section class="sec nt" id="chemins"><div class="dots"></div><div class="glow"></div><div class="w">${lab(H.pathLabel)}${h2(esc(H.pathTitle))}
- <div class="bento">${H.paths.map((p, i) => `<a class="bx b${i}" href="${lp(p.path)}"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="tags">${p.ex.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><span class="lnk">${esc(p.more)}${icon('ar')}</span><div class="bx-img" aria-hidden="true">${pathImg[i]}</div></a>`).join('')}</div></div></section>
-<section class="sec" id="services"><div class="w">${lab(H.servicesLabel)}${h2(esc(H.servicesTitle), 'margin-top:18px;max-width:16ch')}
- <div class="cards four">${SERVICES.map(s => card({ href: lp(`/services/${s.slug}/`), img: s.thumb, alt: '', title: sv.items[s.slug].name, text: sv.items[s.slug].promise })).join('')}</div><p style="margin-top:36px">${lnk(H.servicesMore, lp('/services/'))}</p></div></section>
-<section class="sec t0" id="realisation"><div class="w">${lab(H.featLabel)}${h2(esc(H.featTitle), 'margin-top:18px;max-width:20ch')}
- <div class="feat">${mockup({ img: miel.img, mobile: miel.mobile, url: miel.url, alt: wk.items.miel.alt })}<div><p class="sub" style="margin:0">${esc(wk.items.miel.answer)}</p><div class="tags">${miel.tools.map(x => `<span class="tag m">${esc(x)}</span>`).join('')}<span class="tag">${esc(wk.items.miel.role)}</span></div><div class="cta" style="margin-top:28px">${btn(H.featMore, lp('/realisations/miel/'))}<a class="btn s" href="${miel.url}" rel="noopener" target="_blank">${esc(wk.visit)}</a></div></div></div>
- <div class="mini">${WORKS.slice(1).map(w => `<a href="${lp(`/realisations/${w.slug}/`)}"><img src="${w.img.replace('.webp', '-720.webp')}" width="720" height="450" alt="" loading="lazy"><div><b>${esc(wk.items[w.slug].name)}</b><span>${esc(wk.items[w.slug].sector)}</span></div></a>`).join('')}</div>
- <p style="margin-top:28px">${lnk(H.otherWorks, lp('/realisations/'))}</p></div></section>
-<section class="sec" id="boutique" style="background:var(--surface-2)"><div class="w"><div class="hg" style="align-items:end"><div>${lab(H.shopLabel)}${h2(esc(H.shopTitle), 'margin-top:18px;max-width:16ch')}</div><div><p>${esc(H.shopSub)}</p><p style="margin-top:18px">${lnk(H.cta2, lp('/boutique/'))}</p></div></div>
- <div class="cards four">${homeProducts.map(p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }, title: p.name, text: p.text })).join('')}</div></div></section>
-<section class="sec" id="deroule"><div class="w how"><div>${lab(H.howLabel)}${h2(esc(H.howTitle))}
-  <div class="seg" role="tablist" id="seg"><span class="th" id="segth"></span>${H.howTabs.map((x, i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-v="${i}">${esc(x)}</button>`).join('')}</div>
-  <p style="margin-top:28px">${lnk(H.howMore, lp('/paiement/'))}</p></div>
- <div>${H.how.map((list, i) => steps4(list, ` data-day="${i}"${i ? ' hidden' : ''}`)).join('')}</div></div></section>
-<section class="sec t0" id="qui"><div class="w"><div class="me"><div class="frame"><img loading="lazy" src="/assets/profil-dylan.webp" width="640" height="800" alt="${esc(H.meAlt)}"></div>
- <div>${lab(H.meLabel)}${h2(esc(H.meTitle), 'margin-top:18px;max-width:16ch')}<p class="sub" style="margin-top:24px">${esc(H.meText)}</p>${locList(H.facts)}<p style="margin-top:28px">${lnk(H.meMore, lp('/a-propos/'))}</p></div></div>
- ${carousel({ id: 'events', label: H.meLabel, items: events, prev: H.prev, next: H.next })}</div></section>
-<section class="sec t0" id="paiement"><div class="w"><div class="hg" style="align-items:end"><div>${lab(H.payLabel)}${h2(esc(H.payTitle), 'margin-top:18px;max-width:16ch')}</div><div class="pays">${H.payMethods.map(m => `<span>${esc(m[0])}<small>${esc(m[1])}</small></span>`).join('')}</div></div><div class="pains">${H.guarantees.map(g => `<article><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></article>`).join('')}</div></div></section>
+    jsonld: [person, { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: t.meta.siteName, inLanguage: l, publisher: { '@id': SITE + '#dylan' } }, { '@type': 'ProfessionalService', name: t.meta.siteName, url: SITE, areaServed: 'Worldwide', founder: { '@id': SITE + '#dylan' }, email: CONTACT.email }],
+    body: `<section class="vh"><div class="glow a"></div><div class="dots"></div><div class="w vh-g">
+ <div class="vh-t">
+  <span class="vh-who" data-up><img src="/assets/profil-dylan.webp" width="64" height="80" alt=""><i></i>${esc(V.who)}</span>
+  <h1 data-split>${V.h1}</h1>
+  <p class="sub" data-up>${esc(V.sub)}</p>
+  <div class="cta" data-up>${btn(V.cta1, lp('/contact/'))}${btn(V.cta2, lp('/boutique/'), 's')}</div>
+  <ul class="vh-st" data-up>${V.stats.map(([n, x]) => `<li><b data-count="${n}">${n}</b><span>${esc(x)}</span></li>`).join('')}</ul>
+ </div>
+ ${wall}
+</div>
+<div class="w vh-live" data-up><span>${esc(V.liveLabel)}</span>${WORKS.map(w => `<a href="${lp(`/realisations/${w.slug}/`)}">${esc(wk.items[w.slug].name)}</a>`).join('')}</div></section>
+
+<section class="sec vs" id="services"><div class="w"><div class="vs-h">${lab(V.pillLabel)}${h2(esc(V.pillTitle))}<p>${esc(V.pillSub)}</p></div>
+ <div class="vs-g"><ol class="vs-l">${DOORS.map((d, i) => { const D = V.doors[d.k]; return `<li class="vs-i" data-i="${i}"><img class="vs-m" src="${d.img}" width="1440" height="900" alt="" loading="lazy"><span class="vs-p">${esc(D.tag)}</span><h3>${esc(D.q)}</h3><p>${esc(D.a)}</p><ul>${D.gets.map(g => `<li>${icon('ck')}${esc(g)}</li>`).join('')}</ul><div class="vs-f">${d.price}${lnk(D.more, lp(d.to))}</div></li>`; }).join('')}</ol>
+ <div class="vs-v" aria-hidden="true"><div class="vs-s"><div class="vs-fr"><div class="vs-bar"><i></i><i></i><i></i><span id="vsu">${DOORS[0].u}</span></div><div class="vs-im">${DOORS.map((d, i) => `<img src="${d.img}" data-u="${d.u}" width="1440" height="900" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div></div></div></div></div></div></section>
+
+<section class="sec va" id="realisations"><div class="w va-h"><div>${lab(V.worksLabel)}${h2(esc(V.worksTitle))}<p>${esc(V.worksSub)}</p></div><div class="va-n"><button type="button" class="btn s ic" data-va="-1" aria-label="${esc(H.prev)}">${icon('ar')}</button><button type="button" class="btn s ic" data-va="1" aria-label="${esc(H.next)}">${icon('ar')}</button></div></div>
+ <div class="va-t" id="vat">${WORKS.map(w => { const W = wk.items[w.slug]; return `<button type="button" class="va-c" data-dlg="dlg-${w.slug}" aria-haspopup="dialog"><img src="${w.mobile}" width="585" height="1266" alt="" loading="lazy"><span class="va-o"><small>${esc(W.sector)}</small><b>${esc(W.name)}</b><em>${esc(V.open)}${icon('pl')}</em></span></button>`; }).join('')}</div>
+ ${WORKS.map(w => { const W = wk.items[w.slug]; return `<dialog class="vd" id="dlg-${w.slug}" aria-label="${esc(W.name)}"><div class="vd-in"><button type="button" class="ico vd-x" data-close aria-label="${esc(V.close)}">${icon('x')}</button><small>${esc(W.sector)}</small><h3>${esc(W.name)}</h3><img src="${w.img}" width="1440" height="900" alt="${esc(W.alt || '')}" loading="lazy"><div class="vd-g"><div><b>${esc(V.need)}</b><p>${esc(W.need)}</p></div><div><b>${esc(V.answer)}</b><p>${esc(W.answer)}</p></div></div><div class="tags">${w.tools.map(x => `<span class="tag m">${esc(x)}</span>`).join('')}</div><div class="cta">${btn(V.read, lp(`/realisations/${w.slug}/`))}${w.url ? btn(V.visit, w.url, 's', ' rel="noopener" target="_blank"') : ''}</div></div></dialog>`; }).join('')}
+</section>
+
+<section class="sec vb" id="boutique"><div class="w"><div class="vs-h">${lab(V.shopLabel)}${h2(esc(V.shopTitle))}<p>${esc(V.shopSub)}</p></div>
+ <div class="vb-g">
+  <a class="mc vb-t vb-hero" href="${lp(`/boutique/${g0.slug}/`)}"><span class="vb-new">${esc(V.launch)}</span><div class="vb-v cvr" style="--g:${g0.glow}"><img src="${g0.cover}" width="600" height="849" alt="" loading="lazy"><img src="${g0.previews[0]}" width="600" height="849" alt="" loading="lazy"></div><div class="vb-x"><span class="vb-k">${esc(sh.guideKind)} · ${esc(fill(sh.pagesLabel, { n: g0.pages }))}</span><h3>${esc(G0.name)}</h3><p>${esc(G0.description)}</p><div class="vb-f">${money(g0.price, arFromEur(g0.price))}<span class="btn p">${esc(V.banner.cta)}</span></div></div></a>
+  ${shopTile(pick('relance-factures'), 'vb-w')}
+  ${shopTile(pick('video-marketing-claude'))}
+  ${shopTile(pick('agents-ia'))}
+  <div class="mc vb-t vb-pay"><div class="vb-x"><span class="vb-k">${esc(H.payLabel)}</span><h3>${esc(V.payTitle)}</h3><p>${esc(V.payText)}</p><div class="pays">${H.payMethods.map(m => `<span>${esc(m[0])}<small>${esc(m[1])}</small></span>`).join('')}</div>${lnk(H.howMore, lp('/paiement/'))}</div></div>
+ </div><p style="margin-top:32px">${lnk(V.shopAll, lp('/boutique/'))}</p></div></section>
+
+<section class="sec vt" id="deroule"><div class="w vt-g"><div class="vt-h">${lab(V.howLabel)}${h2(esc(V.howTitle))}
+  <div class="seg" role="tablist" id="seg"><span class="th" id="segth"></span>${H.howTabs.map((x, i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-v="${i}">${esc(x)}</button>`).join('')}</div></div>
+ <div class="vt-r">${H.how.map((list, i) => `<ol class="vtl" data-day="${i}"${i ? ' hidden' : ''}><span class="vtl-p" aria-hidden="true"></span>${list.map(s => `<li><span class="vtl-d" aria-hidden="true"></span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${s[2] ? `<span class="tag m">${esc(s[2])}</span>` : ''}</li>`).join('')}</ol>`).join('')}</div></div></section>
+
+<section class="sec vm" id="qui"><div class="w vm-g">
+ <div class="vf" aria-hidden="true">${fan.map(([f, w, h], i) => `<img class="vf-c" style="--i:${i - 2};--y:${Math.abs(i - 2)};z-index:${5 - Math.abs(i - 2)}" src="/assets/${f}" width="${w}" height="${h}" alt="" loading="lazy">`).join('')}</div>
+ <div>${lab(V.meLabel)}${h2(esc(V.meTitle))}<p class="sub" style="margin-top:22px">${esc(V.meText)}</p>
+  <dl class="vm-f">${V.meFacts.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
+  <p style="margin-top:26px">${lnk(V.meMore, lp('/a-propos/'))}</p></div></div></section>
+
 ${faq({ label: t.common.faqLabel, title: esc(H.faqTitle), sub: `[${H.faqMore}](/questions/)`, items: H.faq })}
-${twoDoors({ a: { ...H.endA, action: btn(t.nav.cta, lp('/contact/')) }, b: { ...H.endB, action: btn(H.cta2, lp('/boutique/'), 's') }, big: H.endBig })}`,
+
+<section class="sec ve"><div class="w"><div class="ve-c"><div class="dots"></div><div class="glow"></div><h2 data-split>${esc(V.endTitle)}</h2><p>${esc(V.endText)}</p><div class="cta">${btn(V.cta1, lp('/contact/'))}${btn(V.cta2, lp('/boutique/'), 's')}</div></div></div></section>`,
   });
 
   // ---------- Services hub ----------
