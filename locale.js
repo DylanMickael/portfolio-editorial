@@ -8,7 +8,7 @@
  window.t=s=>window.portfolioLang==='en'?(dictionary[s]||s):nb(s);
  const metaDescription=document.querySelector('meta[name="description"]').content;
  const spoken=document.querySelector('.spoken');if(spoken)spoken.dataset.source=spoken.textContent.trim();
- const titles=[...document.querySelectorAll('h1,h2')];titles.forEach(el=>el.dataset.fr=el.textContent.trim());
+ const titles=[...document.querySelectorAll('h1,h2')].filter(el=>!el.hasAttribute('data-split-hero'));titles.forEach(el=>el.dataset.fr=el.textContent.trim());
  const texts=[];const attrs=[];
  const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
@@ -26,7 +26,7 @@
   const light=value==='light';themeButton.setAttribute('aria-pressed',String(light));
   themeButton.setAttribute('aria-label',window.t(light?'Passer en mode sombre':'Passer en mode clair'));
   themeButton.querySelector('span').textContent=window.t(light?'Sombre':'Clair');
-  document.querySelector('meta[name="theme-color"]').content=light?'#f2efe8':'#14120f';
+  document.querySelector('meta[name="theme-color"]').content=light?'#f7f6f2':'#14110e';
  }
  window.setPortfolioLanguage=lang=>{
   window.portfolioLang=lang;document.documentElement.lang=lang;save('portfolio-language',lang);

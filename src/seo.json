@@ -19,10 +19,10 @@
   "title": "Automatisation et IA à Madagascar | Dylan Rakotonarivo",
   "description": "Reliez vos outils, automatisez vos rapports et encadrez des agents IA, avec une personne qui valide. Trois formules, premier échange et devis gratuits."
  },
-   "formations/": {
-   "title": "Formations IA, site Claude et pitch | Dylan Rakotonarivo",
-   "description": "Trois formations pratiques : site WordPress avec Claude, agents IA en entreprise, pitch de produit. Cours complet en PDF, avec séance de groupe ou suivi."
-  },
+ "formations/": {
+  "title": "Formations IA, site Claude et pitch | Dylan Rakotonarivo",
+  "description": "Trois formations pratiques : site WordPress avec Claude, agents IA en entreprise, pitch de produit. Cours complet en PDF, avec séance de groupe ou suivi."
+ },
  "services/accompagnement/": {
   "title": "Accompagnement numérique | Dylan Rakotonarivo",
   "description": "Un regard extérieur pour choisir quoi faire, dans quel ordre et avec quel budget. Diagnostic, suivi d’un mois ou de trois mois. Premier échange gratuit."
@@ -62,5 +62,45 @@
  "contact/": {
   "title": "Demander un devis gratuit | Dylan Rakotonarivo",
   "description": "Décrivez votre projet en trois étapes et deux minutes, ou écrivez-moi directement. Premier échange et devis gratuits, réponse par e-mail."
+ },
+ "guides/": {
+  "title": "Guides PDF à télécharger | Dylan Rakotonarivo",
+  "description": "Des guides PDF pas à pas, illustrés : nom de domaine gratuit et adresse e-mail pro. Paiement Mobile Money ou virement, livraison immédiate."
+ },
+ "guides/nom-de-domaine-gratuit/": {
+  "title": "Nom de domaine gratuit, guide PDF | Dylan Rakotonarivo",
+  "description": "Obtenez votre adresse web sans payer le domaine, puis une boîte contact@ professionnelle. Guide PDF illustré, 15 pages, livraison par e-mail."
+ },
+ "formations/site-claude/": {
+  "title": "Formation site WordPress avec Claude | Dylan Rakotonarivo",
+  "description": "Créez un site WordPress sur mesure avec Claude et Roots Sage, en 5 heures. Cours PDF, exercices et critères de réussite. À partir de 49 000 Ar."
+ },
+ "formations/agents-ia/": {
+  "title": "Formation IA agentique en entreprise | Dylan Rakotonarivo",
+  "description": "Claude Code, opencode, MCP et Playwright : branchez des outils, limitez les droits et vérifiez le résultat. 6 heures, cours PDF inclus. Dès 49 000 Ar."
+ },
+ "formations/pitch-presentation/": {
+  "title": "Formation pitch et présentation | Dylan Rakotonarivo",
+  "description": "Une phrase, neuf temps, des preuves : construisez un pitch de cinq minutes, répété et corrigé. 6 heures, cours PDF et séance de groupe inclus."
+ },
+ "confirmation/": {
+  "title": "Commande enregistrée | Dylan Rakotonarivo",
+  "description": "Votre commande est enregistrée. Payez avec votre référence CMD- en motif, envoyez la preuve par WhatsApp, livraison sous 24 h ouvrées."
+ },
+ "mentions-legales/": {
+  "title": "Mentions légales | Dylan Rakotonarivo",
+  "description": "Éditeur du site, hébergement, propriété intellectuelle et contacts : les mentions légales du portfolio de Dylan Rakotonarivo, ingénieur à Madagascar."
+ },
+ "confidentialite/": {
+  "title": "Politique de confidentialité | Dylan Rakotonarivo",
+  "description": "Données des formulaires et de l'assistant : ce qui est collecté, pourquoi, où il est hébergé, combien de temps il est conservé, et vos droits."
+ },
+ "cookies/": {
+  "title": "Politique cookies | Dylan Rakotonarivo",
+  "description": "Aucun cookie publicitaire ni de mesure d'audience. Seuls vos préférences de thème et de langue sont conservées localement sur votre appareil."
+ },
+ "cgv/": {
+  "title": "Conditions générales de vente | Dylan Rakotonarivo",
+  "description": "Produits numériques et services : prix, paiement Orange Money, MVola, Taptap Send ou virement, livraison sous 24 h et politique de remboursement."
  }
 }

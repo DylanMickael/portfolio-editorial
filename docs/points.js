@@ -45,7 +45,7 @@
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(([e]) => { if (e.isIntersecting) { start(); clearInterval(timer); timer = setInterval(() => go((at + 1) % scenes.length), 4200); } else { running = false; clearInterval(timer); } }).observe(canvas);
     document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (canvas.getBoundingClientRect().bottom > 0) start(); });
-    const hero = document.querySelector('.hero');
+    const hero = canvas.closest('section') || document.querySelector('.hero');
     hero.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); target = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; if (mouse[0] < -5) mouse = [...target]; });
     hero.addEventListener('pointerleave', () => { target = [-9, -9]; mouse = [-9, -9]; });
     canvas.addEventListener('click', () => go((at + 1) % scenes.length));

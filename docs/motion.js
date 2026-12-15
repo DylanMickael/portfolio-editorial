@@ -20,9 +20,6 @@
     strip.addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(where); } }, {passive: true}); where();
   }
 
-  // What a service includes, in a window of the page
-  $$('[data-dialog]').forEach(b => b.addEventListener('click', () => { $('#' + b.dataset.dialog).showModal(); lenis?.stop(); }));
-  $$('dialog.included').forEach(d => { $('.included-close', d).addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => lenis?.start()); });
 
   let lenis;
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, {offset: -70}) : window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 70, behavior: motionOk ? 'smooth' : 'instant'}); if (a.classList.contains('skip-link')) { el.tabIndex = -1; el.focus({preventScroll: true}); } }));
@@ -44,9 +41,19 @@
 
   // Every page opens on its title
   const title = $('h1');
-  (document.fonts?.ready || Promise.resolve()).then(() => {
+  // Home hero title keeps its accent span (dual-language spans): split on motion, revert after.
+  const splitHero = () => {
+    if (!title?.hasAttribute('data-split-hero')) return false;
     const h = SplitText.create(title, {type: 'lines', mask: 'lines', linesClass: 'line'});
-    gsap.from(h.lines, {yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', onComplete: () => { settle(h, title); ScrollTrigger.refresh(); }});
+    gsap.from(h.lines, {yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', onComplete: () => { h.revert(); ScrollTrigger.refresh(); }});
+    return true;
+  };
+  document.addEventListener('portfolio:language', () => splitHero());
+  (document.fonts?.ready || Promise.resolve()).then(() => {
+    if (!splitHero()) {
+      const h = SplitText.create(title, {type: 'lines', mask: 'lines', linesClass: 'line'});
+      gsap.from(h.lines, {yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', onComplete: () => { settle(h, title); ScrollTrigger.refresh(); }});
+    }
     gsap.from($$('.hero-lead, .hero-actions > *, .page-lead > *, .contact-intro > :not(h1), .project-wizard'), {y: 26, autoAlpha: 0, duration: .9, stagger: .07, delay: .35, ease: 'expo.out', clearProps: 'transform,opacity,visibility'});
     // Titles are split only when they arrive, so the page opens without measuring them all.
     $$('h2', $('main')).filter(el => !el.closest('dialog') && el.closest('section') && !el.closest('.project-wizard,.case-story')).forEach(el => ScrollTrigger.create({trigger: el, start: 'top 98%', once: true, onEnter: () => { const s = SplitText.create(el, {type: 'lines', mask: 'lines'}); gsap.from(s.lines, {yPercent: 105, duration: .9, ease: 'power4.out', stagger: .08, onComplete: () => settle(s, el)}); }}));
@@ -118,5 +125,19 @@
     $$('.awards li[data-image]').forEach(li => { li.addEventListener('pointerenter', () => { $('img', preview).src = li.dataset.image; preview.classList.add('on'); }); li.addEventListener('pointerleave', () => preview.classList.remove('on')); });
     return () => removeEventListener('pointermove', move);
   });
+  // Lemuria: header hides downward, hero frame tilts flat, approval card lands, service steps drive the night pane.
+  ScrollTrigger.create({start: 0, end: 'max', onUpdate: self => {
+    if (header.classList.contains('open')) { header.classList.remove('hide'); return; }
+    header.classList.toggle('sc', self.scroll() > 10);
+    header.classList.toggle('hide', self.direction === 1 && self.scroll() > 160);
+  }});
+  if ($('.hero-frame')) gsap.fromTo('#heroFrame', {rotateX: 16, scale: .88, y: 40}, {rotateX: 0, scale: 1, y: 0, ease: 'none', scrollTrigger: {trigger: '.hero-stage', start: 'top 95%', end: 'top 15%', scrub: true}});
+  if ($('#appr')) gsap.from('#appr', {y: 40, opacity: 0, duration: 1, ease: 'power3.out', delay: 1.2, onComplete: () => gsap.delayedCall(1.8, () => { const b = $('#ok'); if (b) { b.textContent = window.t('Envoyée'); gsap.fromTo(b, {scale: .9}, {scale: 1, duration: .45, ease: 'back.out(3)'}); } })});
+  const mkSteps = $$('.mk .step'), mkLayers = $$('.mk-layer');
+  if (mkSteps.length && mkLayers.length) {
+    const showMk = i => { mkSteps.forEach((st, k) => st.classList.toggle('on', k === i)); mkLayers.forEach((l, k) => l.classList.toggle('on', k === i)); };
+    showMk(0);
+    mkSteps.forEach((st, i) => ScrollTrigger.create({trigger: st, start: 'top 55%', end: 'bottom 55%', onToggle: x => x.isActive && showMk(i)}));
+  }
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
