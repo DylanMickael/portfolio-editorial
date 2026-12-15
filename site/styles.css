@@ -717,3 +717,32 @@ a.lx:hover .lx-v img:nth-child(1){transform:translateX(-74%) rotate(-12deg)!impo
 /* v5.2 tune: buttons above the fold on laptops, readable labels on the works grid */
 @media (min-width:641px){.vh-bg{height:min(84svh,900px)}.vh-c{padding-top:min(40svh,400px)}.vh2 h1{font-size:clamp(46px,5.4vw,86px)}}
 .va-g .va-o{background:linear-gradient(to bottom,transparent,rgba(16,10,6,.78) 38%,rgba(16,10,6,.94));padding-top:110px}
+/* v5.3 works: browser window + phone, text underneath, whole card opens the summary */
+.va-k{position:relative;border-radius:24px;background:var(--surface);box-shadow:0 0 0 1px var(--line-2);overflow:hidden;transition:transform .5s var(--e),box-shadow .3s}
+.va-k:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line-2),0 30px 60px -36px rgba(40,20,8,.4)}
+.va-v{padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0;background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.va-v .mock-b{box-shadow:0 30px 60px -36px rgba(40,20,8,.4)}
+.va-x{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 16px;padding:18px clamp(20px,3vw,36px) 24px}
+.va-x small{grid-column:1/-1;font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.va-x h3{font:540 clamp(24px,2.2vw,30px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
+.va-x .va-c{all:unset;cursor:pointer}
+.va-x .va-c:after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit}
+.va-x .va-c:focus-visible:after{outline:2px solid var(--teal);outline-offset:-3px}
+.va-m{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:var(--teal-d);font-weight:540}.va-m svg{width:14px;height:14px}
+/* scrolling wall of projects, full width under the hero */
+.vwb{position:relative;overflow:hidden;padding:8px 0 0}
+.vwb .vw{height:clamp(320px,34vw,500px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.vwb .vw-in{inset:-60% -10% -60% -10%;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:640px){.vwb .vw{height:300px;margin:0}.vwb .vw-in{inset:-70% -60% -70% -60%}}
+.vwb .vw-in{inset:-90% -30% -110% -8%;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:640px){.vwb .vw-in{inset:-120% -90% -140% -40%}}
+/* scrolling projects band: two rows moving in opposite directions */
+.vwb{overflow:hidden;padding:clamp(24px,4vw,56px) 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+.vr-t{display:grid;gap:18px;transform:rotate(-3deg) scale(1.06)}
+.vr{display:flex;gap:18px;width:max-content;animation:vr var(--d) linear infinite}
+.vr:nth-child(2){animation-direction:reverse}
+.vr img{width:clamp(220px,22vw,340px);aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--line-2),0 18px 36px -22px rgba(30,15,5,.4)}
+@keyframes vr{to{transform:translateX(-50%)}}
+.vwb:hover .vr{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.vr{animation:none}}
+@media (max-width:640px){.vr-t,.vr{gap:12px}.vr img{width:200px}}
