@@ -60,5 +60,6 @@ const old = [['/formations', '/boutique/#formations'], ['/formations/', '/boutiq
 const moved = ['site-claude', 'agents-ia', 'pitch-presentation'].map(s => [`/formations/${s}/`, `/boutique/${s}/`])
   .concat(['relance-factures', 'prospects-crm', 'rendez-vous-rappels', 'onboarding-client', 'devis-pdf', 'publication-reseaux', 'support-email-ia', 'avis-google'].map(s => [`/automatisations/${s}/`, `/boutique/${s}/`]))
   .concat([['/guides/nom-de-domaine-gratuit/', '/boutique/nom-de-domaine-gratuit/']]);
-await writeFile(`${out}/_redirects`, [...moved, ...old].map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n');
+// Malagasy is unpublished for now: its addresses lead to the French page (temporary, 302).
+await writeFile(`${out}/_redirects`, [...moved, ...old].map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n/mg /' + ' 302\n/mg/* /:splat 302\n');
 console.log(`built ${LOCALES.map(l => `${l}:${all[l].length}`).join(' ')} pages, ${used.size} assets`);

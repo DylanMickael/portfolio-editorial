@@ -1,7 +1,9 @@
 // Language-neutral data: prices, slugs, images, contacts. Texts live in fr.mjs / en.mjs / mg.mjs.
 // Prices: the ONLY place to change them. Services and formations in ariary, shop in euros.
 export const SITE = 'https://dylanrakotonarivo.com/';
-export const LOCALES = ['fr', 'en', 'mg'];
+// Published languages. Malagasy (content/mg.mjs) waits for a native review before it goes back in.
+export const LOCALES = ['fr', 'en'];
+export const DRAFT_LOCALES = ['mg'];
 export const RATE = 4980; // Ar per euro, indicative (4 979 Ar on 2026-12-01)
 
 export const CONTACT = {

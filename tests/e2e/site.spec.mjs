@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 const pages = ['/', '/services/', '/services/site-web/', '/boutique/', '/boutique/relance-factures/', '/boutique/agents-ia/', '/realisations/ades/', '/a-propos/', '/contact/', '/paiement/', '/questions/', '/cgv/'];
-for (const l of ['', '/en', '/mg']) for (const p of pages) test(`renders ${l}${p} without error or overflow`, async ({ page }) => {
+for (const l of ['', '/en']) for (const p of pages) test(`renders ${l}${p} without error or overflow`, async ({ page }) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.setViewportSize({ width: 390, height: 844 });
   const r = await page.goto(l + p); expect(r.status()).toBe(200);
@@ -46,7 +46,7 @@ test('quote form prefilled from a pack', async ({ page }) => {
 test('language switcher keeps the page', async ({ page }) => {
   await page.goto('/boutique/');
   await page.locator('.lang > button').click();
-  await page.locator('.lang a[hreflang=mg]').click();
-  await expect(page).toHaveURL(/\/mg\/boutique\/$/);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'mg');
+  await page.locator('.lang a[hreflang=en]').click();
+  await expect(page).toHaveURL(/\/en\/boutique\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

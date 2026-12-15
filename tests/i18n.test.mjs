@@ -11,5 +11,5 @@ test('no price on the home page', async () => {
   assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), /\d[\d  ]* ?(Ar|€)\b/);
 });
 test('every page has hreflang and lang', async () => {
-  for (const l of ['', 'en/', 'mg/']) { const h = await readFile(`dist/${l}services/index.html`, 'utf8'); assert.match(h, /hreflang="mg"/); assert.match(h, new RegExp(`<html lang="${l ? l.slice(0, 2) : 'fr'}"`)); }
+  for (const l of ['', 'en/']) { const h = await readFile(`dist/${l}services/index.html`, 'utf8'); assert.match(h, /hreflang="en"/); assert.doesNotMatch(h, /hreflang="mg"/); assert.match(h, new RegExp(`<html lang="${l ? l.slice(0, 2) : 'fr'}"`)); }
 });
