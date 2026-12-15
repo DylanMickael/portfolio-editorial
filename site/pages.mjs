@@ -20,13 +20,13 @@ export function buildPages(l, t, cat) {
   const products = [
     ...FORMATIONS.map(f => ({ kind: 'formation', slug: f.slug, glow: f.glow, img: `/assets/cover-${f.slug}.webp`, name: fo.items[f.slug].name, text: fo.items[f.slug].promise, kicker: `${sh.formationKind} · ${fill(fo.hours, { n: f.hours })}`, from: [eurFromAr(FORMATION_PACKS[0]), FORMATION_PACKS[0]] })),
     ...GUIDES.map(g => ({ kind: 'guide', slug: g.slug, glow: g.glow, img: g.cover, name: sh.guides[g.slug].name, text: sh.guides[g.slug].description, kicker: `${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`, from: [g.price, arFromEur(g.price)] })),
-    ...TEMPLATES.map(x => { const c = cat.find(c => c.slug === x.slug); return { kind: 'template', slug: x.slug, glow: x.glow, name: c.short, text: c.result, kicker: sh.templateKind, from: [x.price[0], arFromEur(x.price[0])] }; }),
+    ...TEMPLATES.map(x => { const c = cat.find(c => c.slug === x.slug); return { kind: 'template', slug: x.slug, glow: x.glow, shot: x.shot, name: c.short, text: c.result, kicker: sh.templateKind, from: [x.price[0], arFromEur(x.price[0])] }; }),
   ];
-  const prodCard = p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img }, title: p.name, text: p.text, price: `${t.common.from.toLowerCase()} ${eur(p.from[0])}` });
+  const prodCard = p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }, title: p.name, text: p.text, price: `${t.common.from.toLowerCase()} ${eur(p.from[0])}` });
 
   // ---------- Home (v4: one real proof per screen) ----------
   const H = t.home;
-  const pathImg = [`<img src="/assets/miel-desktop-720.webp" width="720" height="450" alt="" loading="lazy">`, cover({ kicker: `${sh.guideKind} · PDF`, title: sh.guides[GUIDES[0].slug].name, glow: GUIDES[0].glow, img: GUIDES[0].cover }), `<img src="/assets/voice.webp" width="590" height="393" alt="" loading="lazy">`];
+  const pathImg = [`<img src="/assets/jk-desktop-720.webp" width="720" height="450" alt="" loading="lazy">`, cover({ kicker: sh.templateKind, title: '', glow: TEMPLATES[0].glow, shot: TEMPLATES[0].shot }), `<img src="/assets/voice.webp" width="590" height="393" alt="" loading="lazy">`];
   const events = [['cyber.webp', 555, 695], ['slam.webp', 542, 720], ['facebook-0.webp', 960, 685], ['voice.webp', 590, 393], ['gameload.webp', 600, 800], ['soutenance-jury-carre.webp', 1280, 1280]].map(([f, w, h], i) => ({ img: `/assets/${f}`, w, h, cap: H.events[i] }));
   const homeProducts = ['nom-de-domaine-gratuit', 'relance-factures', 'devis-pdf', 'agents-ia'].map(s => products.find(p => p.slug === s));
   const miel = WORKS[0];
@@ -41,7 +41,7 @@ export function buildPages(l, t, cat) {
   <div class="logos" data-up>${lab(H.projectsLabel)}<ul>${WORKS.map(w => `<li><a href="${lp(`/realisations/${w.slug}/`)}">${esc(wk.items[w.slug].name)}</a></li>`).join('')}</ul></div>
  </div></section>
 <section class="sec nt" id="chemins"><div class="dots"></div><div class="glow"></div><div class="w">${lab(H.pathLabel)}${h2(esc(H.pathTitle))}
- <div class="bento">${H.paths.map((p, i) => `<a class="bx b${i}" href="${lp(p.path)}"><span class="n">0${i + 1}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="tags">${p.ex.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><span class="lnk">${esc(p.more)}${icon('ar')}</span><div class="bx-img" aria-hidden="true">${pathImg[i]}</div></a>`).join('')}</div></div></section>
+ <div class="bento">${H.paths.map((p, i) => `<a class="bx b${i}" href="${lp(p.path)}"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="tags">${p.ex.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><span class="lnk">${esc(p.more)}${icon('ar')}</span><div class="bx-img" aria-hidden="true">${pathImg[i]}</div></a>`).join('')}</div></div></section>
 <section class="sec" id="services"><div class="w">${lab(H.servicesLabel)}${h2(esc(H.servicesTitle), 'margin-top:18px;max-width:16ch')}
  <div class="cards four">${SERVICES.map(s => card({ href: lp(`/services/${s.slug}/`), img: s.thumb, alt: '', title: sv.items[s.slug].name, text: sv.items[s.slug].promise })).join('')}</div><p style="margin-top:36px">${lnk(H.servicesMore, lp('/services/'))}</p></div></section>
 <section class="sec t0" id="realisation"><div class="w">${lab(H.featLabel)}${h2(esc(H.featTitle), 'margin-top:18px;max-width:20ch')}
@@ -49,7 +49,7 @@ export function buildPages(l, t, cat) {
  <div class="mini">${WORKS.slice(1).map(w => `<a href="${lp(`/realisations/${w.slug}/`)}"><img src="${w.img.replace('.webp', '-720.webp')}" width="720" height="450" alt="" loading="lazy"><div><b>${esc(wk.items[w.slug].name)}</b><span>${esc(wk.items[w.slug].sector)}</span></div></a>`).join('')}</div>
  <p style="margin-top:28px">${lnk(H.otherWorks, lp('/realisations/'))}</p></div></section>
 <section class="sec" id="boutique" style="background:var(--surface-2)"><div class="w"><div class="hg" style="align-items:end"><div>${lab(H.shopLabel)}${h2(esc(H.shopTitle), 'margin-top:18px;max-width:16ch')}</div><div><p>${esc(H.shopSub)}</p><p style="margin-top:18px">${lnk(H.cta2, lp('/boutique/'))}</p></div></div>
- <div class="cards four">${homeProducts.map(p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img }, title: p.name, text: p.text })).join('')}</div></div></section>
+ <div class="cards four">${homeProducts.map(p => card({ href: lp(`/boutique/${p.slug}/`), cv: { kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }, title: p.name, text: p.text })).join('')}</div></div></section>
 <section class="sec" id="deroule"><div class="w how"><div>${lab(H.howLabel)}${h2(esc(H.howTitle))}
   <div class="seg" role="tablist" id="seg"><span class="th" id="segth"></span>${H.howTabs.map((x, i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-v="${i}">${esc(x)}</button>`).join('')}</div>
   <p style="margin-top:28px">${lnk(H.howMore, lp('/paiement/'))}</p></div>
@@ -57,7 +57,7 @@ export function buildPages(l, t, cat) {
 <section class="sec t0" id="qui"><div class="w"><div class="me"><div class="frame"><img loading="lazy" src="/assets/profil-dylan.webp" width="640" height="800" alt="${esc(H.meAlt)}"></div>
  <div>${lab(H.meLabel)}${h2(esc(H.meTitle), 'margin-top:18px;max-width:16ch')}<p class="sub" style="margin-top:24px">${esc(H.meText)}</p>${locList(H.facts)}<p style="margin-top:28px">${lnk(H.meMore, lp('/a-propos/'))}</p></div></div>
  ${carousel({ id: 'events', label: H.meLabel, items: events, prev: H.prev, next: H.next })}</div></section>
-<section class="sec t0" id="paiement"><div class="w"><div class="hg" style="align-items:end"><div>${lab(H.payLabel)}${h2(esc(H.payTitle), 'margin-top:18px;max-width:16ch')}</div><div class="pays">${H.payMethods.map(m => `<span>${esc(m[0])}<small>${esc(m[1])}</small></span>`).join('')}</div></div><div class="pains">${H.guarantees.map(g => `<article><span class="n">${esc(g.k)}</span><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></article>`).join('')}</div></div></section>
+<section class="sec t0" id="paiement"><div class="w"><div class="hg" style="align-items:end"><div>${lab(H.payLabel)}${h2(esc(H.payTitle), 'margin-top:18px;max-width:16ch')}</div><div class="pays">${H.payMethods.map(m => `<span>${esc(m[0])}<small>${esc(m[1])}</small></span>`).join('')}</div></div><div class="pains">${H.guarantees.map(g => `<article><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></article>`).join('')}</div></div></section>
 ${faq({ label: t.common.faqLabel, title: esc(H.faqTitle), sub: `[${H.faqMore}](/questions/)`, items: H.faq })}
 ${twoDoors({ a: { ...H.endA, action: btn(t.nav.cta, lp('/contact/')) }, b: { ...H.endB, action: btn(H.cta2, lp('/boutique/'), 's') }, big: H.endBig })}`,
   });
@@ -142,7 +142,7 @@ ${related(g.slug)}`,
     P(path, {
       title: c.name, description: `${c.problem} ${c.result}`, nav: 'boutique', og: `og-${x.slug}.jpg`, jsonld: [crumbLd([home, [sh.label, '/boutique/'], [c.short, path]]), prodLd(c.name, c.result, path, opt)],
       body: `<section class="ph">${deco('a')}<div class="w prod"><div><ol class="crumbs" data-up><li><a href="${lp('/')}">${esc(t.common.home)}</a></li><li><a href="${lp('/boutique/#automatisations')}">${esc(sh.label)}</a></li><li aria-current="page">${esc(sh.templatesLabel)}</li></ol>
-  ${cover({ kicker: sh.templateKind, title: c.short, glow: x.glow }).replace('class="cv"', 'class="cv card-cv" style="--cv:' + x.glow + ';border-radius:28px;aspect-ratio:4/3"')}
+  ${cover({ kicker: sh.templateKind, title: c.short, glow: x.glow, shot: x.shot }).replace('class="cv wf"', 'class="cv wf card-cv" style="--cv:' + x.glow + ';border-radius:28px;aspect-ratio:4/3"')}
   <h1 data-split style="margin-top:44px;font-size:clamp(38px,4.6vw,68px)">${esc(c.name)}</h1>
   <div class="loc" style="margin-top:40px"><div class="it"><div class="k" style="font-size:15px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)">${esc(sh.problemLabel)}</div><h3>${esc(c.problem)}</h3><p></p></div><div class="it"><div class="k" style="font-size:15px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d)">${esc(sh.resultLabel)}</div><h3>${esc(c.result)}</h3><p>${esc(c.detail)}</p></div></div>
   <div class="prose" style="margin-top:56px"><h2>${esc(sh.flowLabel)}</h2></div><ol class="inside">${c.flow.map(f => `<li><div><b>${esc(f)}</b></div></li>`).join('')}</ol>
