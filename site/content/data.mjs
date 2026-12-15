@@ -42,6 +42,7 @@ export const GUIDES = [
   { slug: 'video-marketing-claude', price: 19, pages: 28, glow: '#ffb48c', cover: '/assets/cover-video-marketing-claude.webp', previews: ['/assets/page-video-marketing-claude-02.webp', '/assets/page-video-marketing-claude-03.webp'] },
 ];
 export const TEMPLATES = [
+  { slug: 'clients-google-maps', price: [49, 349], cat: 'sales', glow: '#8cbcff', shot: '/assets/wf-clients-google-maps.webp' },
   { slug: 'relance-factures', price: [39, 290], cat: 'finance', glow: '#ffb48c', shot: '/assets/wf-relance-factures.webp' },
   { slug: 'prospects-crm', price: [39, 299], cat: 'sales', glow: '#ffcf87', shot: '/assets/wf-prospects-crm.webp' },
   { slug: 'rendez-vous-rappels', price: [29, 149], cat: 'booking', glow: '#8cbcff', shot: '/assets/wf-rendez-vous-rappels.webp' },

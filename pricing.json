@@ -41,6 +41,10 @@
   "catalogue": {
     "note": "Prix en euros (modèle à installer soi-même, mise en place clé en main). Ariary = euros x rate.",
     "offers": {
+      "clients-google-maps": [
+        49,
+        349
+      ],
       "relance-factures": [
         39,
         290

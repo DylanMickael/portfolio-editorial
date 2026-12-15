@@ -26,13 +26,13 @@ export function buildPages(l, t, cat) {
 
   // ---------- Home (v5: landing page + personal brand, see ux/06-concept-v5.md) ----------
   const V = t.v5, H = t.home;
-  const shotsWall = [['miel-desktop-720', 'wf-relance-factures', 'ades-workbench-720', 'wf-avis-google'], ['wf-prospects-crm', 'jk-desktop-720', 'wf-onboarding-client', 'gazela-desktop-720'], ['ades-knowledge-720', 'wf-devis-pdf', 'miel-page-720', 'wf-rendez-vous-rappels'], ['wf-publication-reseaux', 'ades-terminal-720', 'wf-support-email-ia', 'jk-page-720']];
+  const shotsWall = [['miel-desktop-720', 'wf-clients-google-maps', 'ades-workbench-720', 'wf-avis-google'], ['wf-prospects-crm', 'jk-desktop-720', 'wf-onboarding-client', 'gazela-desktop-720'], ['ades-knowledge-720', 'wf-devis-pdf', 'miel-page-720', 'wf-rendez-vous-rappels'], ['wf-publication-reseaux', 'ades-terminal-720', 'wf-support-email-ia', 'jk-page-720']];
   const wall = `<div class="vw" aria-hidden="true"><div class="vw-in">${shotsWall.map((col, i) => `<div class="vw-c" style="--d:${[38, 46, 42, 50][i]}s">${[...col, ...col].map(f => `<img src="/assets/${f}.webp" width="720" height="450" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('')}</div>`).join('')}</div></div>`;
   const svc = k => SERVICES.find(x => x.slug === k).packs[0];
-  const cheapest = Math.min(...TEMPLATES.map(x => x.price[0]));
+  const maps = TEMPLATES.find(x => x.slug === 'clients-google-maps');
   const DOORS = [
     { k: 'found', img: '/assets/jk-desktop.webp', u: 'jk-glow.com', price: money(eurFromAr(svc('site-web')), svc('site-web'), V.from), to: '/services/site-web/' },
-    { k: 'chosen', img: '/assets/wf-prospects-crm.webp', u: 'n8n · prospects → CRM', price: money(cheapest, arFromEur(cheapest), V.from), to: '/boutique/#automatisations' },
+    { k: 'chosen', img: '/assets/wf-clients-google-maps.webp', u: 'n8n · clients Google Maps', price: money(maps.price[0], arFromEur(maps.price[0]), V.from), to: '/boutique/clients-google-maps/' },
     { k: 'time', img: '/assets/ades-workbench.webp', u: 'ades · workspace', price: money(eurFromAr(svc('automatisation-ia')), svc('automatisation-ia'), V.from), to: '/services/automatisation-ia/' },
     { k: 'start', img: '/assets/soutenance-jury.webp', u: 'dylanrakotonarivo.com', price: money(eurFromAr(svc('accompagnement')), svc('accompagnement'), V.from), to: '/services/accompagnement/' },
   ];
@@ -51,7 +51,7 @@ export function buildPages(l, t, cat) {
   <div class="cta" data-up>${btn(V.cta1, lp('/contact/'))}${btn(V.cta2, lp('/boutique/'), 's')}</div>
   <ul class="vh-st" data-up>${V.stats.map(([n, x]) => `<li><b data-count="${n}">${n}</b><span>${esc(x)}</span></li>`).join('')}</ul>
  </div>
- ${wall}
+ <div class="vh-v">${wall}<figure class="vh-ph"><span class="vh-sun" aria-hidden="true"></span><img src="/assets/profil-dylan.webp" width="640" height="800" alt="${esc(V.photoAlt)}" fetchpriority="high">${V.roles.map((r, i) => `<span class="vh-tag t${i}" aria-hidden="true"><i></i>${esc(r)}</span>`).join('')}</figure></div>
 </div>
 <div class="w vh-live" data-up><span>${esc(V.liveLabel)}</span>${WORKS.map(w => `<a href="${lp(`/realisations/${w.slug}/`)}">${esc(wk.items[w.slug].name)}</a>`).join('')}</div></section>
 
@@ -67,7 +67,7 @@ export function buildPages(l, t, cat) {
 <section class="sec vb" id="boutique"><div class="w"><div class="vs-h">${lab(V.shopLabel)}${h2(esc(V.shopTitle))}<p>${esc(V.shopSub)}</p></div>
  <div class="vb-g">
   <a class="mc vb-t vb-hero" href="${lp(`/boutique/${g0.slug}/`)}"><span class="vb-new">${esc(V.launch)}</span><div class="vb-v cvr" style="--g:${g0.glow}"><img src="${g0.cover}" width="600" height="849" alt="" loading="lazy"><img src="${g0.previews[0]}" width="600" height="849" alt="" loading="lazy"></div><div class="vb-x"><span class="vb-k">${esc(sh.guideKind)} · ${esc(fill(sh.pagesLabel, { n: g0.pages }))}</span><h3>${esc(G0.name)}</h3><p>${esc(G0.description)}</p><div class="vb-f">${money(g0.price, arFromEur(g0.price))}<span class="btn p">${esc(V.banner.cta)}</span></div></div></a>
-  ${shopTile(pick('relance-factures'), 'vb-w')}
+  ${shopTile(pick('clients-google-maps'), 'vb-w')}
   ${shopTile(pick('video-marketing-claude'))}
   ${shopTile(pick('agents-ia'))}
   <div class="mc vb-t vb-pay"><div class="vb-x"><span class="vb-k">${esc(H.payLabel)}</span><h3>${esc(V.payTitle)}</h3><p>${esc(V.payText)}</p><div class="pays">${H.payMethods.map(m => `<span>${esc(m[0])}<small>${esc(m[1])}</small></span>`).join('')}</div>${lnk(H.howMore, lp('/paiement/'))}</div></div>

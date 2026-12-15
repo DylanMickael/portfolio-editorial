@@ -1,6 +1,56 @@
 // Automation templates (English text, mirrors catalogue.fr.mjs).
 export default [
  {
+  "slug": "clients-google-maps",
+  "name": "Find clients on Google Maps, qualified by AI",
+  "short": "Find clients on Google Maps",
+  "problem": "Finding companies to approach takes you hours, one listing at a time.",
+  "result": "A list of qualified companies lands in your Google Sheet, with an opening line ready to review.",
+  "detail": "You describe your target, the city and your offer in a form. The flow queries Google Maps through the official API, skips companies already in your file and reads each website’s home page to find a public e-mail. The AI gives a score from 1 to 5, explains why and suggests a two-sentence opening line. An e-mail sums up the five most promising. Nothing is sent to prospects without you.",
+  "tools": [
+   "n8n",
+   "Google Places API (your key)",
+   "Google Sheets",
+   "OpenAI",
+   "SMTP"
+  ],
+  "needs": "A Google Places API key: Google offers a free monthly quota, then bills by usage.",
+  "flow": [
+   "Form: target activity, city, your offer",
+   "Google Maps search through the official API (up to 60 results)",
+   "Open businesses only",
+   "Companies already in your file are skipped",
+   "Website read: public e-mail and excerpt",
+   "AI score, reason and opening line",
+   "Added to the Prospects sheet",
+   "E-mail summary of the top five"
+  ],
+  "extras": [],
+  "who": "B2B providers: agencies, freelancers, consultants and suppliers who approach local businesses.",
+  "faq": [
+   [
+    "Is this scraping?",
+    "No. The flow uses the official Google Places API, with your own key."
+   ],
+   [
+    "What does it cost to run?",
+    "Google offers a free monthly quota, then bills by usage. The AI costs a few cents per search with gpt-4o-mini."
+   ],
+   [
+    "Are messages sent automatically?",
+    "No. The flow drafts an opening line; you review it and get in touch yourself."
+   ],
+   [
+    "Can I target several cities?",
+    "Yes, one search per city. Companies already found are skipped."
+   ],
+   [
+    "What about personal data?",
+    "The flow keeps only public business information. Follow your country’s prospecting rules and always offer an opt-out."
+   ]
+  ]
+ },
+ {
   "slug": "relance-factures",
   "name": "Automatic reminders for unpaid invoices",
   "short": "Unpaid invoice reminders",
