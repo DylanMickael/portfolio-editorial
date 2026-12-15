@@ -685,3 +685,35 @@ a.lx:hover .lx-v img:nth-child(1){transform:translateX(-74%) rotate(-12deg)!impo
  .vh-tag{font-size:12.5px;padding:7px 11px}
  .vh-tag.t0{left:-16%;top:12%}.vh-tag.t1{right:-18%;top:56%}.vh-tag.t2{left:-10%;bottom:4%}
 }
+/* v5.2 hero: centered text over the portrait, which fades out toward the bottom */
+.vh2{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 40px}
+.vh-bg{position:absolute;left:50%;top:0;height:min(92svh,1000px);width:auto;max-width:none;aspect-ratio:4/5;transform:translateX(-50%);object-fit:cover;object-position:60% 12%;z-index:0;
+ -webkit-mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.55) 58%,transparent 86%),linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.55) 58%,transparent 86%),linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect;animation:bgin 1.4s var(--e) both}
+@keyframes bgin{from{opacity:0;transform:translateX(-50%) scale(1.04)}}
+.vh-c{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;padding-top:min(56svh,520px)}
+.vh2 h1{max-width:none;font-size:clamp(46px,6vw,92px);line-height:.98}
+.vh2 .sub{margin:24px auto 0;max-width:36em}
+.vh2 .cta{justify-content:center}
+.vh2 .vh-st{justify-content:center;text-align:center}
+.vh2 .vh-st span{margin-left:auto;margin-right:auto}
+.vh2 .vh-live{justify-content:center;z-index:1}
+@media (prefers-reduced-motion:reduce){.vh-bg{animation:none}}
+@media (max-width:640px){
+ .vh-bg{height:72svh;width:100%;aspect-ratio:auto;left:0;transform:none;object-position:62% 10%}
+ @keyframes bgin{from{opacity:0}}
+ .vh-c{padding-top:min(50svh,420px)}
+ .vh2 h1{font-size:clamp(38px,11.4vw,46px)}
+ .vh2 .vh-st{gap:22px}
+}
+/* works: 2 x 2 grid of desktop screenshots, one column on phones */
+.va-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.va-g .va-c{flex:none;width:100%;aspect-ratio:16/10.5;border-radius:22px}
+.va-g .va-c img{object-position:top}
+.va-g .va-o{padding:90px 24px 22px}
+@media (max-width:640px){.va-g{grid-template-columns:1fr;gap:14px;margin-top:32px}.va-g .va-c{aspect-ratio:16/11}.va-g .va-o b{font-size:26px}}
+/* page titles never run past the side padding */
+@media (max-width:640px){.ph h1{font-size:clamp(30px,10vw,42px);overflow-wrap:break-word}}
+/* v5.2 tune: buttons above the fold on laptops, readable labels on the works grid */
+@media (min-width:641px){.vh-bg{height:min(84svh,900px)}.vh-c{padding-top:min(40svh,400px)}.vh2 h1{font-size:clamp(46px,5.4vw,86px)}}
+.va-g .va-o{background:linear-gradient(to bottom,transparent,rgba(16,10,6,.78) 38%,rgba(16,10,6,.94));padding-top:110px}

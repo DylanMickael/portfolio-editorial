@@ -26,8 +26,6 @@ export function buildPages(l, t, cat) {
 
   // ---------- Home (v5: landing page + personal brand, see ux/06-concept-v5.md) ----------
   const V = t.v5, H = t.home;
-  const shotsWall = [['miel-desktop-720', 'wf-clients-google-maps', 'ades-workbench-720', 'wf-avis-google'], ['wf-prospects-crm', 'jk-desktop-720', 'wf-onboarding-client', 'gazela-desktop-720'], ['ades-knowledge-720', 'wf-devis-pdf', 'miel-page-720', 'wf-rendez-vous-rappels'], ['wf-publication-reseaux', 'ades-terminal-720', 'wf-support-email-ia', 'jk-page-720']];
-  const wall = `<div class="vw" aria-hidden="true"><div class="vw-in">${shotsWall.map((col, i) => `<div class="vw-c" style="--d:${[38, 46, 42, 50][i]}s">${[...col, ...col].map(f => `<img src="/assets/${f}.webp" width="720" height="450" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('')}</div>`).join('')}</div></div>`;
   const svc = k => SERVICES.find(x => x.slug === k).packs[0];
   const maps = TEMPLATES.find(x => x.slug === 'clients-google-maps');
   const DOORS = [
@@ -44,23 +42,20 @@ export function buildPages(l, t, cat) {
   P('/', {
     title: t.meta.homeTitle, description: t.meta.homeDesc, nav: '',
     jsonld: [person, { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: t.meta.siteName, inLanguage: l, publisher: { '@id': SITE + '#dylan' } }, { '@type': 'ProfessionalService', name: t.meta.siteName, url: SITE, areaServed: 'Worldwide', founder: { '@id': SITE + '#dylan' }, email: CONTACT.email }],
-    body: `<section class="vh"><div class="glow a"></div><div class="dots"></div><div class="w vh-g">
- <div class="vh-t">
+    body: `<section class="vh vh2"><img class="vh-bg" src="/assets/profil-dylan.webp" width="640" height="800" alt="${esc(V.photoAlt)}" fetchpriority="high"><div class="w vh-c">
   <h1 data-split>${V.h1}</h1>
   <p class="sub" data-up>${esc(V.sub)}</p>
   <div class="cta" data-up>${btn(V.cta1, lp('/contact/'))}${btn(V.cta2, lp('/boutique/'), 's')}</div>
   <ul class="vh-st" data-up>${V.stats.map(([n, x]) => `<li><b data-count="${n}">${n}</b><span>${esc(x)}</span></li>`).join('')}</ul>
  </div>
- <div class="vh-v">${wall}<figure class="vh-ph"><span class="vh-sun" aria-hidden="true"></span><img src="/assets/profil-dylan.webp" width="640" height="800" alt="${esc(V.photoAlt)}" fetchpriority="high">${V.roles.map((r, i) => `<span class="vh-tag t${i}" aria-hidden="true"><i></i>${esc(r)}</span>`).join('')}</figure></div>
-</div>
 <div class="w vh-live" data-up><span>${esc(V.liveLabel)}</span>${WORKS.map(w => `<a href="${lp(`/realisations/${w.slug}/`)}">${esc(wk.items[w.slug].name)}</a>`).join('')}</div></section>
 
 <section class="sec vs" id="services"><div class="w"><div class="vs-h">${lab(V.pillLabel)}${h2(esc(V.pillTitle))}<p>${esc(V.pillSub)}</p></div>
  <div class="vs-g"><ol class="vs-l">${DOORS.map((d, i) => { const D = V.doors[d.k]; return `<li class="vs-i" data-i="${i}"><img class="vs-m" src="${d.img}" width="1440" height="900" alt="" loading="lazy"><span class="vs-p">${esc(D.tag)}</span><h3>${esc(D.q)}</h3><p>${esc(D.a)}</p><ul>${D.gets.map(g => `<li>${icon('ck')}${esc(g)}</li>`).join('')}</ul><div class="vs-f">${d.price}${lnk(D.more, lp(d.to))}</div></li>`; }).join('')}</ol>
  <div class="vs-v" aria-hidden="true"><div class="vs-s"><div class="vs-fr"><div class="vs-bar"><i></i><i></i><i></i><span id="vsu">${DOORS[0].u}</span></div><div class="vs-im">${DOORS.map((d, i) => `<img src="${d.img}" data-u="${d.u}" width="1440" height="900" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div></div></div></div></div></div></section>
 
-<section class="sec va" id="realisations"><div class="w va-h"><div>${lab(V.worksLabel)}${h2(esc(V.worksTitle))}<p>${esc(V.worksSub)}</p></div><div class="va-n"><button type="button" class="btn s ic" data-va="-1" aria-label="${esc(H.prev)}">${icon('ar')}</button><button type="button" class="btn s ic" data-va="1" aria-label="${esc(H.next)}">${icon('ar')}</button></div></div>
- <div class="va-t" id="vat">${WORKS.map(w => { const W = wk.items[w.slug]; return `<button type="button" class="va-c" data-dlg="dlg-${w.slug}" aria-haspopup="dialog"><img src="${w.mobile}" width="585" height="1266" alt="" loading="lazy"><span class="va-o"><small>${esc(W.sector)}</small><b>${esc(W.name)}</b><em>${esc(V.open)}${icon('pl')}</em></span></button>`; }).join('')}</div>
+<section class="sec va" id="realisations"><div class="w"><div class="va-h"><div>${lab(V.worksLabel)}${h2(esc(V.worksTitle))}<p>${esc(V.worksSub)}</p></div></div>
+ <div class="va-g">${WORKS.map(w => { const W = wk.items[w.slug]; return `<button type="button" class="va-c" data-dlg="dlg-${w.slug}" aria-haspopup="dialog"><img src="${w.img}" width="1440" height="900" alt="" loading="lazy"><span class="va-o"><small>${esc(W.sector)}</small><b>${esc(W.name)}</b><em>${esc(V.open)}${icon('pl')}</em></span></button>`; }).join('')}</div></div>
  ${WORKS.map(w => { const W = wk.items[w.slug]; return `<dialog class="vd" id="dlg-${w.slug}" aria-label="${esc(W.name)}"><div class="vd-in"><button type="button" class="ico vd-x" data-close aria-label="${esc(V.close)}">${icon('x')}</button><small>${esc(W.sector)}</small><h3>${esc(W.name)}</h3><img src="${w.img}" width="1440" height="900" alt="${esc(W.alt || '')}" loading="lazy"><div class="vd-g"><div><b>${esc(V.need)}</b><p>${esc(W.need)}</p></div><div><b>${esc(V.answer)}</b><p>${esc(W.answer)}</p></div></div><div class="tags">${w.tools.map(x => `<span class="tag m">${esc(x)}</span>`).join('')}</div><div class="cta">${btn(V.read, lp(`/realisations/${w.slug}/`))}${w.url ? btn(V.visit, w.url, 's', ' rel="noopener" target="_blank"') : ''}</div></div></dialog>`; }).join('')}
 </section>
 
