@@ -274,7 +274,7 @@ footer.ft-w{background:var(--night);color:rgba(246,238,232,.55);padding:56px 0 4
 .inside li:before{counter-increment:i;content:counter(i,decimal-leading-zero);font:500 12px var(--mono);color:var(--teal-d);padding-top:4px}
 .inside b{display:block;font:520 18px var(--font);letter-spacing:-.012em;color:var(--ink)}.inside span{font-size:15.5px;color:var(--ink-3)}
 .seller{display:flex;gap:18px;align-items:center;padding:24px 0;border-block:1px solid var(--line);margin-top:48px}
-.seller img{width:88px;height:auto;aspect-ratio:2/3;border-radius:8px;flex:none}
+.seller img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
 .seller b{display:block;font:520 18px var(--display);letter-spacing:-.02em}.seller p{font-size:15px}
 /* forms (design-system .field) */
 .form{display:grid;gap:18px}
