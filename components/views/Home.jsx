@@ -111,7 +111,7 @@ export default function Home({ l }) {
         <div className="vb-g">
           <MagicCard href={href(l, `/boutique/${g0.slug}/`)} className="vb-t vb-hero">
             <span className="vb-new">{V.launch}</span>
-            <div className="vb-v cvr" style={{ '--g': g0.glow }}><img src={g0.cover} width="600" height="849" alt="" loading="lazy" /><img src={g0.intro} width="600" height="849" alt="" loading="lazy" /></div>
+            <div className="vb-v cvr" style={{ '--g': g0.glow }}><img src={g0.cover} width="600" height="849" alt="" loading="lazy" /></div>
             <div className="vb-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h3>{G0.name}</h3><p>{G0.description}</p><div className="vb-f"><Money l={l} was={g0.was} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{V.banner.cta}</span></div></div>
           </MagicCard>
           <ShopTile l={l} t={t} p={pick('clients-google-maps')} className="vb-w" />
