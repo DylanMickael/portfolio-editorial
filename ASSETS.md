@@ -25,6 +25,7 @@ Les photographies de soutenance de licence de janvier2025 et de master sont dist
 ## Version avec backend, thèmes et deux langues
 
 - `dylan-at-work.webp` : photographie 1600×1066 envoyée par Dylan dans sa conversation Messenger avec lui-même, récupérée avec son autorisation. Conversion WebP uniquement, crédit photographique visible conservé.
+- `ades-dashboard.webp` (et `-720`) : même dépôt, `02-dashboard.png` (tableau de bord, base de démonstration, comptes fictifs `@ades.test`), image principale d’ADES depuis le 16 décembre 2026.
 - `ades-workbench.webp` : `memoire-m2/memoire/media/m2/screens/22-agents-chat.png`.
 - `ades-knowledge.webp` : même dépôt, `14-agents-graphe.png`.
 - `ades-terminal.webp` : même dépôt, `23-adescode-tui.png`.

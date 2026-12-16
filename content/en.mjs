@@ -27,7 +27,7 @@ export default {
     legal: [['Legal notice', '/mentions-legales/'], ['Terms of sale', '/cgv/'], ['Withdrawal', '/cgv/#retractation'], ['Privacy', '/confidentialite/'], ['Accessibility', '/accessibilite/']],
   },
   chat: {
-    launcher: 'A question?', title: 'Dylan’s assistant', sub: 'An AI that answers about offers, prices and background', tag: 'AI', close: 'Close', send: 'Send', placeholder: 'Your question',
+    launcher: 'A question?', title: 'Dylan’s assistant', sub: 'An AI that answers about offers, prices and background', tag: 'AI', close: 'Close', thinking: 'The assistant is thinking…', send: 'Send', placeholder: 'Your question',
     hello: 'Hello, I am Dylan’s assistant, an AI. Ask about his services, prices or training.',
     suggestions: ['Price of a website', 'How to pay?', 'Training'],
   },

@@ -111,7 +111,7 @@ export default function Chat({ t, js, locale }) {
         <svg className="ask-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v10a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h0A1.5 1.5 0 0 1 4 15.5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M8 9h8M8 12.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
         <span className="ask-t1">{t.launcher}</span>
       </button>
-      <section ref={box} className={cx('chat', open && 'open')} id="chat" role="dialog" aria-label={t.title} inert={!open}>
+      <section ref={box} className={cx('chat', open && 'open', busy && 'busy')} id="chat" role="dialog" aria-label={t.title} inert={!open}>
         <canvas ref={field} className="chat-dots" aria-hidden="true" />
         <div className="chat-h">
           <span className="ch-av4" aria-hidden="true"><svg className="cb" viewBox="10 10 80 80" aria-hidden="true"><g className="cb-b"><path className="cb-l cb-1" d="M30.79 85.11V46.56c0-5.46 6.04-11.21 10.11-11.21h18.21c4.62 0 10.19 4.76 10.19 11.44" /><path className="cb-l cb-2" d="M13.46 65.04h44.57c5.45 0 11.21-6.04 11.21-10.11v-9.32c0-4.62-4.22-10.19-10.9-10.19" /></g><circle className="cb-c" cx="42.5" cy="50.7" r="1.9" /><circle className="cb-c" cx="49.9" cy="50.7" r="1.9" /><circle className="cb-c" cx="57.3" cy="50.7" r="1.9" /></svg></span>
@@ -121,7 +121,9 @@ export default function Chat({ t, js, locale }) {
         <div className="chat-b" id="chatb" aria-live="polite" ref={body}>
           <div className="a">{t.hello}</div>
           {messages.length === 0 && <div className="chat-s">{t.suggestions.map(s => <button key={s} type="button" onClick={() => send(s)}>{s}</button>)}</div>}
-          {messages.map((m, i) => (
+          {messages.map((m, i) => m.pending ? (
+            <div key={i} className="a wait" role="status" aria-label={t.thinking}><i /><i /><i /></div>
+          ) : (
             <div key={i} className={m.role === 'user' ? 'q' : 'a'}>
               {m.text}
               {m.links?.length > 0 && <small>{m.links.map((link, j) => <Fragment key={link.url}>{j > 0 && ' · '}<a href={link.url}>{link.title}</a></Fragment>)}</small>}

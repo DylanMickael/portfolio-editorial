@@ -18,7 +18,7 @@ const HERO = { light: { src: '/assets/hero-dylan-light.webp', w: 1024, h: 1280 }
 export const homeMeta = l => { const { t } = load(l); return metadata(l, '/', { title: t.meta.homeTitle, description: t.meta.homeDesc }); };
 
 const firstPack = slug => SERVICES.find(x => x.slug === slug).packs[0];
-const WALL_SHOTS = ['miel-desktop-720', 'wf-clients-google-maps', 'ades-workbench-720', 'wf-avis-google', 'wf-prospects-crm', 'jk-desktop-720', 'wf-onboarding-client', 'gazela-desktop-720', 'ades-knowledge-720', 'wf-devis-pdf', 'miel-page-720', 'wf-rendez-vous-rappels', 'wf-publication-reseaux', 'ades-terminal-720', 'wf-support-email-ia', 'jk-page-720', 'wf-relance-factures'];
+const WALL_SHOTS = ['miel-desktop-720', 'wf-clients-google-maps', 'ades-dashboard-720', 'wf-avis-google', 'wf-prospects-crm', 'jk-desktop-720', 'wf-onboarding-client', 'gazela-desktop-720', 'ades-knowledge-720', 'wf-devis-pdf', 'miel-page-720', 'wf-rendez-vous-rappels', 'wf-publication-reseaux', 'ades-terminal-720', 'wf-support-email-ia', 'jk-page-720', 'wf-relance-factures'];
 const WALL_SPEEDS = [38, 46, 42, 50, 44, 40, 48, 36, 52];
 const FAN = [['cyber.webp', 555, 695], ['slam.webp', 542, 720], ['gameload.webp', 600, 800], ['hajaina.webp', 1440, 900], ['facebook-0-720.webp', 720, 514]];
 

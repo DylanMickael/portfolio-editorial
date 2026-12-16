@@ -851,5 +851,30 @@ body:has(.mnav.on) .ask,body:has(.mnav.open) .ask{opacity:0;pointer-events:none}
 .chat-dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s;z-index:0}
 .chat-dots.on{opacity:1}
 .chat>:not(.chat-dots){position:relative;z-index:1}
-.chat-b,.chat-h{background:transparent}
+.chat-b{background:transparent}
+/* The pointer's dots stay behind the conversation: header, bubbles and suggestions are opaque. */
+.chat-h,.chat-f{background:var(--surface)}
+.chat-b .a{background:linear-gradient(var(--fill),var(--fill)),var(--surface)}
+.chat-s button{background:linear-gradient(var(--mint-bg),var(--mint-bg)),var(--surface)}
+/* While the assistant thinks: three dots wave in its bubble, and the avatar's dots pulse. */
+.chat-b .a.wait{display:inline-flex;gap:5px;align-items:center;justify-self:start;padding:14px 16px}
+.wait i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);animation:wt 1.2s var(--e-io,ease-in-out) infinite}
+.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}
+@keyframes wt{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+.chat.busy .ch-av4 .cb-c{animation:cbw 1.2s ease-in-out infinite}
+.chat.busy .ch-av4 .cb-c:nth-of-type(2){animation-delay:.15s}.chat.busy .ch-av4 .cb-c:nth-of-type(3){animation-delay:.3s}
+@keyframes cbw{0%,60%,100%{transform:none}30%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.wait i,.chat.busy .ch-av4 .cb-c{animation:none}.wait i{opacity:.6}}
+
+/* Scrollbars: a thin rounded thumb on a clear track, no arrows. Chromium ignores ::-webkit-scrollbar once
+   scrollbar-color or scrollbar-width is set (then draws the system bar, arrows included on Windows and Linux),
+   so the standard properties only go to browsers without ::-webkit-scrollbar (Firefox, which has no arrows). */
+@supports selector(::-webkit-scrollbar){
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background-color:color-mix(in srgb,var(--ink) 22%,transparent);background-clip:padding-box;border:3px solid transparent;border-radius:999px}
+::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background-color:color-mix(in srgb,var(--ink) 42%,transparent)}
+}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}}
 @media (max-width:640px){.ask.ask1,.ask.ask1:hover{width:60px;height:60px;padding:0;justify-content:center}.ask1 .ask-t1{display:none}.ask1 .ask-i{width:24px;height:24px}}
