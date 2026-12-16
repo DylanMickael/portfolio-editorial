@@ -16,6 +16,10 @@ import HeroPhoto from '@/components/ui/HeroPhoto';
 const HERO_PHOTOS = [
   { src: '/assets/profil-dylan.webp', w: 640, h: 800 },
   { src: '/assets/hero-dylan-2.webp', w: 1280, h: 1600 },
+  { src: '/assets/hero-dylan-3.webp', w: 1024, h: 1280 },
+  { src: '/assets/hero-dylan-4.webp', w: 1024, h: 1280 },
+  { src: '/assets/hero-dylan-5.webp', w: 1024, h: 1280 },
+  { src: '/assets/hero-dylan-6.webp', w: 1024, h: 1280 },
 ];
 
 export const homeMeta = l => { const { t } = load(l); return metadata(l, '/', { title: t.meta.homeTitle, description: t.meta.homeDesc }); };
