@@ -36,7 +36,7 @@ function ShopTile({ l, t, p, className }) {
       <div className={`vb-v ${p.shot ? 'sh' : 'cvr'}`} style={{ '--g': p.glow }}>
         {p.shot ? <img src={p.shot} width="1200" height="750" alt="" loading="lazy" /> : <img src={p.img} width="600" height="849" alt="" loading="lazy" />}
       </div>
-      <div className="vb-x"><span className="vb-k">{p.kicker}</span><h3>{p.name}</h3><p>{p.text}</p><Money l={l} eur={p.from[0]} ar={p.from[1]} pre={p.kind === 'formation' || p.kind === 'template' ? t.common.from : ''} /></div>
+      <div className="vb-x"><span className="vb-k">{p.kicker}</span><h3>{p.name}</h3><p>{p.text}</p><Money l={l} eur={p.from[0]} ar={p.from[1]} was={p.was} pre={p.kind === 'formation' || p.kind === 'template' ? t.common.from : ''} /></div>
     </MagicCard>
   );
 }
@@ -51,7 +51,7 @@ export default function Home({ l }) {
     { key: 'found', img: '/assets/jk-desktop.webp', url: 'jk-glow.com', price: [eurFromAr(firstPack('site-web')), firstPack('site-web')], to: '/services/site-web/' },
     { key: 'chosen', img: '/assets/wf-clients-google-maps.webp', url: 'n8n · clients Google Maps', price: [maps.price[0], arFromEur(maps.price[0])], to: '/boutique/clients-google-maps/' },
     { key: 'time', img: '/assets/ades-workbench.webp', url: 'ades · workspace', price: [eurFromAr(firstPack('automatisation-ia')), firstPack('automatisation-ia')], to: '/services/automatisation-ia/' },
-    { key: 'start', img: '/assets/soutenance-jury.webp', url: 'dylanrakotonarivo.com', price: [eurFromAr(firstPack('accompagnement')), firstPack('accompagnement')], to: '/services/accompagnement/' },
+    { key: 'start', img: '/assets/dylan-at-work.webp', url: 'dylanrakotonarivo.com', price: [eurFromAr(firstPack('accompagnement')), firstPack('accompagnement')], to: '/services/accompagnement/' },
   ].map(d => {
     const D = V.doors[d.key];
     return { ...d, tag: D.tag, q: D.q, a: D.a, gets: D.gets, price: <Money l={l} eur={d.price[0]} ar={d.price[1]} pre={V.from} />, more: <ArrowLink href={href(l, d.to)}>{D.more}</ArrowLink> };
@@ -111,8 +111,8 @@ export default function Home({ l }) {
         <div className="vb-g">
           <MagicCard href={href(l, `/boutique/${g0.slug}/`)} className="vb-t vb-hero">
             <span className="vb-new">{V.launch}</span>
-            <div className="vb-v cvr" style={{ '--g': g0.glow }}><img src={g0.cover} width="600" height="849" alt="" loading="lazy" /><img src={g0.previews[0]} width="600" height="849" alt="" loading="lazy" /></div>
-            <div className="vb-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h3>{G0.name}</h3><p>{G0.description}</p><div className="vb-f"><Money l={l} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{V.banner.cta}</span></div></div>
+            <div className="vb-v cvr" style={{ '--g': g0.glow }}><img src={g0.cover} width="600" height="849" alt="" loading="lazy" /><img src={g0.intro} width="600" height="849" alt="" loading="lazy" /></div>
+            <div className="vb-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h3>{G0.name}</h3><p>{G0.description}</p><div className="vb-f"><Money l={l} was={g0.was} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{V.banner.cta}</span></div></div>
           </MagicCard>
           <ShopTile l={l} t={t} p={pick('clients-google-maps')} className="vb-w" />
           <ShopTile l={l} t={t} p={pick('video-marketing-claude')} />

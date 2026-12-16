@@ -64,7 +64,7 @@ export default {
     '/questions/': ['FAQ: prices, timelines and payment', 'Answers about prices, timelines, code ownership, Mobile Money payment and delivery of shop products.'],
   },
   v5: {
-    banner: { tag: 'New', text: 'Guide: a free domain name and a professional e-mail address, in one afternoon.', cta: 'See the guide' },
+    banner: { tag: 'Launch offer', text: 'Guide: a free domain name and a professional e-mail address, in one afternoon.', cta: 'See the guide' },
     h1: 'Get found.<br>Get chosen.<br><span class="t">Get time back.</span>',
     sub: 'Software engineer, trainer and speaker. I build what you need, explain it without jargon, and everything stays yours. In English or French, wherever you are.',
     photoAlt: 'Dylan Rakotonarivo presenting, in a white shirt', roles: ['Software engineer', 'Trainer', 'Speaker'],
@@ -80,7 +80,7 @@ export default {
     },
     from: 'From', more: 'See the service',
     worksLabel: 'Work', worksTitle: 'Real projects, live.', worksSub: 'Tap a card for the summary, then read the full case study.', open: 'Open', read: 'Read the case study', visit: 'Visit the site', close: 'Close', need: 'The need', answer: 'The answer',
-    shopLabel: 'Shop', shopTitle: 'Start on your own, today.', shopSub: 'Tested guides and workflows, delivered by e-mail, to move forward without waiting for a custom project.', shopAll: 'The whole shop', launch: 'New',
+    shopLabel: 'Shop', shopTitle: 'Start on your own, today.', shopSub: 'Tested guides and workflows, delivered by e-mail, to move forward without waiting for a custom project.', shopAll: 'The whole shop', launch: 'Launch offer',
     payTitle: 'No card needed', payText: 'MVola and Orange Money in Madagascar, Taptap Send or bank transfer from abroad.',
     howLabel: 'How it works', howTitle: 'Two ways to work together, no surprises.',
     meLabel: 'Who is Dylan?', meTitle: 'Code, a stage, and the urge to pass it on.',
@@ -161,7 +161,7 @@ export default {
         pains: [['A Facebook page as your only storefront', 'Your customers find neither your prices nor your hours.'], ['A website, but no messages', 'Visitors leave without knowing what to do.'], ['The same question ten times a day', 'The answers exist, but nowhere online.']],
         gets: [['A structure that guides', 'Pages start from your customers’ questions and lead to contact.'], ['A design that fits you', 'Your colours, your photos, comfortable reading on mobile.'], ['A solid base', 'Speed, basic SEO, form connected to your inbox.'], ['Control over content', 'You edit text and images without me.']],
         packs: [['Essential', 'Up to 5 pages', ['Contact and WhatsApp connected', 'Mobile-friendly', 'Basic SEO']], ['Complete', 'Up to 12 pages', ['Everything in Essential', 'Copywriting included', 'News or blog']], ['Custom', 'Beyond', ['Everything in Complete', 'Catalogue or professional area', 'Two languages']]],
-        faq: [['Do I need to provide the text?', 'Your notes are enough. In the Complete package, copywriting is included.'], ['Is the domain name included?', 'No, it is priced separately. The [€9 guide](/boutique/nom-de-domaine-gratuit/) explains how to get one for free.'], ['Do you build B2B sites?', 'Yes. The JK Glow site has a catalogue and an area reserved for professionals.']],
+        faq: [['Do I need to provide the text?', 'Your notes are enough. In the Complete package, copywriting is included.'], ['Is the domain name included?', 'No, it is priced separately. The [€8 guide](/boutique/nom-de-domaine-gratuit/) explains how to get one for free.'], ['Do you build B2B sites?', 'Yes. The JK Glow site has a catalogue and an area reserved for professionals.']],
       },
       'application-metier': {
         name: 'Business apps', promise: 'Move off Excel files.', lead: 'Your sales, stock or files in one place, with access per person.', desc: 'Custom business application in Madagascar: single tracking, role-based access, dashboards, your files imported. From 990 000 Ar.',
@@ -187,7 +187,7 @@ export default {
     },
   },
   shop: {
-    title: 'Training, guides and automations.', desc: 'Training, PDF guides and ready-to-use n8n automations, from €9. Pay with MVola, Orange Money or from abroad, receive by e-mail.',
+    title: 'Training, guides and automations.', desc: 'Training, PDF guides and ready-to-use n8n automations, from €8. Pay with MVola, Orange Money or from abroad, receive by e-mail.',
     label: 'Shop', sub: 'Everything you can buy without a quote: training for your team, step-by-step guides and tested n8n automations.',
     filters: ['All', 'Training', 'Guides', 'Automations'], formationsLabel: 'Training', guidesLabel: 'Guides', templatesLabel: 'Automations',
     formationsTitle: 'Training', formationsSub: 'Online or in person. Each course comes in three packages, from the PDF course to one-to-one coaching.',

@@ -14,38 +14,38 @@ export default [
    "OpenAI",
    "SMTP"
   ],
-  "needs": "Une clé Google Places API : Google offre un quota mensuel gratuit, puis facture à l’usage.",
+  "needs": "Une clé Google Places API : Google offre un quota mensuel gratuit, puis facture à l’usage.",
   "flow": [
-   "Formulaire : activité ciblée, ville, votre offre",
+   "Formulaire : activité ciblée, ville, votre offre",
    "Recherche sur Google Maps par l’API officielle (jusqu’à 60 résultats)",
    "Filtre des établissements ouverts",
    "Écart des entreprises déjà dans votre fichier",
-   "Lecture du site : e-mail public et extrait",
+   "Lecture du site : e-mail public et extrait",
    "Score, raison et accroche par l’IA",
    "Ajout à la feuille Prospects",
    "Récapitulatif par e-mail des cinq meilleurs"
   ],
   "extras": [],
-  "who": "Prestataires B2B : agences, freelances, consultants et fournisseurs qui démarchent des entreprises locales.",
+  "who": "Prestataires B2B : agences, freelances, consultants et fournisseurs qui démarchent des entreprises locales.",
   "faq": [
    [
-    "Est-ce du scraping ?",
+    "Est-ce du scraping ?",
     "Non. Le flux utilise l’API officielle Google Places, avec votre propre clé."
    ],
    [
-    "Combien coûte l’usage ?",
+    "Combien coûte l’usage ?",
     "Google offre un quota mensuel gratuit, puis facture à l’usage. L’IA coûte quelques centimes par recherche avec gpt-4o-mini."
    ],
    [
-    "Les messages partent-ils tout seuls ?",
-    "Non. Le flux prépare une accroche ; vous relisez et contactez vous-même."
+    "Les messages partent-ils tout seuls ?",
+    "Non. Le flux prépare une accroche ; vous relisez et contactez vous-même."
    ],
    [
-    "Puis-je cibler plusieurs villes ?",
+    "Puis-je cibler plusieurs villes ?",
     "Oui, une recherche par ville. Les entreprises déjà trouvées sont écartées."
    ],
    [
-    "Et les données personnelles ?",
+    "Et les données personnelles ?",
     "Le flux ne garde que des informations publiques d’entreprises. Respectez les règles de prospection de votre pays et proposez toujours de ne plus être contacté."
    ]
   ]
@@ -56,7 +56,7 @@ export default [
   "short": "Relance des factures impayées",
   "problem": "Vous relancez vos clients à la main, et certaines factures dorment.",
   "result": "Chaque facture en retard déclenche une relance polie, puis une alerte pour vous.",
-  "detail": "Chaque matin à 9 h, le flux lit votre feuille Factures et envoie le message adapté au retard : un rappel poli à J+3, puis des relances plus fermes à J+10 et J+20. Les textes sont modifiables.",
+  "detail": "Chaque matin à 9 h, le flux lit votre feuille Factures et envoie le message adapté au retard : un rappel poli à J+3, puis des relances plus fermes à J+10 et J+20. Les textes sont modifiables.",
   "tools": [
    "n8n",
    "Google Sheets",
@@ -75,23 +75,23 @@ export default [
   "who": "Indépendants et PME qui facturent à crédit.",
   "faq": [
    [
-    "Comment arrêter les relances ?",
-    "Passez le statut à « Payé » dans la feuille : le flux ignore alors la facture."
+    "Comment arrêter les relances ?",
+    "Passez le statut à « Payé » dans la feuille : le flux ignore alors la facture."
    ],
    [
-    "Combien de niveaux de relance y a-t-il ?",
+    "Combien de niveaux de relance y a-t-il ?",
     "Trois, à J+3, J+10 et J+20, avec des textes que vous modifiez."
    ],
    [
-    "Le flux lit-il mon compte bancaire ?",
+    "Le flux lit-il mon compte bancaire ?",
     "Non. Vous saisissez le statut « Payé » à la main dans la feuille."
    ],
    [
-    "Une facture peut-elle être relancée deux fois au même niveau ?",
+    "Une facture peut-elle être relancée deux fois au même niveau ?",
     "Non, chaque niveau n’est envoyé qu’une fois par facture."
    ],
    [
-    "Faut-il un compte Gmail ?",
+    "Faut-il un compte Gmail ?",
     "Non, un compte SMTP suffit."
    ]
   ]
@@ -123,24 +123,24 @@ export default [
   "who": "Sites vitrines et prestataires qui reçoivent des demandes par formulaire.",
   "faq": [
    [
-    "Quel formulaire est compatible ?",
+    "Quel formulaire est compatible ?",
     "Tout formulaire capable d’envoyer un POST JSON à l’adresse du flux."
    ],
    [
-    "Y a-t-il un anti-spam ?",
+    "Y a-t-il un anti-spam ?",
     "Non. Il est à prévoir côté site, avant l’envoi au flux."
    ],
    [
-    "Comment les doublons sont-ils détectés ?",
+    "Comment les doublons sont-ils détectés ?",
     "Sur l’adresse e-mail."
    ],
    [
-    "Puis-je ajouter des champs ?",
+    "Puis-je ajouter des champs ?",
     "Oui, dans les nœuds de nettoyage et d’ajout au CRM."
    ],
    [
-    "Faut-il Telegram ?",
-    "Non, il est facultatif : l’alerte par e-mail suffit."
+    "Faut-il Telegram ?",
+    "Non, il est facultatif : l’alerte par e-mail suffit."
    ]
   ]
  },
@@ -170,23 +170,23 @@ export default [
   "who": "Consultants, coachs, cabinets et salons sur rendez-vous.",
   "faq": [
    [
-    "Le client doit-il être invité à l’événement ?",
+    "Le client doit-il être invité à l’événement ?",
     "Oui, comme participant de l’événement Google Agenda."
    ],
    [
-    "Peut-on envoyer des SMS ?",
-    "Oui : remplacez le nœud Telegram par celui de votre fournisseur de SMS."
+    "Peut-on envoyer des SMS ?",
+    "Oui : remplacez le nœud Telegram par celui de votre fournisseur de SMS."
    ],
    [
-    "Le flux détecte-t-il les absences ?",
+    "Le flux détecte-t-il les absences ?",
     "Non. Le suivi part après tout rendez-vous passé."
    ],
    [
-    "À quelle fréquence le flux tourne-t-il ?",
-    "Toutes les 30 minutes ; vous pouvez la modifier."
+    "À quelle fréquence le flux tourne-t-il ?",
+    "Toutes les 30 minutes ; vous pouvez la modifier."
    ],
    [
-    "Quel agenda est pris en charge ?",
+    "Quel agenda est pris en charge ?",
     "Google Agenda."
    ]
   ]
@@ -208,7 +208,7 @@ export default [
   "flow": [
    "Remplissage du formulaire par le client ou par vous",
    "Création du dossier client dans Drive",
-   "Création de trois sous-dossiers : contrat, livrables, factures",
+   "Création de trois sous-dossiers : contrat, livrables, factures",
    "Copie du modèle de contrat au nom du client",
    "Ajout d’une ligne au CRM Sheets",
    "E-mail de bienvenue avec checklist",
@@ -220,23 +220,23 @@ export default [
   "who": "Freelances, agences et formateurs qui accueillent plusieurs clients par mois.",
   "faq": [
    [
-    "Faut-il un compte Google payant ?",
+    "Faut-il un compte Google payant ?",
     "Non, un compte Google gratuit suffit."
    ],
    [
-    "Puis-je changer les sous-dossiers ?",
+    "Puis-je changer les sous-dossiers ?",
     "Oui, en dupliquant ou en renommant les nœuds de sous-dossier."
    ],
    [
-    "Le contrat est-il signé automatiquement ?",
+    "Le contrat est-il signé automatiquement ?",
     "Non. Le flux crée une copie personnalisée que vous envoyez à la signature."
    ],
    [
-    "Où le flux est-il hébergé ?",
+    "Où le flux est-il hébergé ?",
     "Sur votre propre n8n. Aucune donnée ne passe par mes serveurs."
    ],
    [
-    "Puis-je recevoir l’avis par e-mail plutôt que sur Telegram ?",
+    "Puis-je recevoir l’avis par e-mail plutôt que sur Telegram ?",
     "Oui, remplacez le nœud Telegram par un nœud E-mail."
    ]
   ]
@@ -254,9 +254,9 @@ export default [
    "Gmail",
    "Google Sheets"
   ],
-  "needs": "Gotenberg tourne sur Docker ; le guide en explique l’installation.",
+  "needs": "Gotenberg tourne sur Docker ; le guide en explique l’installation.",
   "flow": [
-   "Remplissage du formulaire : client, lignes, TVA",
+   "Remplissage du formulaire : client, lignes, TVA",
    "Découpe des lignes",
    "Calcul du total HT et TTC",
    "Génération du devis en HTML",
@@ -270,23 +270,23 @@ export default [
   "who": "Freelances, artisans et petites agences qui émettent des devis fréquents.",
   "faq": [
    [
-    "Pourquoi Gotenberg ?",
+    "Pourquoi Gotenberg ?",
     "C’est un convertisseur libre de HTML vers PDF, simple à héberger, qui évite un nœud communautaire."
    ],
    [
-    "Puis-je personnaliser la mise en page ?",
+    "Puis-je personnaliser la mise en page ?",
     "Oui, le devis est un modèle HTML que vous modifiez."
    ],
    [
-    "Le devis est-il conforme légalement ?",
+    "Le devis est-il conforme légalement ?",
     "Ajoutez vos mentions obligatoires au modèle et faites-les valider."
    ],
    [
-    "Combien de lignes un devis peut-il contenir ?",
+    "Combien de lignes un devis peut-il contenir ?",
     "Il n’y a pas de limite pratique."
    ],
    [
-    "Le flux fonctionne-t-il sans Gmail ?",
+    "Le flux fonctionne-t-il sans Gmail ?",
     "Oui, remplacez le nœud Gmail par un nœud SMTP."
    ]
   ]
@@ -306,14 +306,14 @@ export default [
    "LinkedIn",
    "Facebook"
   ],
-  "needs": "L’IA est facturée à l’usage par son fournisseur ; n8n auto-hébergé est gratuit.",
+  "needs": "L’IA est facturée à l’usage par son fournisseur ; n8n auto-hébergé est gratuit.",
   "flow": [
    "Déclencheur quotidien",
    "Lecture de la prochaine ligne « à publier »",
    "Rédaction des variantes LinkedIn et Facebook par l’IA",
    "Envoi sur Telegram avec Approuver ou Refuser",
-   "Si approuvé : publication sur LinkedIn puis Facebook",
-   "Statut mis à jour : publié ou refusé"
+   "Si approuvé : publication sur LinkedIn puis Facebook",
+   "Statut mis à jour : publié ou refusé"
   ],
   "extras": [
    "la structure de la feuille éditoriale"
@@ -321,23 +321,23 @@ export default [
   "who": "Indépendants et petites entreprises qui veulent une présence régulière sans y passer des heures.",
   "faq": [
    [
-    "Le flux peut-il publier sans mon accord ?",
+    "Le flux peut-il publier sans mon accord ?",
     "Non, l’approbation sur Telegram est obligatoire."
    ],
    [
-    "Quelle IA utiliser ?",
-    "OpenAI par défaut ; Anthropic en changeant le nœud."
+    "Quelle IA utiliser ?",
+    "OpenAI par défaut ; Anthropic en changeant le nœud."
    ],
    [
-    "Puis-je ajouter Instagram ?",
+    "Puis-je ajouter Instagram ?",
     "C’est possible avec la Graph API, mais ce n’est pas fourni."
    ],
    [
-    "Que se passe-t-il si je refuse une publication ?",
+    "Que se passe-t-il si je refuse une publication ?",
     "La ligne passe à « refuse » dans la feuille."
    ],
    [
-    "Faut-il un abonnement payant ?",
+    "Faut-il un abonnement payant ?",
     "Pas pour n8n auto-hébergé. L’IA est facturée à l’usage."
    ]
   ]
@@ -370,34 +370,34 @@ export default [
   "who": "Petites équipes et indépendants qui reçoivent beaucoup de questions récurrentes.",
   "faq": [
    [
-    "Le flux envoie-t-il les réponses ?",
-    "Jamais : il crée uniquement des brouillons."
+    "Le flux envoie-t-il les réponses ?",
+    "Jamais : il crée uniquement des brouillons."
    ],
    [
-    "Où met-on la FAQ ?",
+    "Où met-on la FAQ ?",
     "Dans une feuille Google Sheets."
    ],
    [
-    "Quelles catégories sont utilisées ?",
-    "Question, réclamation, commercial et autre ; vous pouvez les modifier."
+    "Quelles catégories sont utilisées ?",
+    "Question, réclamation, commercial et autre ; vous pouvez les modifier."
    ],
    [
-    "Puis-je utiliser Anthropic ?",
+    "Puis-je utiliser Anthropic ?",
     "Oui, en changeant le nœud IA."
    ],
    [
-    "Mes e-mails sont-ils stockés ?",
+    "Mes e-mails sont-ils stockés ?",
     "Le flux ne les stocke pas, mais leur contenu est envoyé au fournisseur d’IA."
    ]
   ]
  },
  {
   "slug": "avis-google",
-  "name": "Avis Google : collecte et réponses préparées par IA",
+  "name": "Avis Google : collecte et réponses préparées par IA",
   "short": "Collecte et réponses aux avis Google",
   "problem": "Peu d’avis, et les réponses aux avis restent en attente.",
   "result": "Vos clients reçoivent une demande d’avis, les réponses sont préparées pour vous.",
-  "detail": "Deux jours après chaque vente marquée « terminé », le client reçoit une demande d’avis par e-mail, avec un texte prêt pour un SMS. Chaque lundi, le flux lit vos avis Google et propose une réponse à ceux qui n’en ont pas ; vous validez dans Sheets.",
+  "detail": "Deux jours après chaque vente marquée « terminé », le client reçoit une demande d’avis par e-mail, avec un texte prêt pour un SMS. Chaque lundi, le flux lit vos avis Google et propose une réponse à ceux qui n’en ont pas ; vous validez dans Sheets.",
   "tools": [
    "n8n",
    "Google Sheets",
@@ -411,7 +411,7 @@ export default [
    "Attente de deux jours",
    "E-mail de demande d’avis, texte SMS inclus",
    "Marquage dans Sheets",
-   "Chaque lundi : lecture des avis via l’API",
+   "Chaque lundi : lecture des avis via l’API",
    "Proposition de réponse par l’IA aux avis sans réponse",
    "Validation par vous dans Sheets"
   ],
@@ -421,23 +421,23 @@ export default [
   "who": "Commerces, cabinets et prestataires de services dont la réputation locale compte.",
   "faq": [
    [
-    "L’accès à l’API est-il immédiat ?",
+    "L’accès à l’API est-il immédiat ?",
     "Non, Google doit approuver votre demande d’accès."
    ],
    [
-    "Les réponses sont-elles publiées seules ?",
+    "Les réponses sont-elles publiées seules ?",
     "Non, vous les validez dans Sheets."
    ],
    [
-    "Puis-je envoyer les demandes par SMS ?",
-    "Le texte est prêt ; il faut brancher un fournisseur de SMS."
+    "Puis-je envoyer les demandes par SMS ?",
+    "Le texte est prêt ; il faut brancher un fournisseur de SMS."
    ],
    [
-    "Est-il autorisé de demander des avis ?",
+    "Est-il autorisé de demander des avis ?",
     "Oui, sans récompense et sans trier les clients satisfaits."
    ],
    [
-    "Que faire d’un avis négatif ?",
+    "Que faire d’un avis négatif ?",
     "L’IA propose de poursuivre en privé. Relisez toujours avant de publier."
    ]
   ]

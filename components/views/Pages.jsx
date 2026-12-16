@@ -9,7 +9,7 @@ import Faq from '@/components/ui/Faq';
 import { Carousel, CopyButton } from '@/components/ui/interactive';
 import { TimelineRows } from './Services';
 import { SITE, CONTACT, catalogItems } from '@/content/data.mjs';
-import { ar, eur, href, load, whatsapp } from '@/lib/i18n';
+import { ar, eur, href, labelled, load, whatsapp } from '@/lib/i18n';
 import { breadcrumbs, metadata, person } from '@/lib/seo';
 
 const crumbs = (l, t, label) => [[t.common.home, href(l, '/')], [label]];
@@ -130,7 +130,7 @@ export function Payment({ l }) {
             <PayRow title={Y.rows.bank} text={Y.rows.bankText} />
           </div>
         </div>
-        <p className="note">{`${K.safety} ${K.nameLabel} : ${K.payee}.`}</p>
+        <p className="note">{`${K.safety} ${labelled(l, K.nameLabel, K.payee)}.`}</p>
       </div></section>
       <Faq l={l} label={t.common.faqLabel} title={Y.label} items={Y.faq} />
       <EndCta l={l} title={sh.title} text={sh.sub} actions={<Button href={href(l, '/boutique/')}>{sh.label}</Button>} big="MVola" />

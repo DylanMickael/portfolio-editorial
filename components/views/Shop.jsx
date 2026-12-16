@@ -1,7 +1,7 @@
 // Shop hub and product pages (Gumroad-style: what you get on the left, a sticky buy box on the right).
 import Shell from '@/components/shell/Shell';
 import BuyBox from '@/components/shop/BuyBox';
-import { ArrowLink, Card, CheckList, Cover, Crumbs, Deco, EndCta, Button, Inside, Label, LocList, Money, PageHead, Prose, Tags, Title } from '@/components/ui/blocks';
+import { ArrowLink, Card, CheckList, Cover, Crumbs, Deco, EndCta, Button, Inside, Label, LocList, Money, Was, PageHead, Prose, Tags, Title } from '@/components/ui/blocks';
 import { Icon } from '@/components/ui/icons';
 import Faq from '@/components/ui/Faq';
 import { MagicCard, Shelf, ShelfFilter, Shelves } from '@/components/ui/interactive';
@@ -13,7 +13,7 @@ import { breadcrumbs, metadata, pageUrl, person } from '@/lib/seo';
 const SHELVES = ['', 'formations', 'guides', 'automatisations'];
 
 function ProductCard({ l, t, p }) {
-  return <Card href={href(l, `/boutique/${p.slug}/`)} cover={{ kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }} title={p.name} text={p.text} price={<>{t.common.from.toLowerCase()} {eur(l, p.from[0])}<small>{ar(p.from[1])}</small></>} />;
+  return <Card href={href(l, `/boutique/${p.slug}/`)} cover={{ kicker: p.kicker, title: p.name, glow: p.glow, img: p.img, shot: p.shot }} title={p.name} text={p.text} price={<>{p.was ? <><Was>{eur(l, p.was)}</Was> </> : `${t.common.from.toLowerCase()} `}{eur(l, p.from[0])}<small>{ar(p.from[1])}</small></>} />;
 }
 
 export const shopMeta = l => { const { t } = load(l); return metadata(l, '/boutique/', { title: t.shop.title, description: t.shop.desc }); };
@@ -35,8 +35,8 @@ export function ShopHub({ l }) {
         <section className="sec t0 lx-s"><div className="w">
           <MagicCard href={href(l, `/boutique/${g0.slug}/`)} className="lx">
             <span className="vb-new">{V.launch}</span>
-            <div className="vb-v cvr lx-v" style={{ '--g': g0.glow }}>{[g0.previews[1], g0.cover, g0.previews[0]].map(src => <img key={src} src={src} width="600" height="849" alt="" loading="lazy" />)}</div>
-            <div className="lx-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h2>{G0.name}</h2><p>{G0.description}</p><div className="vb-f"><Money l={l} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{V.banner.cta}<Icon id="ar" /></span></div></div>
+            <div className="vb-v cvr lx-v" style={{ '--g': g0.glow }}>{[g0.cover, g0.intro].map(src => <img key={src} src={src} width="600" height="849" alt="" loading="lazy" />)}</div>
+            <div className="lx-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h2>{G0.name}</h2><p>{G0.description}</p><div className="vb-f"><Money l={l} was={g0.was} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{V.banner.cta}<Icon id="ar" /></span></div></div>
           </MagicCard>
         </div></section>
         {shelf('formations', sh.formationsLabel, sh.formationsSub, 'formation')}
@@ -82,10 +82,10 @@ function ProductPage({ l, t, path, shelf, shelfLabel, jsonld, buy, children, aft
   );
 }
 
-const option = (l, o) => ({ ...o, eurText: eur(l, o.eur), arText: ar(o.ar) });
+const option = (l, o) => ({ ...o, eurText: eur(l, o.eur), arText: ar(o.ar), wasText: o.was ? eur(l, o.was) : '' });
 const productLd = (l, name, description, path, offers) => ({ '@type': 'Product', name, description, image: `${SITE}assets/og-${path.split('/')[2]}.jpg`, url: pageUrl(l, path), brand: { '@id': SITE + '#dylan' }, offers: offers.map(o => ({ '@type': 'Offer', name: o.name, price: o.eur, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' })) });
 
-const guideOptions = (t, g) => [{ id: `guide:${g.slug}:0`, name: t.shop.guideKind, text: fill(t.shop.pagesLabel, { n: g.pages }), eur: g.price, ar: arFromEur(g.price), cta: t.shop.buyCta }];
+const guideOptions = (t, g) => [{ id: `guide:${g.slug}:0`, name: t.shop.guideKind, text: fill(t.shop.pagesLabel, { n: g.pages }), eur: g.price, was: g.was, ar: arFromEur(g.price), cta: t.shop.buyCta }];
 
 function GuidePage({ l, slug }) {
   const { t, cat } = load(l);
@@ -97,7 +97,7 @@ function GuidePage({ l, slug }) {
       after={<><Faq l={l} label={t.common.faqLabel} title={G.short} items={G.faq.concat(sh.faq.slice(0, 2))} /><Related l={l} t={t} cat={cat} slug={slug} /></>}>
       <Cover kicker={`${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`} title={G.name} glow={g.glow} img={g.cover} />
       <ProductTitle>{G.name}</ProductTitle><p className="sub mt-[22px]">{G.description}</p>
-      <div className="pv">{g.previews.map((src, k) => <img key={src} src={src} width="800" height="1132" alt={`${G.name}, page ${k + 2}`} loading="lazy" />)}</div>
+      <div className="pv">{[g.cover, g.intro].map((src, k) => <img key={src} src={src} width="800" height="1132" alt={`${G.name}, page ${k + 1}`} loading="lazy" />)}</div>
       <Prose className="mt-12"><h2>{sh.resultLabel}</h2><p>{G.result}</p><h2>{sh.partsLabel}</h2></Prose>
       <Inside items={G.parts} />
       <Prose><h2>{t.common.who}</h2><p>{G.who}</p></Prose>

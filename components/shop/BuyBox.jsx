@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CheckList } from '@/components/ui/blocks';
 import { Rich } from '@/components/ui/text';
 
-const Price = ({ o }) => <>{o.eurText}<small>{o.arText}</small></>;
+const Price = ({ o }) => <>{o.wasText && <s className="was">{o.wasText}</s>}{o.eurText}<small>{o.arText}</small></>;
 
 export default function BuyBox({ l, label, action, options, lines, fine }) {
   const [chosen, setChosen] = useState(0);

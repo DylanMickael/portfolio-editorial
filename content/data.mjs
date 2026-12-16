@@ -36,10 +36,10 @@ export const FORMATIONS = [
   { slug: 'pitch-presentation', hours: 6, glow: '#ffcf87' },
 ];
 
-// Shop: guides and automation templates, euros. Templates: [DIY, turnkey].
+// Shop: guides and automation templates, euros. `was`: crossed-out price of a promotion. Guides show their cover and introduction page only: the content is sold. Templates: [DIY, turnkey].
 export const GUIDES = [
-  { slug: 'nom-de-domaine-gratuit', price: 9, pages: 15, glow: '#8cbcff', cover: '/assets/cover-nom-de-domaine-gratuit.webp', previews: ['/assets/page-nom-de-domaine-gratuit-02.webp', '/assets/page-nom-de-domaine-gratuit-03.webp'] },
-  { slug: 'video-marketing-claude', price: 19, pages: 28, glow: '#ffb48c', cover: '/assets/cover-video-marketing-claude.webp', previews: ['/assets/page-video-marketing-claude-02.webp', '/assets/page-video-marketing-claude-03.webp'] },
+  { slug: 'nom-de-domaine-gratuit', price: 8, was: 12, pages: 15, glow: '#8cbcff', cover: '/assets/cover-nom-de-domaine-gratuit.webp', intro: '/assets/page-nom-de-domaine-gratuit-02.webp' },
+  { slug: 'video-marketing-claude', price: 19, pages: 28, glow: '#ffb48c', cover: '/assets/cover-video-marketing-claude.webp', intro: '/assets/page-video-marketing-claude-02.webp' },
 ];
 export const TEMPLATES = [
   { slug: 'clients-google-maps', price: [49, 349], cat: 'sales', glow: '#8cbcff', shot: '/assets/wf-clients-google-maps.webp' },

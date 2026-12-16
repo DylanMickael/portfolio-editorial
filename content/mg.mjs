@@ -64,7 +64,7 @@ export default {
     '/questions/': ['Fanontaniana matetika: vidiny, faharetany, fandoavana', 'Valiny momba ny vidiny, ny faharetany, ny fananana ny kaody, ny fandoavana amin’ny Mobile Money ary ny fanaterana ny vokatra.'],
   },
   v5: {
-    banner: { tag: 'Lancement', text: 'Guide : un nom de domaine gratuit et une adresse e-mail pro, en un après-midi.', cta: 'Voir le guide' },
+    banner: { tag: 'Promotion de lancement', text: 'Guide : un nom de domaine gratuit et une adresse e-mail pro, en un après-midi.', cta: 'Voir le guide' },
     h1: 'Soyez trouvé.<br>Soyez choisi.<br><span class="t">Gagnez du temps.</span>',
     sub: 'Ingénieur logiciel, formateur et orateur. Je construis ce qu’il vous faut, je l’explique sans jargon, et tout reste à vous. En français ou en anglais, où que vous soyez.',
     photoAlt: 'Dylan Rakotonarivo en pleine présentation, chemise blanche', roles: ['Ingénieur logiciel', 'Formateur', 'Orateur'],
@@ -80,7 +80,7 @@ export default {
     },
     from: 'À partir de', more: 'Voir le service',
     worksLabel: 'Réalisations', worksTitle: 'Des projets réels, en ligne.', worksSub: 'Touchez une carte pour le résumé, puis lisez l’étude complète.', open: 'Ouvrir', read: 'Lire l’étude', visit: 'Voir le site', close: 'Fermer', need: 'Le besoin', answer: 'La réponse',
-    shopLabel: 'Boutique', shopTitle: 'Commencer seul, dès aujourd’hui.', shopSub: 'Des guides et des workflows testés, livrés par e-mail, pour avancer sans attendre un projet sur mesure.', shopAll: 'Toute la boutique', launch: 'Lancement',
+    shopLabel: 'Boutique', shopTitle: 'Commencer seul, dès aujourd’hui.', shopSub: 'Des guides et des workflows testés, livrés par e-mail, pour avancer sans attendre un projet sur mesure.', shopAll: 'Toute la boutique', launch: 'Promotion de lancement',
     payTitle: 'Sans carte bancaire', payText: 'MVola et Orange Money à Madagascar, Taptap Send ou virement depuis l’étranger.',
     howLabel: 'Comment ça se passe', howTitle: 'Deux façons de travailler, aucune surprise.',
     meLabel: 'Qui est Dylan ?', meTitle: 'Du code, une scène, et l’envie de transmettre.',
@@ -161,7 +161,7 @@ export default {
         pains: [['Pejy Facebook ihany no fampisehoana', 'Tsy hitan’ny mpanjifanao na ny vidiny na ny ora fisokafana.'], ['Misy site, nefa tsy misy hafatra', 'Miala tsy mahalala izay hatao ny mpitsidika.'], ['Fanontaniana mitovy im-polo isan’andro', 'Efa misy ny valiny, fa tsy hita na aiza na aiza amin’ny Internet.']],
         gets: [['Rafitra mitarika', 'Miainga amin’ny fanontanian’ny mpanjifanao ny pejy ary mitondra any amin’ny fifandraisana.'], ['Endrika mifanaraka aminao', 'Ny lokonao, ny sarinao, famakiana mora amin’ny finday.'], ['Fototra mafy orina', 'Hafainganana, référencement fanombohana, formulaire mifandray amin’ny hafatrao.'], ['Ianao no mifehy ny votoatiny', 'Ovainao ny lahatsoratra sy ny sary tsy mila ahy.']],
         packs: [['Fototra', 'Hatramin’ny pejy 5', ['Fifandraisana sy WhatsApp mifandray', 'Mifanaraka amin’ny finday', 'Référencement fanombohana']], ['Feno', 'Hatramin’ny pejy 12', ['Ny ao amin’ny Fototra rehetra', 'Tafiditra ny fanoratana ny lahatsoratra', 'Vaovao na blaogy']], ['Natokana', 'Mihoatra izany', ['Ny ao amin’ny Feno rehetra', 'Katalaogy na toerana ho an’ny matihanina', 'Fiteny roa']]],
-        faq: [['Tsy maintsy manome ny lahatsoratra ve aho?', 'Ampy ny naotinao. Ao amin’ny fonosana Feno, tafiditra ny fanoratana.'], ['Tafiditra ve ny nom de domaine?', 'Tsia, isaina misaraka izy. Ny [torolalana 9 €](/boutique/nom-de-domaine-gratuit/) no manazava ny fomba hahazoana izany maimaimpoana.'], ['Manao site B2B ve ianao?', 'Eny. Manana katalaogy sy fidirana natokana ho an’ny matihanina ny site an’i JK Glow.']],
+        faq: [['Tsy maintsy manome ny lahatsoratra ve aho?', 'Ampy ny naotinao. Ao amin’ny fonosana Feno, tafiditra ny fanoratana.'], ['Tafiditra ve ny nom de domaine?', 'Tsia, isaina misaraka izy. Ny [torolalana 8 €](/boutique/nom-de-domaine-gratuit/) no manazava ny fomba hahazoana izany maimaimpoana.'], ['Manao site B2B ve ianao?', 'Eny. Manana katalaogy sy fidirana natokana ho an’ny matihanina ny site an’i JK Glow.']],
       },
       'application-metier': {
         name: 'Application ho an’ny orinasa', promise: 'Hiala amin’ny rakitra Excel.', lead: 'Ny varotrao, ny tahirinao na ny antontan-taratasinao ao amin’ny toerana iray, misy fidirana isan’olona.', desc: 'Application natokana ho an’ny orinasa eto Madagasikara: fanarahana tokana, fidirana araka ny andraikitra, tabilao fanaraha-maso, fakana ny rakitrao. Manomboka amin’ny 990 000 Ar.',
@@ -187,7 +187,7 @@ export default {
     },
   },
   shop: {
-    title: 'Fiofanana, torolalana ary automatisation.', desc: 'Fiofanana, torolalana PDF ary automatisation n8n vonona hampiasaina, manomboka amin’ny 9 €. Mandoa amin’ny MVola, Orange Money na avy any ivelany, mandray amin’ny e-mail.',
+    title: 'Fiofanana, torolalana ary automatisation.', desc: 'Fiofanana, torolalana PDF ary automatisation n8n vonona hampiasaina, manomboka amin’ny 8 €. Mandoa amin’ny MVola, Orange Money na avy any ivelany, mandray amin’ny e-mail.',
     label: 'Fivarotana', sub: 'Izay rehetra azo vidiana tsy mila devis: fiofanana ho an’ny ekipanao, torolalana dingana tsirairay ary automatisation n8n voasedra.',
     filters: ['Rehetra', 'Fiofanana', 'Torolalana', 'Automatisation'], formationsLabel: 'Fiofanana', guidesLabel: 'Torolalana', templatesLabel: 'Automatisation',
     formationsTitle: 'Fiofanana', formationsSub: 'Amin’ny visio na eto Antananarivo. Samy manana fonosana telo ny fiofanana tsirairay, manomboka amin’ny lesona PDF ka hatramin’ny fanaraha-maso manokana.',

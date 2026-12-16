@@ -456,6 +456,10 @@ footer.ft-w{background:var(--night);color:rgba(246,238,232,.55);padding:56px 0 4
 .has-ban .ban{display:flex}.has-ban main{padding-top:40px}.has-ban .mnav{top:108px}
 .ban-t{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:#fff;padding:4px 8px;border-radius:999px;flex:none}
 .ban-x{overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* dark theme: the banner takes the brand orange, with dark text (5.5:1) and a dark tag */
+:root[data-theme=dark] .ban{background:var(--teal);color:var(--bg)}:root[data-theme=dark] .ban-t{background:var(--bg);color:var(--teal-d)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ban{background:var(--teal);color:var(--bg)}:root:not([data-theme=light]) .ban-t{background:var(--bg);color:var(--teal-d)}}
+.was{font-weight:400;font-size:.62em;color:var(--ink-3);text-decoration-thickness:1.5px;margin-right:.35em;letter-spacing:0}
 .ban a{color:inherit;font-weight:600;display:inline-flex;align-items:center;gap:5px;flex:none;text-underline-offset:3px}.ban a svg{width:14px;height:14px}
 .ban button{position:absolute;right:6px;top:4px;width:32px;height:32px;display:grid;place-items:center;border:0;background:none;color:inherit;opacity:.65;cursor:pointer;border-radius:50%}.ban button:hover{opacity:1}.ban button svg{width:16px;height:16px}
 /* mobile menu: the contact button keeps button styles, the sheet covers the page */
@@ -638,10 +642,9 @@ body:has(.mnav.on) .ask,body:has(.mnav.open) .ask{opacity:0;pointer-events:none}
 .lx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:400px}
 .lx-v{aspect-ratio:auto!important;min-height:360px}
 .lx-v img{width:30%!important}
-.lx-v img:nth-child(1){transform:translateX(-62%) rotate(-9deg)!important}
-.lx-v img:nth-child(2){z-index:2;transform:translateY(-4%) rotate(-1deg)!important}
-.lx-v img:nth-child(3){transform:translateX(62%) rotate(8deg)!important}
-a.lx:hover .lx-v img:nth-child(1){transform:translateX(-74%) rotate(-12deg)!important}a.lx:hover .lx-v img:nth-child(3){transform:translateX(74%) rotate(11deg)!important}
+.lx-v img:nth-child(1){z-index:2;transform:translateX(-30%) rotate(-6deg)!important}
+.lx-v img:nth-child(2){transform:translateX(30%) rotate(5deg)!important}
+a.lx:hover .lx-v img:nth-child(1){transform:translateX(-40%) rotate(-9deg)!important}a.lx:hover .lx-v img:nth-child(2){transform:translateX(40%) rotate(8deg)!important}
 .lx-x{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .lx-x h2{font-size:clamp(32px,3.4vw,50px);line-height:1.02}
 .lx-x p{color:var(--ink-2);max-width:32em}

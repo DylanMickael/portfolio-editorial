@@ -31,7 +31,9 @@ export const Crumbs = ({ items, up = true }) => (
 );
 
 /** Price in euros, ariary underneath in small type. */
-export const Money = ({ l, eur: e, ar: a, pre }) => <span className="mo">{pre && <i>{pre}</i>}<b>{eur(l, e)}</b><small>{ar(a)}</small></span>;
+/** Crossed-out former price of a promotion. */
+export const Was = ({ children }) => <s className="was">{children}</s>;
+export const Money = ({ l, eur: e, ar: a, pre, was }) => <span className="mo">{pre && <i>{pre}</i>}<b>{was && <Was>{eur(l, was)}</Was>}{eur(l, e)}</b><small>{ar(a)}</small></span>;
 
 /** Header of inner pages: crumbs, eyebrow, title, intro and actions. */
 export function PageHead({ l, crumbs = [], label, title, sub, actions, aside }) {

@@ -8,7 +8,8 @@ for (const base of ['', 'catalogue.']) for (const l of ['en', 'mg']) test(`${bas
 });
 test('every euro price on the home page shows its ariary amount', async () => {
   for (const f of ['dist/index.html', 'dist/en/index.html']) {
-    const html = (await readFile(f, 'utf8')).replace(/<script[\s\S]*?<\/script>/g, '');
+    // a crossed-out former price (promotion) has no ariary amount of its own
+    const html = (await readFile(f, 'utf8')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<s class="was">[^<]*<\/s>/g, '');
     const blocks = html.match(/<span class="mo">[\s\S]*?<\/span>/g) || [];
     assert.ok(blocks.length >= 4, f);
     for (const b of blocks) assert.match(b, /<small>[\d\s\u00a0\u202f]+Ar<\/small>/, b);
