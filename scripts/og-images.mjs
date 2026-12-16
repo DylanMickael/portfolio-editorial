@@ -1,9 +1,9 @@
 // One 1200×630 share image per shop product, rendered with the site fonts. Run after a build: node scripts/og-images.mjs
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import fr from '../site/content/fr.mjs';
-import cat from '../site/content/catalogue.fr.mjs';
-import { GUIDES, FORMATIONS, TEMPLATES } from '../site/content/data.mjs';
+import fr from '../content/fr.mjs';
+import cat from '../content/catalogue.fr.mjs';
+import { GUIDES, FORMATIONS, TEMPLATES } from '../content/data.mjs';
 const root = new URL('../', import.meta.url).pathname;
 const data = (f, type) => `data:${type};base64,${readFileSync(root + f).toString('base64')}`;
 const sh = fr.shop, fo = fr.formations;

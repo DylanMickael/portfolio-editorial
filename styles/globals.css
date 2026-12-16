@@ -1,0 +1,29 @@
+/* Tailwind (theme + utilities, no preflight: site.css carries its own reset) over the Lemuria component styles.
+   Layer order: component styles < utilities, so a utility class wins like an inline style used to. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./site.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../components";
+@source "../app";
+
+/* Design tokens from site.css, exposed to Tailwind (they switch with the light and dark themes). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-teal: var(--teal);
+  --color-teal-d: var(--teal-d);
+  --color-mint: var(--mint);
+  --color-night: var(--night);
+  --font-display: var(--display);
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+}

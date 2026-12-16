@@ -9,7 +9,7 @@ Le build génère `dist/_headers` : HSTS, `nosniff`, Referrer-Policy et cache de
 reprennent `vercel.json`. Aucune nouvelle dépendance. Le dossier `docs/` reste une copie
 générée pour la compatibilité des tests ; sa présence ne nécessite pas de publier GitHub Pages.
 
-Contrôles : `npm run build` réussi et `npm test` : 66 tests réussis. Ces tests sont locaux
+Contrôles : `npm run build` (export statique Next.js) réussi et `npm test` : 52 tests réussis. Ces tests sont locaux
 et ne prouvent pas un déploiement Cloudflare. Le projet n'expose pas de script TypeScript
 de typecheck ; les sources du build sont en JavaScript.
 

@@ -2,30 +2,24 @@
 
 [Voir le portfolio](https://dylanrakotonarivo.com/) · [Version anglaise](https://dylanrakotonarivo.com/?lang=en)
 
-Site de 16 pages en français et anglais, modes clair et sombre : accueil, services et cinq pages de service (dont la formation), réalisations et quatre études, à propos, questions, contact. Assistant en messagerie, prix de départ affichés.
+Site Next.js (App Router, export statique) en français et en anglais, modes clair et sombre : accueil, services, boutique (formations, guides, automatisations), réalisations, à propos, questions, contact, commande et paiement. Assistant en messagerie.
 
 ## Développer le site
 
 ```sh
 npm ci
-npm run build
-python3 -m http.server --directory dist 4173
+npm run dev      # http://localhost:3000
+npm run build    # export statique dans dist/
+npm run start    # sert dist/ sur http://localhost:4173
 ```
 
-Ouvrir http://localhost:4173. Le build compile la base Markdown, génère le dictionnaire anglais et copie le site dans `dist/` et `docs/`. `docs/` reste utilisé par les tests ; sa présence n'implique pas une publication GitHub Pages.
-
-- `src/services.mjs` : contenu des services, des réalisations, de la méthode et des questions. `scripts/pages.mjs` : les pages. `src/layout.html` : en-tête, messagerie, pied de page. Ne pas modifier `dist/` ni `docs/`, ils sont générés.
-- `locale.js`, `locales/en.json` : langue, thème et traductions. `translations.js` est généré au build.
-- `src/seo.json` : titres et descriptions de chaque page. Défilement : `lenis` (MIT).
-- `features.js` : prix affichés et demande en trois étapes. `chat.js` : messagerie. `motion.js`, `points.js` : animations.
-- `public-config.js` : adresse publique de l’API, sans clé privée.
-- [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [recherche](research/PARCOURS.md) : direction, provenance et preuves.
-
-## Prix, offres et textes
-
-- `pricing.json` : seul fichier à modifier pour changer les prix et le taux EUR. `npm run build` met à jour la page, l'estimateur, les données structurées et la base de l'assistant.
-- `site.css` : styles. `motion.js` : animations GSAP (ScrollSmoother, ScrollTrigger, SplitText, DrawSVG). `points.js` : portrait WebGL du hero. `features.js` : formules, formulaire, chatbot.
-- `npm test` vérifie aussi que chaque texte français a sa traduction anglaise (`node scripts/i18n-check.mjs` liste les manques).
+- `app/(fr)/…` et `app/(en)/en/…` : routes, une par page et par langue (deux layouts racine, un par langue). `app/sitemap.js`, `app/robots.js` : SEO.
+- `components/views/` : les pages. `components/ui/` : blocs partagés (titres, cartes, prix, maquettes, FAQ, carrousel). `components/shell/` : en-tête, pied de page, assistant, animations (GSAP + Lenis). `components/forms/` : devis et commande. `components/shop/` : boîte d’achat.
+- `content/` : tous les textes (`fr.mjs`, `en.mjs`), le catalogue et les prix (`data.mjs`). Les pages ne contiennent aucun texte en dur.
+- `lib/` : liens et formats (`format.js`), métadonnées et JSON-LD (`seo.js`), envoi des demandes (`enquiry.js`).
+- Styles : Tailwind CSS v4 (`styles/globals.css`, jetons du design exposés à Tailwind) au-dessus des styles de composants Lemuria (`styles/site.css`).
+- `assets/` : images et polices ; le build copie dans `dist/` seulement celles que les pages utilisent. `public/` : favicon, logo, `_headers`, `_redirects`, manifeste.
+- [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md) : direction et provenance.
 
 ## Mise en ligne (dans cet ordre)
 

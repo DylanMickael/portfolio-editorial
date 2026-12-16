@@ -15,7 +15,7 @@ supabase/.branches/
 .vercel
 .wrangler/
 test-results/
-public/
+public/assets/
 .legacy/
 .next/
 next-env.d.ts
