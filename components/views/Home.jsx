@@ -10,10 +10,13 @@ import { href, fill, load } from '@/lib/i18n';
 import { products } from '@/lib/products';
 import { cx } from '@/lib/cx';
 import { metadata, person } from '@/lib/seo';
-import HeroScrub from '@/components/ui/HeroScrub';
+import HeroPhoto from '@/components/ui/HeroPhoto';
 
-// Hero clips generated from the portrait (ElevenLabs, Gemini Omni Flash 1.2); the first one is shown, ?v=n previews the others.
-const HERO_CLIPS = [1, 2, 3, 4].map(n => ({ src: `/assets/hero-v${n}.mp4`, poster: `/assets/hero-v${n}.webp`, wide: n > 2 }));
+// Hero portraits under comparison; the first one is shown, ?p=n previews the others.
+const HERO_PHOTOS = [
+  { src: '/assets/profil-dylan.webp', w: 640, h: 800 },
+  { src: '/assets/hero-dylan-2.webp', w: 1280, h: 1600 },
+];
 
 export const homeMeta = l => { const { t } = load(l); return metadata(l, '/', { title: t.meta.homeTitle, description: t.meta.homeDesc }); };
 
@@ -65,7 +68,7 @@ export default function Home({ l }) {
   return (
     <Shell l={l} path="/" jsonld={jsonld}>
       <section className="vh vh2">
-        <HeroScrub variants={HERO_CLIPS} alt={V.photoAlt} />
+        <HeroPhoto photos={HERO_PHOTOS} alt={V.photoAlt} />
         <div className="w vh-c">
           <h1 data-split><Rich text={V.h1} l={l} /></h1>
           <p className="sub" data-up>{V.sub}</p>
