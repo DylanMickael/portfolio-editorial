@@ -50,5 +50,5 @@ test('contact and profile passages are always in context',()=>{
 test('the catalogue and the domain guide are in the knowledge base with their prices',()=>{
  assert.ok(top('Combien coûte le guide pour le nom de domaine gratuit ?').includes('offer-catalogue'));
  assert.ok(top('Do you sell a template to chase unpaid invoices?','en').includes('offer-catalogue'));
- const d=docs.find(x=>x.id==='offer-catalogue');assert.match(d.fr,/9 € \(44 820 Ar\)/);assert.match(d.en,/€9 \(MGA 44,820\)/);assert.match(d.fr,/290 € \(1 444 200 Ar\)/);
+ const d=docs.find(x=>x.id==='offer-catalogue');assert.match(d.fr,/8 € \(39 840 Ar\)/);assert.match(d.en,/€8 \(MGA 39,840\)/);assert.match(d.fr,/290 € \(1 444 200 Ar\)/);
 });
