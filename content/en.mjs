@@ -67,7 +67,7 @@ export default {
     banner: { tag: 'Launch offer', text: 'Guide: a free domain name and a professional e-mail address, in one afternoon.', cta: 'See the guide' },
     h1: 'Get found.<br>Get chosen.<br><span class="t">Get time back.</span>',
     sub: 'Software engineer, trainer and speaker. I build what you need, explain it without jargon, and everything stays yours. In English or French, wherever you are.',
-    photoAlt: 'Dylan Rakotonarivo presenting, in a white shirt', roles: ['Software engineer', 'Trainer', 'Speaker'],
+    photoAlt: 'Dylan Rakotonarivo, arms crossed, smiling', roles: ['Software engineer', 'Trainer', 'Speaker'],
     cta1: 'Tell me about your project', cta2: 'Browse the shop',
     stats: [[4, 'client projects live'], [8, 'competition awards'], [3, 'working languages']],
     liveLabel: 'Live today',

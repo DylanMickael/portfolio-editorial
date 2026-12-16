@@ -67,7 +67,7 @@ export default {
     banner: { tag: 'Promotion de lancement', text: 'Guide : un nom de domaine gratuit et une adresse e-mail pro, en un après-midi.', cta: 'Voir le guide' },
     h1: 'Soyez trouvé.<br>Soyez choisi.<br><span class="t">Gagnez du temps.</span>',
     sub: 'Ingénieur logiciel, formateur et orateur. Je construis ce qu’il vous faut, je l’explique sans jargon, et tout reste à vous. En français ou en anglais, où que vous soyez.',
-    photoAlt: 'Dylan Rakotonarivo en pleine présentation, chemise blanche', roles: ['Ingénieur logiciel', 'Formateur', 'Orateur'],
+    photoAlt: 'Dylan Rakotonarivo mitsiky', roles: ['Ingénieur logiciel', 'Formateur', 'Orateur'],
     cta1: 'Racontez-moi votre projet', cta2: 'Voir la boutique',
     stats: [[4, 'projets clients en ligne'], [8, 'distinctions en concours'], [3, 'langues de travail']],
     liveLabel: 'En ligne aujourd’hui',

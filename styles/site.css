@@ -695,6 +695,10 @@ body:has(.mnav.on) .ask,body:has(.mnav.open) .ask{opacity:0;pointer-events:none}
 @keyframes bgin{from{opacity:0;transform:translateX(-50%) scale(1.04)}}
 /* scroll zoom: the scale property composes with the centring transform */
 .vh-bg{scale:var(--z,1);transform-origin:50% 25%}
+/* one hero photo per theme */
+.vh-bg.dk{display:none}
+:root[data-theme=dark] .vh-bg.lt{display:none}:root[data-theme=dark] .vh-bg.dk{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .vh-bg.lt{display:none}:root:not([data-theme=light]) .vh-bg.dk{display:block}}
 .vh-c{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;padding-top:min(56svh,520px)}
 .vh2 h1{max-width:none;font-size:clamp(46px,6vw,92px);line-height:.98}
 .vh2 .sub{margin:24px auto 0;max-width:36em}

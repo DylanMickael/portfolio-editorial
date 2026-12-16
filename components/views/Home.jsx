@@ -12,15 +12,8 @@ import { cx } from '@/lib/cx';
 import { metadata, person } from '@/lib/seo';
 import HeroPhoto from '@/components/ui/HeroPhoto';
 
-// Hero portraits under comparison; the first one is shown, ?p=n previews the others.
-const HERO_PHOTOS = [
-  { src: '/assets/profil-dylan.webp', w: 640, h: 800 },
-  { src: '/assets/hero-dylan-2.webp', w: 1280, h: 1600 },
-  { src: '/assets/hero-dylan-3.webp', w: 1024, h: 1280 },
-  { src: '/assets/hero-dylan-4.webp', w: 1024, h: 1280 },
-  { src: '/assets/hero-dylan-5.webp', w: 1024, h: 1280 },
-  { src: '/assets/hero-dylan-6.webp', w: 1024, h: 1280 },
-];
+// Hero portrait: Dylan arms crossed, a studio shot for the dark theme, the white-shirt shot for the light one.
+const HERO = { light: { src: '/assets/hero-dylan-light.webp', w: 1024, h: 1280 }, dark: { src: '/assets/hero-dylan-dark.webp', w: 1024, h: 1280 } };
 
 export const homeMeta = l => { const { t } = load(l); return metadata(l, '/', { title: t.meta.homeTitle, description: t.meta.homeDesc }); };
 
@@ -72,7 +65,7 @@ export default function Home({ l }) {
   return (
     <Shell l={l} path="/" jsonld={jsonld}>
       <section className="vh vh2">
-        <HeroPhoto photos={HERO_PHOTOS} alt={V.photoAlt} />
+        <HeroPhoto {...HERO} alt={V.photoAlt} />
         <div className="w vh-c">
           <h1 data-split><Rich text={V.h1} l={l} /></h1>
           <p className="sub" data-up>{V.sub}</p>
