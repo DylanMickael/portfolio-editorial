@@ -52,7 +52,7 @@ export function ShopHub({ l }) {
 
 // ---------- Product pages ----------
 
-const Seller = ({ sh }) => <div className="seller"><img src="/assets/dylan-avatar.webp" alt="" width="64" height="64" loading="lazy" /><div><b>{sh.sellerTitle}</b><p>{sh.sellerText}</p></div></div>;
+const Seller = ({ sh }) => <div className="seller"><img src="/assets/dylan-full.webp" alt="" width="240" height="360" loading="lazy" /><div><b>{sh.sellerTitle}</b><p>{sh.sellerText}</p></div></div>;
 
 function Related({ l, t, cat, slug }) {
   return (
