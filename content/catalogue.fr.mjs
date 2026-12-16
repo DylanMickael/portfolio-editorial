@@ -76,7 +76,7 @@ export default [
   "faq": [
    [
     "Comment arrêter les relances ?",
-    "Passez le statut à « Payé » dans la feuille : le flux ignore alors la facture."
+    "Passez le statut à « Payé » dans la feuille : le flux ignore alors la facture."
    ],
    [
     "Combien de niveaux de relance y a-t-il ?",
@@ -84,7 +84,7 @@ export default [
    ],
    [
     "Le flux lit-il mon compte bancaire ?",
-    "Non. Vous saisissez le statut « Payé » à la main dans la feuille."
+    "Non. Vous saisissez le statut « Payé » à la main dans la feuille."
    ],
    [
     "Une facture peut-elle être relancée deux fois au même niveau ?",
@@ -297,7 +297,7 @@ export default [
   "short": "Publications rédigées par IA",
   "problem": "Publier partout prend du temps et l’inspiration manque.",
   "result": "Vous listez vos sujets dans Google Sheets, l’IA rédige, les réseaux publient.",
-  "detail": "Chaque jour, le flux prend la prochaine ligne « à publier » de votre Google Sheets. L’IA rédige une variante LinkedIn et une variante Facebook, que vous recevez sur Telegram avec les boutons Approuver et Refuser. La publication n’a lieu qu’après votre accord.",
+  "detail": "Chaque jour, le flux prend la prochaine ligne « à publier » de votre Google Sheets. L’IA rédige une variante LinkedIn et une variante Facebook, que vous recevez sur Telegram avec les boutons Approuver et Refuser. La publication n’a lieu qu’après votre accord.",
   "tools": [
    "n8n",
    "Google Sheets",
@@ -309,7 +309,7 @@ export default [
   "needs": "L’IA est facturée à l’usage par son fournisseur ; n8n auto-hébergé est gratuit.",
   "flow": [
    "Déclencheur quotidien",
-   "Lecture de la prochaine ligne « à publier »",
+   "Lecture de la prochaine ligne « à publier »",
    "Rédaction des variantes LinkedIn et Facebook par l’IA",
    "Envoi sur Telegram avec Approuver ou Refuser",
    "Si approuvé : publication sur LinkedIn puis Facebook",
@@ -334,7 +334,7 @@ export default [
    ],
    [
     "Que se passe-t-il si je refuse une publication ?",
-    "La ligne passe à « refuse » dans la feuille."
+    "La ligne passe à « refuse » dans la feuille."
    ],
    [
     "Faut-il un abonnement payant ?",
@@ -397,7 +397,7 @@ export default [
   "short": "Collecte et réponses aux avis Google",
   "problem": "Peu d’avis, et les réponses aux avis restent en attente.",
   "result": "Vos clients reçoivent une demande d’avis, les réponses sont préparées pour vous.",
-  "detail": "Deux jours après chaque vente marquée « terminé », le client reçoit une demande d’avis par e-mail, avec un texte prêt pour un SMS. Chaque lundi, le flux lit vos avis Google et propose une réponse à ceux qui n’en ont pas ; vous validez dans Sheets.",
+  "detail": "Deux jours après chaque vente marquée « terminé », le client reçoit une demande d’avis par e-mail, avec un texte prêt pour un SMS. Chaque lundi, le flux lit vos avis Google et propose une réponse à ceux qui n’en ont pas ; vous validez dans Sheets.",
   "tools": [
    "n8n",
    "Google Sheets",
@@ -407,7 +407,7 @@ export default [
   ],
   "needs": "Google doit approuver votre demande d’accès à l’API Business Profile, ce qui n’est pas immédiat.",
   "flow": [
-   "Lecture des ventes « terminé » sans demande envoyée",
+   "Lecture des ventes « terminé » sans demande envoyée",
    "Attente de deux jours",
    "E-mail de demande d’avis, texte SMS inclus",
    "Marquage dans Sheets",

@@ -69,9 +69,9 @@ export default [
   "extras": [],
   "who": "Mpiasa tsy miankina sy PME mivarotra amin’ny trosa.",
   "faq": [
-   ["Ahoana no hampijanonana ny fampahatsiahivana?", "Ovay ho « Payé » (voaloa) ny sata ao amin’ny tabilao: tsy raharahian’ny fizotra intsony ilay faktiora."],
+   ["Ahoana no hampijanonana ny fampahatsiahivana?", "Ovay ho « Payé » (voaloa) ny sata ao amin’ny tabilao: tsy raharahian’ny fizotra intsony ilay faktiora."],
    ["Ambaratonga firy ny fampahatsiahivana?", "Telo, amin’ny J+3, J+10 ary J+20, miaraka amin’ny lahatsoratra azonao ovaina."],
-   ["Mamaky ny kaonty bankiko ve ny fizotra?", "Tsia. Ianao no manoratra amin’ny tanana ny sata « Payé » ao amin’ny tabilao."],
+   ["Mamaky ny kaonty bankiko ve ny fizotra?", "Tsia. Ianao no manoratra amin’ny tanana ny sata « Payé » ao amin’ny tabilao."],
    ["Mety hampahatsiahivina indroa amin’ny ambaratonga iray ve ny faktiora iray?", "Tsia, indray mandeha monja isaky ny faktiora no andefasana ny ambaratonga tsirairay."],
    ["Mila kaonty Gmail ve?", "Tsia, ampy ny kaonty SMTP iray."]
   ]
@@ -193,12 +193,12 @@ export default [
   "short": "Famoahana nosoratan’ny IA",
   "problem": "Mandany fotoana ny famoahana na aiza na aiza ary tsy ampy ny hevitra.",
   "result": "Ataonao lisitra ao amin’ny Google Sheets ny lohahevitra, manoratra ny IA, mamoaka ny tambajotra.",
-  "detail": "Isan’andro, raisin’ny fizotra ny andalana manaraka misy « à publier » ao amin’ny Google Sheets-nao. Manoratra dika LinkedIn sy dika Facebook ny IA, ka raisinao amin’ny Telegram miaraka amin’ny bokotra Approuver (ekena) sy Refuser (lavina). Tsy misy famoahana raha tsy misy fanekenao.",
+  "detail": "Isan’andro, raisin’ny fizotra ny andalana manaraka misy « à publier » ao amin’ny Google Sheets-nao. Manoratra dika LinkedIn sy dika Facebook ny IA, ka raisinao amin’ny Telegram miaraka amin’ny bokotra Approuver (ekena) sy Refuser (lavina). Tsy misy famoahana raha tsy misy fanekenao.",
   "tools": ["n8n", "Google Sheets", "OpenAI na Anthropic", "Telegram", "LinkedIn", "Facebook"],
   "needs": "Andoavana araka ny fampiasana amin’ny mpanome azy ny IA; maimaimpoana ny n8n ampiantranoinao ihany.",
   "flow": [
    "Fanombohana isan’andro",
-   "Famakiana ny andalana manaraka « à publier »",
+   "Famakiana ny andalana manaraka « à publier »",
    "Fanoratan’ny IA ny dika LinkedIn sy Facebook",
    "Fandefasana amin’ny Telegram miaraka amin’ny Approuver na Refuser",
    "Raha ekena: famoahana amin’ny LinkedIn avy eo Facebook",
@@ -210,7 +210,7 @@ export default [
    ["Afaka mamoaka tsy misy fanekeko ve ny fizotra?", "Tsia, tsy maintsy ekenao amin’ny Telegram aloha."],
    ["IA inona no ampiasaina?", "OpenAI no voafidy mialoha; Anthropic raha ovaina ny nœud."],
    ["Azoko ampiana Instagram ve?", "Azo atao amin’ny Graph API, saingy tsy tafiditra."],
-   ["Inona no mitranga raha laviko ny famoahana iray?", "Lasa « refuse » ao amin’ny tabilao ilay andalana."],
+   ["Inona no mitranga raha laviko ny famoahana iray?", "Lasa « refuse » ao amin’ny tabilao ilay andalana."],
    ["Mila abonnement mandoa ve?", "Tsy ilaina ho an’ny n8n ampiantranoinao ihany. Andoavana araka ny fampiasana ny IA."]
   ]
  },
@@ -246,11 +246,11 @@ export default [
   "short": "Fanangonana sy famaliana ny hevitra Google",
   "problem": "Vitsy ny hevitra, ary tsy voavaly ny hevitra.",
   "result": "Mahazo fangatahana hevitra ny mpanjifanao, voaomana ho anao ny valiny.",
-  "detail": "Roa andro aorian’ny varotra tsirairay voamarika « terminé », mahazo fangatahana hevitra amin’ny e-mail ny mpanjifa, miaraka amin’ny lahatsoratra vonona ho SMS. Isaky ny Alatsinainy, vakian’ny fizotra ny hevitra Google-nao ary manolotra valiny ho an’ireo tsy mbola voavaly; ianao no manamarina ao amin’ny Sheets.",
+  "detail": "Roa andro aorian’ny varotra tsirairay voamarika « terminé », mahazo fangatahana hevitra amin’ny e-mail ny mpanjifa, miaraka amin’ny lahatsoratra vonona ho SMS. Isaky ny Alatsinainy, vakian’ny fizotra ny hevitra Google-nao ary manolotra valiny ho an’ireo tsy mbola voavaly; ianao no manamarina ao amin’ny Sheets.",
   "tools": ["n8n", "Google Sheets", "Gmail", "API Google Business Profile", "OpenAI na Anthropic"],
   "needs": "Tsy maintsy ekena amin’ny Google ny fangatahanao hidirana amin’ny API Business Profile, ary tsy avy hatrany izany.",
   "flow": [
-   "Famakiana ny varotra « terminé » mbola tsy nandefasana fangatahana",
+   "Famakiana ny varotra « terminé » mbola tsy nandefasana fangatahana",
    "Fiandrasana roa andro",
    "E-mail fangatahana hevitra, misy lahatsoratra SMS",
    "Famarihana ao amin’ny Sheets",
