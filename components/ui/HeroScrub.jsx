@@ -20,7 +20,7 @@ export default function HeroScrub({ variants, alt }) {
     const el = video.current;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
-    let tween;
+    let tween, url, gone = false;
     const bind = () => {
       el.pause();
       tween = gsap.fromTo(el, { currentTime: 0 }, {
@@ -28,14 +28,20 @@ export default function HeroScrub({ variants, alt }) {
         scrollTrigger: { trigger: el.parentElement, start: 'top top', end: '75% top', scrub: 0.6 },
       });
     };
-    // Safari only paints seeked frames once the clip has started playing
-    el.play().then(() => el.pause()).catch(() => {});
-    if (el.readyState >= 1) bind(); else el.addEventListener('loadedmetadata', bind, { once: true });
-    return () => { el.removeEventListener('loadedmetadata', bind); tween?.scrollTrigger?.kill(); tween?.kill(); };
+    // The clip is read from memory: a blob can be seeked anywhere, whatever the host does with byte ranges.
+    fetch(clip.src).then(r => r.blob()).then(blob => {
+      if (gone) return;
+      url = URL.createObjectURL(blob);
+      el.addEventListener('loadedmetadata', bind, { once: true });
+      el.src = url;
+      // Safari only paints seeked frames once the clip has started playing
+      el.play().then(() => el.pause()).catch(() => {});
+    }).catch(() => {});
+    return () => { gone = true; el.removeEventListener('loadedmetadata', bind); tween?.scrollTrigger?.kill(); tween?.kill(); if (url) URL.revokeObjectURL(url); };
   }, [clip]);
 
   return (
-    <video key={clip.src} ref={video} className={cx('vh-bg', clip.wide && 'vh-wide')} src={clip.src} poster={clip.poster}
-      muted playsInline preload="auto" disablePictureInPicture role="img" aria-label={alt} />
+    <video key={clip.src} ref={video} className={cx('vh-bg', clip.wide && 'vh-wide')} poster={clip.poster}
+      muted playsInline preload="none" disablePictureInPicture role="img" aria-label={alt} />
   );
 }
