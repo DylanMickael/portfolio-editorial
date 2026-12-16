@@ -35,7 +35,7 @@ export function ShopHub({ l }) {
         <section className="sec t0 lx-s"><div className="w">
           <MagicCard href={href(l, `/boutique/${g0.slug}/`)} className="lx">
             <span className="vb-new">{V.launch}</span>
-            <div className="vb-v cvr lx-v" style={{ '--g': g0.glow }}>{[g0.cover, g0.intro].map(src => <img key={src} src={src} width="600" height="849" alt="" loading="lazy" />)}</div>
+            <div className="vb-v cvr lx-v" style={{ '--g': g0.glow }}><img src={g0.cover} width="600" height="849" alt="" loading="lazy" /></div>
             <div className="lx-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h2>{G0.name}</h2><p>{G0.description}</p><div className="vb-f"><Money l={l} was={g0.was} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{V.banner.cta}<Icon id="ar" /></span></div></div>
           </MagicCard>
         </div></section>
@@ -97,7 +97,6 @@ function GuidePage({ l, slug }) {
       after={<><Faq l={l} label={t.common.faqLabel} title={G.short} items={G.faq.concat(sh.faq.slice(0, 2))} /><Related l={l} t={t} cat={cat} slug={slug} /></>}>
       <Cover kicker={`${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`} title={G.name} glow={g.glow} img={g.cover} />
       <ProductTitle>{G.name}</ProductTitle><p className="sub mt-[22px]">{G.description}</p>
-      <div className="pv">{[g.cover, g.intro].map((src, k) => <img key={src} src={src} width="800" height="1132" alt={`${G.name}, page ${k + 1}`} loading="lazy" />)}</div>
       <Prose className="mt-12"><h2>{sh.resultLabel}</h2><p>{G.result}</p><h2>{sh.partsLabel}</h2></Prose>
       <Inside items={G.parts} />
       <Prose><h2>{t.common.who}</h2><p>{G.who}</p></Prose>

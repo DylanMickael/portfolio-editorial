@@ -433,8 +433,7 @@ footer.ft-w{background:var(--night);color:rgba(246,238,232,.55);padding:56px 0 4
 .card:hover .cv .sheet{transform:rotate(1deg) translateY(-6px)}
 .prod .cv.pdf .sheet{width:36%;right:12%;top:12%}
 .bx .cv.pdf .sheet{width:30%;top:12%}
-.pv{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.pv img{width:100%;height:auto;border-radius:10px;outline:1px solid var(--line-2);outline-offset:-1px;box-shadow:0 20px 40px -24px rgba(40,20,8,.35)}
+
 /* ===== v4.1: real n8n workflow screens on automation covers ===== */
 .cv.wf{justify-content:flex-start}
 .cv.wf .scr{position:absolute;left:8%;top:22%;width:100%;max-width:none;height:auto;border-radius:10px;box-shadow:0 24px 50px -16px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);transition:transform .5s var(--e)}
@@ -642,9 +641,9 @@ body:has(.mnav.on) .ask,body:has(.mnav.open) .ask{opacity:0;pointer-events:none}
 .lx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:400px}
 .lx-v{aspect-ratio:auto!important;min-height:360px}
 .lx-v img{width:30%!important}
-.lx-v img:nth-child(1){z-index:2;transform:translateX(-30%) rotate(-6deg)!important}
-.lx-v img:nth-child(2){transform:translateX(30%) rotate(5deg)!important}
-a.lx:hover .lx-v img:nth-child(1){transform:translateX(-40%) rotate(-9deg)!important}a.lx:hover .lx-v img:nth-child(2){transform:translateX(40%) rotate(8deg)!important}
+
+
+
 .lx-x{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .lx-x h2{font-size:clamp(32px,3.4vw,50px);line-height:1.02}
 .lx-x p{color:var(--ink-2);max-width:32em}

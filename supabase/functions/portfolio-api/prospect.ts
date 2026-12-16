@@ -1,6 +1,6 @@
 // A new enquiry becomes a prospect in Atelier, Dylan's private application. Off until ATELIER_URL and ATELIER_INTAKE_TOKEN are set as Supabase secrets.
 // The enquiry is already stored: whatever happens here, nothing is lost and the visitor does not wait.
-const names:Record<string,string>={presence:'Site web',digital:'Application métier',automation:'Automatisation et IA',training:'Formations',advisory:'Accompagnement'};
+const names:Record<string,string>={presence:'Site web',digital:'Application métier',automation:'Automatisation et IA',training:'Formations',advisory:'Accompagnement','lemuria-waitlist':'Lemuria · liste d’attente','lemuria-demo':'Lemuria · démo'};
 type Enquiry={name:string;email:string;brief:string;service:string;timeline:string;budget:string;organisation:string;phone:string};
 export function prospect(e:Enquiry,id:string){
  const facts=[['Service',names[e.service]||e.service],['Budget',e.budget],['Délai',e.timeline]].filter(([,v])=>v).map(([k,v])=>`${k} : ${v}`);
