@@ -55,7 +55,7 @@ export default function Home({ l }) {
     { key: 'found', img: '/assets/jk-desktop.webp', url: 'jk-glow.com', price: [eurFromAr(firstPack('site-web')), firstPack('site-web')], to: '/services/site-web/' },
     { key: 'chosen', img: '/assets/wf-clients-google-maps.webp', url: 'n8n · clients Google Maps', price: [maps.price[0], arFromEur(maps.price[0])], to: '/boutique/clients-google-maps/' },
     { key: 'time', img: '/assets/ades-workbench.webp', url: 'ades · workspace', price: [eurFromAr(firstPack('automatisation-ia')), firstPack('automatisation-ia')], to: '/services/automatisation-ia/' },
-    { key: 'start', img: '/assets/dylan-at-work.webp', url: 'dylanrakotonarivo.com', price: [eurFromAr(firstPack('accompagnement')), firstPack('accompagnement')], to: '/services/accompagnement/' },
+    { key: 'start', img: '/assets/voice.webp', url: 'Novembre Numérique · Alliance française', price: [eurFromAr(firstPack('accompagnement')), firstPack('accompagnement')], to: '/services/accompagnement/' },
   ].map(d => {
     const D = V.doors[d.key];
     return { ...d, tag: D.tag, q: D.q, a: D.a, gets: D.gets, price: <Money l={l} eur={d.price[0]} ar={d.price[1]} pre={V.from} />, more: <ArrowLink href={href(l, d.to)}>{D.more}</ArrowLink> };
