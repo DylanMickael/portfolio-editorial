@@ -718,7 +718,7 @@ a.lx:hover .lx-v img:nth-child(1){transform:translateX(-40%) rotate(-9deg)!impor
 /* page titles never run past the side padding */
 @media (max-width:640px){.ph h1{font-size:clamp(30px,10vw,42px);overflow-wrap:break-word}}
 /* v5.2 tune: buttons above the fold on laptops, readable labels on the works grid */
-@media (min-width:641px){.vh-bg{height:min(84svh,900px)}.vh-c{padding-top:min(40svh,400px)}.vh2 h1{font-size:clamp(46px,5.4vw,86px)}}
+@media (min-width:641px){.vh-bg{height:min(84svh,900px)}.vh-bg.vh-wide{aspect-ratio:16/10}.vh-c{padding-top:min(40svh,400px)}.vh2 h1{font-size:clamp(46px,5.4vw,86px)}}
 .va-g .va-o{background:linear-gradient(to bottom,transparent,rgba(16,10,6,.78) 38%,rgba(16,10,6,.94));padding-top:110px}
 /* v5.3 works: browser window + phone, text underneath, whole card opens the summary */
 .va-k{position:relative;border-radius:24px;background:var(--surface);box-shadow:0 0 0 1px var(--line-2);overflow:hidden;transition:transform .5s var(--e),box-shadow .3s}

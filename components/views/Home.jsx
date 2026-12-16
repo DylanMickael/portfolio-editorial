@@ -10,6 +10,10 @@ import { href, fill, load } from '@/lib/i18n';
 import { products } from '@/lib/products';
 import { cx } from '@/lib/cx';
 import { metadata, person } from '@/lib/seo';
+import HeroScrub from '@/components/ui/HeroScrub';
+
+// Hero clips generated from the portrait (ElevenLabs, Gemini Omni Flash 1.2); the first one is shown, ?v=n previews the others.
+const HERO_CLIPS = [1, 2, 3, 4].map(n => ({ src: `/assets/hero-v${n}.mp4`, poster: `/assets/hero-v${n}.webp`, wide: n > 2 }));
 
 export const homeMeta = l => { const { t } = load(l); return metadata(l, '/', { title: t.meta.homeTitle, description: t.meta.homeDesc }); };
 
@@ -61,7 +65,7 @@ export default function Home({ l }) {
   return (
     <Shell l={l} path="/" jsonld={jsonld}>
       <section className="vh vh2">
-        <img className="vh-bg" src="/assets/profil-dylan.webp" width="640" height="800" alt={V.photoAlt} fetchPriority="high" />
+        <HeroScrub variants={HERO_CLIPS} alt={V.photoAlt} />
         <div className="w vh-c">
           <h1 data-split><Rich text={V.h1} l={l} /></h1>
           <p className="sub" data-up>{V.sub}</p>
