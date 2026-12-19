@@ -81,6 +81,12 @@
     "products": {
       "nom-de-domaine-gratuit": [
         7
+      ],
+      "pack-domaine-serveur": [
+        12
+      ],
+      "serveur-gratuit": [
+        7
       ]
     }
   }

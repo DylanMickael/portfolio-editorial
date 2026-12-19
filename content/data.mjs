@@ -39,6 +39,8 @@ export const FORMATIONS = [
 // Shop: guides and automation templates, euros. `was`: crossed-out price of a promotion. Guides show their cover only: the content is sold. Templates: [DIY, turnkey].
 export const GUIDES = [
   { slug: 'nom-de-domaine-gratuit', price: 7, was: 12, pages: 15, glow: '#8cbcff', cover: '/assets/cover-nom-de-domaine-gratuit.webp' },
+  { slug: 'pack-domaine-serveur', price: 12, was: 14, pages: 29, glow: '#ffcf87', cover: '/assets/cover-pack-domaine-serveur.webp' },
+  { slug: 'serveur-gratuit', price: 7, pages: 14, glow: '#bda8ff', cover: '/assets/cover-serveur-gratuit.webp' },
   { slug: 'video-marketing-claude', price: 19, pages: 28, glow: '#ffb48c', cover: '/assets/cover-video-marketing-claude.webp' },
 ];
 export const TEMPLATES = [

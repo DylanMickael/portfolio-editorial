@@ -1138,5 +1138,21 @@
  "Le détail et les prix de départ sont sur chaque page.": "Details and starting prices are on each page.",
  "Trouver des clients sur Google Maps, qualifiés par l’IA": "Find clients on Google Maps, qualified by AI",
  "Chercher des entreprises à démarcher vous prend des heures, une fiche après l’autre.": "Finding companies to approach takes you hours, one listing at a time.",
- "Une liste d’entreprises qualifiées arrive dans votre Google Sheet, avec une accroche prête à relire.": "A list of qualified companies lands in your Google Sheet, with an opening line ready to review."
+ "Une liste d’entreprises qualifiées arrive dans votre Google Sheet, avec une accroche prête à relire.": "A list of qualified companies lands in your Google Sheet, with an opening line ready to review.",
+ "Serveur VPS gratuit, sans limite de durée": "Free VPS server, with no time limit",
+ "Un guide PDF illustré de 14 pages : obtenir un vrai serveur Linux gratuit (2 cœurs, 12 Go de mémoire), le sécuriser, puis y mettre votre site en HTTPS sur votre nom de domaine.": "A 14-page illustrated PDF guide: get a real free Linux server (2 cores, 12 GB of memory), secure it, then put your site on it in HTTPS on your own domain.",
+ "Développeurs, étudiants, indépendants et porteurs de projet qui veulent héberger un site, une automatisation ou un outil sans abonnement.": "Developers, students, freelancers and project founders who want to host a site, an automation or a tool without a subscription.",
+ "Un serveur Ubuntu à vous, joignable en SSH, avec votre site en HTTPS et les réglages qui le gardent en vie.": "An Ubuntu server of your own, reachable over SSH, with your site in HTTPS and the settings that keep it alive.",
+ "Compte et région": "Account and region",
+ "Création du serveur": "Creating the server",
+ "Connexion et pare-feu": "Connection and firewall",
+ "Domaine et HTTPS": "Domain and HTTPS",
+ "Garder le serveur en vie": "Keeping the server alive",
+ "Pack nom de domaine + serveur gratuit": "Pack: domain name + free server",
+ "Les deux guides PDF ensemble : votre nom de domaine et votre adresse contact@, puis votre propre serveur pour y mettre votre site en HTTPS.": "Both PDF guides together: your domain name and your contact@ address, then your own server to put your site on in HTTPS.",
+ "Indépendants, étudiants, porteurs de projet et développeurs qui veulent tout maîtriser, du nom de domaine au serveur.": "Freelancers, students, project founders and developers who want to control everything, from the domain name to the server.",
+ "Une présence en ligne complète à votre nom : domaine, e-mail professionnel et serveur, sans abonnement.": "A complete online presence in your name: domain, professional e-mail and server, with no subscription.",
+ "Nom de domaine gratuit": "Free domain name",
+ "Serveur VPS gratuit": "Free VPS server",
+ "Le lien entre les deux": "Linking the two"
 }

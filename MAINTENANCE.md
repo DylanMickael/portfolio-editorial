@@ -147,6 +147,7 @@ c'est normal, ils basculent vers WhatsApp.
 
 Ajouter une ligne par mise en ligne : date, commit, ce qui a changé, contrôles faits après.
 
+- 2026-12-19 : guide « Serveur VPS gratuit » (7 €, 14 pages) et pack domaine + serveur (12 € au lieu de 14 €), fiche domaine corrigée (carte demandée par le fournisseur). Fournisseur du serveur jamais nommé sur le site. Contrôles : 53 tests, 28 e2e, commande du pack, pages à 390 px, aucune occurrence « oracle » dans dist.
 - 2026-12-19 : `41081f4` favicon et icônes d’app tirés du logo, MAINTENANCE.md. Contrôles : favicon et icône 180 en ligne identiques au dépôt.
 - 2026-12-19 : `2fb145e` guide à 7 € (35 000 Ar) ; `7595663` assistant (anglais « 9 EUR » corrigé, ariary arrondis
   comme le site), fonction redéployée. Contrôles : pages fr/en sans ancien prix, assistant 7 € en fr et en.
