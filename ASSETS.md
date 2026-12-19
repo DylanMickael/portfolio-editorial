@@ -42,3 +42,8 @@ Les captures ADES proviennent du mémoire de Dylan. `memoire/build/captures/READ
 - `og.jpg` : image de partage composée avec `dylan-at-work.webp` et Anton.
 
 - `gazela-mobile.webp` : site de Gazela servi localement depuis le dépôt de Dylan (1er décembre 2026). `ades-mobile.webp` : tableau de bord ADES sur une base de démonstration jetable, données fictives.
+
+## Logo et icônes, 19 décembre 2026
+
+- `public/brand/mark.svg` : le logo (D en pointillés sur carré orange arrondi), seule source.
+- `public/favicon.svg`, `assets/icon-180.png`, `icon-192.png`, `icon-512.png` : produits depuis le logo par `node scripts/icons.mjs`. Les icônes d'app sont opaques (iOS peint la transparence en noir), et le D est réduit à 72 % pour rester à l'écart des coins arrondis par le téléphone. Avant cette date, ces icônes étaient un ancien D orange plein sur fond noir.

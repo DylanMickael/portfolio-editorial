@@ -20,6 +20,7 @@ npm run start    # sert dist/ sur http://localhost:4173
 - Styles : Tailwind CSS v4 (`styles/globals.css`, jetons du design exposés à Tailwind) au-dessus des styles de composants Lemuria (`styles/site.css`).
 - `assets/` : images et polices ; le build copie dans `dist/` seulement celles que les pages utilisent. `public/` : favicon, logo, `_headers`, `_redirects`, manifeste.
 - [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md) : direction et provenance.
+- [MAINTENANCE.md](MAINTENANCE.md) : ce qu’il faut contrôler à chaque mise à jour (prix, deux langues, assistant, aperçu, mise en ligne). À lire avant toute modification.
 
 ## Mise en ligne (dans cet ordre)
 

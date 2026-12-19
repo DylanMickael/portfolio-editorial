@@ -1,0 +1,151 @@
+# Maintenance : ce qu'il faut contrôler à chaque mise à jour
+
+Pour tout agent (ou humain) qui modifie le portfolio. À lire avant de toucher au dépôt, puis à suivre dans l'ordre.
+Le [README](README.md) décrit la structure et les commandes ; ce fichier dit ce qu'il faut vérifier, et pourquoi.
+
+## 0. Règles qui ne changent pas
+
+- **Accord de Dylan avant chaque mise en ligne.** Un accord vaut pour la mise en ligne demandée, pas pour les suivantes.
+  La fonction Supabase compte comme une mise en ligne : la nommer dans la question.
+- **Aperçu avant production** : Dylan regarde l'aperçu (§ 5), puis dit « publie » / « mets en ligne ».
+- Le site est **gelé** depuis le 16 décembre 2026 : ne rien changer, restyler ou « améliorer » sans demande explicite.
+- Jamais de faux contenu : pas de témoignage, chiffre, client ou capture inventés. Un fait affiché doit être vérifiable.
+
+## 1. Partir de la bonne base
+
+```sh
+git fetch origin
+git switch -c <sujet> origin/main     # toujours depuis origin/main : c'est la production
+```
+
+- `origin/main` est exactement ce qui est en ligne (Cloudflare Pages construit chaque push sur `main`).
+- Une branche locale `main` peut contenir des commits **jamais validés** (par exemple, le 19/12, trois commits sur le
+  bouton du chat). Ne pas partir de là, ne pas les pousser par accident : `git log --oneline origin/main..HEAD` ne doit
+  montrer que votre travail.
+
+## 2. Où vit chaque chose (et ce qu'il faut changer ensemble)
+
+| Ce qui change | Fichiers à modifier ensemble |
+|---|---|
+| Un prix | `content/data.mjs` **et** `pricing.json`, puis les mentions écrites à la main (§ 3), puis `npm run build:knowledge` |
+| Un texte | `content/fr.mjs` **et** `content/en.mjs` (et `content/mg.mjs`, brouillon non publié, à garder aligné) |
+| Ce que sait l'assistant | `knowledge/*.md`, sections `## fr` **et** `## en`, puis `npm run build:knowledge` et redéploiement de la fonction |
+| Une image | `assets/` + sa provenance dans [ASSETS.md](ASSETS.md) |
+| Le logo, le favicon, les icônes d'app | `public/brand/mark.svg` puis `node scripts/icons.mjs` (régénère `public/favicon.svg`, `assets/icon-180/192/512.png`) |
+| Les images de partage | `node scripts/og-images.mjs` |
+
+Les pages (`components/views/`) ne contiennent aucun texte en dur : si un texte n'est pas dans `content/`, chercher avant
+d'en ajouter un.
+
+## 3. Changement de prix : la liste complète
+
+Le prix affiché est calculé, mais il est aussi **recopié à la main** dans des phrases. Le 19/12, en passant le guide
+de 8 € à 7 €, quatre phrases du site et deux de l'assistant portaient encore l'ancien prix. La version anglaise de
+l'assistant affichait même « 9 EUR », un prix oublié depuis le 15/12.
+
+1. `content/data.mjs` (prix affiché, `was` = prix barré) et `pricing.json` (`catalogue.products` / `catalogue.offers`).
+2. Chercher l'ancien montant partout, **avec les espaces insécables** (U+00A0 et U+202F) que `grep "8 €"` ne trouve pas :
+
+   ```sh
+   python3 - <<'EOF'
+   import re, pathlib
+   old = '8'   # ancien montant en euros
+   pat = re.compile(rf'(?<![\d.,]){old}[\s\u00a0\u202f]?€|€[\s\u00a0\u202f]?{old}(?!\d)|{old}\s?EUR')
+   for p in pathlib.Path('.').rglob('*'):
+       if p.suffix in {'.mjs','.js','.jsx','.md','.json','.ts'} and not {'node_modules','dist','.next'} & set(p.parts):
+           for i, l in enumerate(p.read_text(encoding='utf-8', errors='ignore').splitlines(), 1):
+               if pat.search(l): print(f'{p}:{i}: {l[:160]}')
+   EOF
+   ```
+
+   Une fois tout corrigé, seul ce fichier doit sortir (il cite l'exemple). Chercher aussi l'ancien montant en ariary
+   (par exemple `40[\s\u00a0\u202f]000`).
+3. `knowledge/*.md` : corriger **les deux langues**, puis `npm run build:knowledge`.
+4. Les ariary : le site arrondit au millier (`arFromEur` dans `content/data.mjs`), la base de l'assistant aussi
+   (`scripts/build-knowledge.mjs`). Les deux doivent donner le même montant (7 € → 35 000 Ar).
+5. Tests qui contiennent le prix : `tests/assistant.test.mjs`, `tests/e2e/site.spec.mjs`. Les mettre à jour, ne pas
+   les supprimer.
+6. Ce qui vit hors du dépôt et montre le prix : posts LinkedIn préparés, captures d'écran, PDF envoyés. Les refaire.
+
+## 4. Contrôles locaux (tous, à chaque fois)
+
+```sh
+npm run build && npm test          # même commande que Cloudflare : si elle échoue, la production ne bouge pas
+npx playwright test                # 28 parcours : pages fr/en sans erreur ni débordement, commande, devis, langue
+```
+
+Puis, dans `dist/` (ce qui sera réellement publié) :
+
+- l'ancienne valeur n'apparaît plus (même recherche qu'au § 3, sur `dist/**/*.html`) ;
+- la nouvelle apparaît sur les pages concernées, **en français et en anglais** ;
+- coup d'œil à 390 px et 1440 px, clair et sombre, sur les pages touchées (pas de débordement, pas d'image cassée).
+
+## 5. Aperçu pour Dylan
+
+Projet Cloudflare Pages séparé `portfolio-refonte`, en `noindex`. Les adresses sslip.io/nip.io ne marchent pas sur le
+réseau de Dylan : toujours donner l'URL `pages.dev`.
+
+```sh
+P=$(mktemp -d)/preview && cp -r dist "$P"
+# ajouter « X-Robots-Tag: noindex, nofollow » dans le bloc /* existant de $P/_headers
+npx wrangler@4 pages deploy "$P" --project-name portfolio-refonte --branch preview
+```
+
+Donner l'URL à hash (`https://<hash>.portfolio-refonte.pages.dev`) et vérifier qu'elle affiche bien le changement.
+Sur l'aperçu, les formulaires et l'assistant ne répondent pas (Supabase n'accepte que les origines de production) :
+c'est normal, ils basculent vers WhatsApp.
+
+## 6. Mise en ligne (après le « go » de Dylan), dans cet ordre
+
+1. Migration de base, seulement s'il y en a une : `supabase db push --remote --yes`.
+2. **Fonction de l'assistant**, si `knowledge/`, `pricing.json` ou `supabase/functions/` ont changé :
+
+   ```sh
+   npm run build:knowledge
+   supabase functions list --project-ref ubocmvvgozuzmigwjoga      # version et date de la fonction en ligne
+   git log --format='%h %ad %s' -- supabase/functions/portfolio-api  # tout commit de code après cette date partira aussi
+   supabase functions deploy portfolio-api --project-ref ubocmvvgozuzmigwjoga --yes
+   ```
+
+   `--project-ref` est nécessaire (le dépôt n'est pas forcément lié). `--yes` exige l'accord explicite de Dylan : la CLI
+   refuse sinon en mode agent. `verify_jwt` reste à `false` grâce à `supabase/config.jsonc`.
+3. Le site : `git push origin <branche>:main` (avance rapide depuis `origin/main`, rien d'autre).
+
+## 7. Contrôles après mise en ligne
+
+- Cloudflare reconstruit en 1 à 2 minutes. Relire les pages publiques touchées jusqu'à voir la nouvelle valeur, en
+  français et en anglais, et plus aucune trace de l'ancienne.
+- **Interroger l'assistant** sur ce qui a changé, dans les deux langues :
+
+  ```sh
+  curl -s https://ubocmvvgozuzmigwjoga.supabase.co/functions/v1/portfolio-api \
+    -H 'Content-Type: application/json' -H 'Origin: https://dylanrakotonarivo.com' \
+    -d '{"action":"chat","question":"How much is the free domain name guide?","history":[],"locale":"en"}'
+  ```
+
+  C'est ce contrôle qui a trouvé le « 9 EUR » anglais le 19/12 : les tests locaux ne le voyaient pas.
+- Icônes : un téléphone garde l'ancienne icône en cache ; sur iPhone il faut retirer puis rajouter le raccourci.
+
+## 8. Retour arrière
+
+- Site : `git revert <commit> && git push origin HEAD:main` (Cloudflare republie la version précédente).
+- Fonction : revenir au commit précédent dans une copie de travail, `npm run build:knowledge`, redéployer (§ 6.2).
+
+## 9. Pièges déjà rencontrés
+
+- Espaces insécables avant `€`, `:`, `;`, `?`, `!` dans les textes français : une recherche avec une espace normale
+  ne trouve rien. Toujours chercher avec `[\s\u00a0\u202f]`.
+- Base de l'assistant à jour en français mais pas en anglais : corriger et tester les deux.
+- Montants en ariary calculés différemment entre le site et l'assistant (34 860 Ar contre 35 000 Ar) : un seul
+  arrondi, au millier.
+- Commits locaux non validés sur `main` : partir de `origin/main`.
+- LightningCSS supprime `backdrop-filter` s'il précède `-webkit-backdrop-filter` : garder la version préfixée en premier.
+- Le malgache (`mg`) est un brouillon automatique, non publié (`DRAFT_LOCALES`) : le garder aligné sans le publier.
+- Logo : une version simplifiée du D pour 16 px a été essayée ; elle se lit comme un O. Le favicon est le logo lui-même.
+
+## 10. Journal des mises en ligne
+
+Ajouter une ligne par mise en ligne : date, commit, ce qui a changé, contrôles faits après.
+
+- 2026-12-19 : `2fb145e` guide à 7 € (35 000 Ar) ; `7595663` assistant (anglais « 9 EUR » corrigé, ariary arrondis
+  comme le site), fonction redéployée. Contrôles : pages fr/en sans ancien prix, assistant 7 € en fr et en.
