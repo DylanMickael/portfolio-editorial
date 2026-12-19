@@ -147,5 +147,6 @@ c'est normal, ils basculent vers WhatsApp.
 
 Ajouter une ligne par mise en ligne : date, commit, ce qui a changé, contrôles faits après.
 
+- 2026-12-19 : `41081f4` favicon et icônes d’app tirés du logo, MAINTENANCE.md. Contrôles : favicon et icône 180 en ligne identiques au dépôt.
 - 2026-12-19 : `2fb145e` guide à 7 € (35 000 Ar) ; `7595663` assistant (anglais « 9 EUR » corrigé, ariary arrondis
   comme le site), fonction redéployée. Contrôles : pages fr/en sans ancien prix, assistant 7 € en fr et en.
