@@ -161,7 +161,7 @@ export default {
         pains: [['A Facebook page as your only storefront', 'Your customers find neither your prices nor your hours.'], ['A website, but no messages', 'Visitors leave without knowing what to do.'], ['The same question ten times a day', 'The answers exist, but nowhere online.']],
         gets: [['A structure that guides', 'Pages start from your customers’ questions and lead to contact.'], ['A design that fits you', 'Your colours, your photos, comfortable reading on mobile.'], ['A solid base', 'Speed, basic SEO, form connected to your inbox.'], ['Control over content', 'You edit text and images without me.']],
         packs: [['Essential', 'Up to 5 pages', ['Contact and WhatsApp connected', 'Mobile-friendly', 'Basic SEO']], ['Complete', 'Up to 12 pages', ['Everything in Essential', 'Copywriting included', 'News or blog']], ['Custom', 'Beyond', ['Everything in Complete', 'Catalogue or professional area', 'Two languages']]],
-        faq: [['Do I need to provide the text?', 'Your notes are enough. In the Complete package, copywriting is included.'], ['Is the domain name included?', 'No, it is priced separately. The [€8 guide](/boutique/nom-de-domaine-gratuit/) explains how to get one for free.'], ['Do you build B2B sites?', 'Yes. The JK Glow site has a catalogue and an area reserved for professionals.']],
+        faq: [['Do I need to provide the text?', 'Your notes are enough. In the Complete package, copywriting is included.'], ['Is the domain name included?', 'No, it is priced separately. The [€7 guide](/boutique/nom-de-domaine-gratuit/) explains how to get one for free.'], ['Do you build B2B sites?', 'Yes. The JK Glow site has a catalogue and an area reserved for professionals.']],
       },
       'application-metier': {
         name: 'Business apps', promise: 'Move off Excel files.', lead: 'Your sales, stock or files in one place, with access per person.', desc: 'Custom business application in Madagascar: single tracking, role-based access, dashboards, your files imported. From 990 000 Ar.',
@@ -187,7 +187,7 @@ export default {
     },
   },
   shop: {
-    title: 'Training, guides and automations.', desc: 'Training, PDF guides and ready-to-use n8n automations, from €8. Pay with MVola, Orange Money or from abroad, receive by e-mail.',
+    title: 'Training, guides and automations.', desc: 'Training, PDF guides and ready-to-use n8n automations, from €7. Pay with MVola, Orange Money or from abroad, receive by e-mail.',
     label: 'Shop', sub: 'Everything you can buy without a quote: training for your team, step-by-step guides and tested n8n automations.',
     filters: ['All', 'Training', 'Guides', 'Automations'], formationsLabel: 'Training', guidesLabel: 'Guides', templatesLabel: 'Automations',
     formationsTitle: 'Training', formationsSub: 'Online or in person. Each course comes in three packages, from the PDF course to one-to-one coaching.',

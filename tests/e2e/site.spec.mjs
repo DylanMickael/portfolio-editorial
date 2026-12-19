@@ -23,7 +23,7 @@ test('order a guide end to end (API unreachable falls back to WhatsApp)', async 
   await expect(page).toHaveURL(/ref=CMD-[0-9A-F]{6}/);
   const ref = await page.locator('#p-ref').textContent();
   await expect(page.locator('#p-rows')).toContainText('032 80 408 60');
-  await expect(page.locator('#p-rows')).toContainText(/40\s000\sAr/); // 8 € launch price
+  await expect(page.locator('#p-rows')).toContainText(/35\s000\sAr/); // 7 € launch price
   const wa = await page.locator('#p-wa').getAttribute('href');
   expect(decodeURIComponent(wa)).toContain(ref);
   await page.reload(); await expect(page.locator('#p-ref')).toHaveText(ref); // state survives reload

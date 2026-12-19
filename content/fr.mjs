@@ -161,7 +161,7 @@ export default {
         pains: [['Une page Facebook pour seule vitrine', 'Vos clients ne trouvent ni vos prix ni vos horaires.'], ['Un site, mais aucun message', 'Les visiteurs repartent sans savoir quoi faire.'], ['Dix fois la même question par jour', 'Les réponses existent, mais nulle part en ligne.']],
         gets: [['Une structure qui guide', 'Les pages partent des questions de vos clients et mènent au contact.'], ['Un design à votre image', 'Vos couleurs, vos photos, une lecture confortable sur téléphone.'], ['Une base solide', 'Vitesse, référencement de départ, formulaire relié à votre messagerie.'], ['La main sur le contenu', 'Vous modifiez textes et images sans moi.']],
         packs: [['Essentiel', 'Jusqu’à 5 pages', ['Contact et WhatsApp reliés', 'Adapté au téléphone', 'Référencement de départ']], ['Complet', 'Jusqu’à 12 pages', ['Tout l’Essentiel', 'Rédaction des textes comprise', 'Actualités ou blog']], ['Sur mesure', 'Au-delà', ['Tout le Complet', 'Catalogue ou espace professionnel', 'Deux langues']]],
-        faq: [['Faut-il fournir les textes ?', 'Vos notes suffisent. Dans la formule Complet, la rédaction est comprise.'], ['Le nom de domaine est-il compris ?', 'Non, il est chiffré à part. Le [guide à 8 €](/boutique/nom-de-domaine-gratuit/) explique comment en obtenir un gratuitement.'], ['Créez-vous des sites B2B ?', 'Oui. Le site de JK Glow a un catalogue et un accès réservé aux professionnels.']],
+        faq: [['Faut-il fournir les textes ?', 'Vos notes suffisent. Dans la formule Complet, la rédaction est comprise.'], ['Le nom de domaine est-il compris ?', 'Non, il est chiffré à part. Le [guide à 7 €](/boutique/nom-de-domaine-gratuit/) explique comment en obtenir un gratuitement.'], ['Créez-vous des sites B2B ?', 'Oui. Le site de JK Glow a un catalogue et un accès réservé aux professionnels.']],
       },
       'application-metier': {
         name: 'Applications métier', promise: 'Sortir des fichiers Excel.', lead: 'Vos ventes, vos stocks ou vos dossiers au même endroit, avec un accès par personne.', desc: 'Application métier sur mesure à Madagascar : suivi unique, accès par rôle, tableaux de bord, reprise de vos fichiers. À partir de 990 000 Ar.',
@@ -187,7 +187,7 @@ export default {
     },
   },
   shop: {
-    title: 'Formations, guides et automatisations.', desc: 'Formations, guides PDF et automatisations n8n prêtes à l’emploi, dès 8 €. Payez par MVola, Orange Money ou depuis l’étranger, recevez par e-mail.',
+    title: 'Formations, guides et automatisations.', desc: 'Formations, guides PDF et automatisations n8n prêtes à l’emploi, dès 7 €. Payez par MVola, Orange Money ou depuis l’étranger, recevez par e-mail.',
     label: 'Boutique', sub: 'Tout ce qui s’achète sans devis : des formations pour votre équipe, des guides pas à pas et des automatisations n8n testées.',
     filters: ['Tout', 'Formations', 'Guides', 'Automatisations'], formationsLabel: 'Formations', guidesLabel: 'Guides', templatesLabel: 'Automatisations',
     formationsTitle: 'Formations', formationsSub: 'En visio ou en présentiel. Chaque formation existe en trois formules, du cours PDF à l’accompagnement individuel.',
