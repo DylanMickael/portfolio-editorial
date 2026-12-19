@@ -209,8 +209,8 @@ export default {
       description: 'Un guide PDF illustré, pas à pas : votre adresse web sans payer le domaine, puis votre boîte contact@ prête à écrire aux clients.',
       result: 'Votre domaine actif, relié à votre site, et une adresse contact@ qui arrive en boîte de réception.',
       who: 'Indépendants, étudiants, porteurs de projet et développeurs juniors.',
-      parts: [['Offre et conditions', 'Ce qui est vraiment gratuit, et pour combien de temps.'], ['Réservation', 'Choisir le nom et le réserver sans carte bancaire.'], ['Activation', 'Valider le domaine et éviter les pièges.'], ['DNS', 'Relier le domaine à votre site, étape par étape.'], ['E-mail pro', 'Créer contact@ et écrire depuis votre boîte habituelle.']],
-      faq: [['Le domaine est-il vraiment gratuit ?', 'Oui, avec les conditions de l’offre expliquées dans la première partie, y compris sa durée.'], ['Faut-il une carte bancaire ?', 'Non, ni pour le guide ni pour l’offre décrite.'], ['Sous quel format le reçoit-on ?', 'Un PDF de 15 pages, envoyé par e-mail après vérification du paiement.']],
+      parts: [['Offre et conditions', 'Ce qui est vraiment gratuit, et pour combien de temps.'], ['Réservation', 'Choisir le nom et le réserver à 0 €, sans option payante.'], ['Activation', 'Valider le domaine et éviter les pièges.'], ['DNS', 'Relier le domaine à votre site, étape par étape.'], ['E-mail pro', 'Créer contact@ et écrire depuis votre boîte habituelle.']],
+      faq: [['Le domaine est-il vraiment gratuit ?', 'Oui, avec les conditions de l’offre expliquées dans la première partie, y compris sa durée.'], ['Faut-il une carte bancaire ?', 'Pour payer le guide, non : MVola ou Orange Money suffisent. Pour réserver le domaine, oui : le fournisseur demande une carte Visa ou Mastercard pour vérifier votre identité, sans débit (au plus une petite autorisation, remboursée).'], ['Sous quel format le reçoit-on ?', 'Un PDF de 15 pages, envoyé par e-mail après vérification du paiement.']],
     },
     'video-marketing-claude': {
       name: 'Créer des vidéos marketing pro avec Claude',
@@ -224,7 +224,7 @@ export default {
     },
     faq: [
       ['Quand est-ce que je reçois mon produit ?', 'Par e-mail, sous 24 h ouvrées après vérification du paiement (du lundi au vendredi, 8 h à 18 h, heure de Madagascar). Clé en main : la date d’installation est fixée avec vous.'],
-      ['Je n’ai pas de carte bancaire.', 'Ce n’est pas nécessaire. À Madagascar, payez par MVola ou Orange Money. Depuis l’étranger, Taptap Send accepte la carte et envoie sur Mobile Money.'],
+      ['Je n’ai pas de carte bancaire.', 'Pour payer, ce n’est pas nécessaire. À Madagascar, payez par MVola ou Orange Money. Depuis l’étranger, Taptap Send accepte la carte et envoie sur Mobile Money. Certains guides demandent une carte chez le fournisseur qu’ils présentent, pour vérifier votre identité : c’est indiqué sur leur fiche.'],
       ['Puis-je être remboursé ?', 'Oui si la commande ne peut pas être livrée ou ne correspond pas à sa description. Un fichier déjà livré n’est pas repris sinon. Voir les [CGV](/cgv/#remboursement).'],
       ['Puis-je revendre un modèle ?', 'Non. Vous pouvez l’utiliser et le modifier pour votre activité ou celle de vos clients, pas le revendre tel quel.'],
     ],

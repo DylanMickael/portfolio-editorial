@@ -209,8 +209,8 @@ export default {
       description: 'Torolalana PDF misy sary, dingana tsirairay: ny adiresinao amin’ny Internet tsy mandoa ny domaine, avy eo ny boaty contact@-nao vonona hanoratana amin’ny mpanjifa.',
       result: 'Mandeha ny domaine-nao, mifandray amin’ny site-nao, ary misy adiresy contact@ tonga tsara ao amin’ny boaty fandraisana.',
       who: 'Mpiasa tsy miankina, mpianatra, mpitarika tetikasa ary développeur vao manomboka.',
-      parts: [['Tolotra sy fepetra', 'Izay tena maimaimpoana, sy mandritra ny fotoana hafiriana.'], ['Famandrihana', 'Mifidy ny anarana ary mamandrika azy tsy mila carte bancaire.'], ['Fampandehanana', 'Manamarina ny domaine ary misoroka ny fandrika.'], ['DNS', 'Mampifandray ny domaine amin’ny site-nao, dingana tsirairay.'], ['E-mail matihanina', 'Mamorona contact@ ary manoratra avy amin’ny boatinao mahazatra.']],
-      faq: [['Tena maimaimpoana ve ny domaine?', 'Eny, araka ny fepetran’ny tolotra voazava ao amin’ny fizarana voalohany, anisan’izany ny faharetany.'], ['Mila carte bancaire ve?', 'Tsia, na ho an’ny torolalana na ho an’ny tolotra voalaza.'], ['Amin’ny endrika inona no handraisana azy?', 'PDF 15 pejy, alefa amin’ny e-mail aorian’ny fanamarinana ny fandoavam-bola.']],
+      parts: [['Tolotra sy fepetra', 'Izay tena maimaimpoana, sy mandritra ny fotoana hafiriana.'], ['Famandrihana', 'Mifidy ny anarana ary mamandrika azy amin’ny 0 €, tsy misy safidy mandoa.'], ['Fampandehanana', 'Manamarina ny domaine ary misoroka ny fandrika.'], ['DNS', 'Mampifandray ny domaine amin’ny site-nao, dingana tsirairay.'], ['E-mail matihanina', 'Mamorona contact@ ary manoratra avy amin’ny boatinao mahazatra.']],
+      faq: [['Tena maimaimpoana ve ny domaine?', 'Eny, araka ny fepetran’ny tolotra voazava ao amin’ny fizarana voalohany, anisan’izany ny faharetany.'], ['Mila carte bancaire ve?', 'Handoavana ny torolalana, tsia: ampy ny MVola na Orange Money. Hamandrihana ny domaine, eny: mangataka karatra Visa na Mastercard ny mpamatsy hanamarinana ny maha-ianao anao, tsy misy vola hesorina.'], ['Amin’ny endrika inona no handraisana azy?', 'PDF 15 pejy, alefa amin’ny e-mail aorian’ny fanamarinana ny fandoavam-bola.']],
     },
     'video-marketing-claude': {
       name: 'Hamorona horonan-tsary marketing matihanina miaraka amin’i Claude',
@@ -224,7 +224,7 @@ export default {
     },
     faq: [
       ['Rahoviana aho no handray ny vokatra?', 'Amin’ny e-mail, ao anatin’ny 24 ora iasana aorian’ny fanamarinana ny fandoavam-bola (Alatsinainy ka hatramin’ny Zoma, 8 ora maraina ka hatramin’ny 6 ora hariva, ora eto Madagasikara). Vonona tanteraka: ifanarahana aminao ny daty fametrahana.'],
-      ['Tsy manana carte bancaire aho.', 'Tsy ilaina izany. Eto Madagasikara, mandoava amin’ny MVola na Orange Money. Avy any ivelany, manaiky carte ny Taptap Send ary mandefa amin’ny Mobile Money.'],
+      ['Tsy manana carte bancaire aho.', 'Tsy ilaina handoavana. Eto Madagasikara, mandoava amin’ny MVola na Orange Money. Avy any ivelany, manaiky carte ny Taptap Send ary mandefa amin’ny Mobile Money. Misy torolalana mila karatra any amin’ny mpamatsy hanamarinana ny maha-ianao anao: voalaza ao amin’ny pejiny izany.'],
       ['Azoko averina ve ny volako?', 'Eny raha tsy azo atolotra ny kaomandy na tsy mifanaraka amin’ny famaritana azy. Raha tsy izany, tsy raisina intsony ny rakitra efa voatolotra. Jereo ny [CGV](/cgv/#remboursement).'],
       ['Azoko amidy indray ve ny modely iray?', 'Tsia. Azonao ampiasaina sy ovaina ho an’ny asanao na an’ny mpanjifanao izy, fa tsy amidy indray toy izany.'],
     ],

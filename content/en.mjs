@@ -209,8 +209,8 @@ export default {
       description: 'An illustrated, step-by-step PDF guide: your web address without paying for the domain, then your contact@ mailbox ready to write to customers.',
       result: 'Your domain active, connected to your site, and a contact@ address that lands in the inbox.',
       who: 'Freelancers, students, project founders and junior developers.',
-      parts: [['Offer and conditions', 'What is really free, and for how long.'], ['Registration', 'Choose the name and register it without a bank card.'], ['Activation', 'Validate the domain and avoid the pitfalls.'], ['DNS', 'Connect the domain to your site, step by step.'], ['Professional e-mail', 'Create contact@ and write from your usual mailbox.']],
-      faq: [['Is the domain really free?', 'Yes, under the offer conditions explained in the first part, including its duration.'], ['Do I need a bank card?', 'No, neither for the guide nor for the offer described.'], ['In what format do I receive it?', 'A 15-page PDF, sent by e-mail after payment is verified.']],
+      parts: [['Offer and conditions', 'What is really free, and for how long.'], ['Registration', 'Choose the name and register it at €0, with no paid option.'], ['Activation', 'Validate the domain and avoid the pitfalls.'], ['DNS', 'Connect the domain to your site, step by step.'], ['Professional e-mail', 'Create contact@ and write from your usual mailbox.']],
+      faq: [['Is the domain really free?', 'Yes, under the offer conditions explained in the first part, including its duration.'], ['Do I need a bank card?', 'To pay for the guide, no: MVola or Orange Money are enough. To register the domain, yes: the provider asks for a Visa or Mastercard to verify your identity, with no charge (at most a small authorisation, refunded).'], ['In what format do I receive it?', 'A 15-page PDF, sent by e-mail after payment is verified.']],
     },
     'video-marketing-claude': {
       name: 'Make professional marketing videos with Claude',
@@ -224,7 +224,7 @@ export default {
     },
     faq: [
       ['When do I receive my product?', 'By e-mail, within 24 working hours after payment is verified (Monday to Friday, 8 am to 6 pm, Madagascar time). Done for you: the installation date is set with you.'],
-      ['I do not have a bank card.', 'You do not need one. In Madagascar, pay with MVola or Orange Money. From abroad, Taptap Send accepts cards and sends to Mobile Money.'],
+      ['I do not have a bank card.', 'You do not need one to pay. In Madagascar, pay with MVola or Orange Money. From abroad, Taptap Send accepts cards and sends to Mobile Money. Some guides need a card at the provider they cover, to verify your identity: their page says so.'],
       ['Can I get a refund?', 'Yes if the order cannot be delivered or does not match its description. Otherwise, a file already delivered is not taken back. See the [terms of sale](/cgv/#remboursement).'],
       ['Can I resell a template?', 'No. You can use and modify it for your business or your clients’, not resell it as is.'],
     ],
