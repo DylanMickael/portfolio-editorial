@@ -8,7 +8,7 @@ const english=JSON.parse(await readFile('locales/en.json','utf8'));
 const both=(v,lang)=>`${formatPrice(v,lang,'EUR',rate)} (${formatPrice(v,lang,'MGA',rate)})`;
 const prices=(text,lang)=>text.replace(/\{\{prices:(\w+)\}\}/g,(_,k)=>services[k].packs.map(v=>both(v,lang)).join(', ')).replace(/\{\{price:(\w+):(\d)\}\}/g,(_,k,i)=>both(services[k].packs[i],lang));
 // Catalogue prices are written in euros in pricing.json; the ariary is derived from the rate, as on the site.
-const eur=(v,lang)=>`${lang==='fr'?`${v} €`:`€${v}`} (${formatPrice(v*rate,lang)})`;
+const eur=(v,lang)=>`${lang==='fr'?`${v} €`:`€${v}`} (${formatPrice(Math.round(v*rate/1000)*1000,lang)})`; // ariary rounded to 1 000, as on the site (arFromEur)
 const tr=(text,lang)=>lang==='fr'?text:english[text]||text;
 const catalogueText=lang=>catalogue.map(c=>{const [diy,turnkey]=offerPrices.offers[c.slug];return lang==='fr'
  ?`« ${c.name} » : ${c.problem} ${c.result} Modèle à installer soi-même ${eur(diy,lang)} ; mise en place clé en main ${eur(turnkey,lang)}. Page : /automatisations/${c.slug}/.`
