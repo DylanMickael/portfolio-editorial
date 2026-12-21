@@ -8,6 +8,7 @@ assets/*.png
 assets/*.jpg
 !assets/og*.jpg
 !assets/icon-*.png
+!assets/favicon-*.png
 .env*
 !.env.example
 supabase/.temp/

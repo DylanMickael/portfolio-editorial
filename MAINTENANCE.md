@@ -31,7 +31,7 @@ git switch -c <sujet> origin/main     # toujours depuis origin/main : c'est la p
 | Un texte | `content/fr.mjs` **et** `content/en.mjs` (et `content/mg.mjs`, brouillon non publié, à garder aligné) |
 | Ce que sait l'assistant | `knowledge/*.md`, sections `## fr` **et** `## en`, puis `npm run build:knowledge` et redéploiement de la fonction |
 | Une image | `assets/` + sa provenance dans [ASSETS.md](ASSETS.md) |
-| Le logo, le favicon, les icônes d'app | `public/brand/mark.svg` puis `node scripts/icons.mjs` (régénère `public/favicon.svg`, `assets/icon-180/192/512.png`) |
+| Le logo, le favicon, les icônes d'app | `public/brand/mark.svg` puis `node scripts/icons.mjs` (régénère `public/favicon.svg`, `public/favicon.ico`, `assets/favicon-48/96.png`, `assets/icon-180/192/512.png`) |
 | Les images de partage | `node scripts/og-images.mjs` |
 
 Les pages (`components/views/`) ne contiennent aucun texte en dur : si un texte n'est pas dans `content/`, chercher avant
