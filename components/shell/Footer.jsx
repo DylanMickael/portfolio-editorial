@@ -9,7 +9,7 @@ export default function Footer({ l, t }) {
   return (
     <footer className="ft-w"><div className="w">
       <div className="ft-g">
-        <div><a className="logo" href={href(l, '/')}><img src="/brand/mark.svg" alt="" width="28" height="28" /><b>{t.meta.brand}</b></a><p>{f.tagline}</p></div>
+        <div><a className="logo" href={href(l, '/')} aria-label={t.nav.homeLabel}><img src="/brand/mark.svg" alt="" width="28" height="28" /><b>{t.meta.brand}</b></a><p>{f.tagline}</p></div>
         {f.cols.map(c => (
           <div key={c.title}><h4>{c.title}</h4><ul>
             {c.links.map(([label, to]) => <li key={label}><a href={resolve(l, to)} {...(external(to) ? { rel: 'noopener', target: '_blank' } : {})}>{label}</a></li>)}
