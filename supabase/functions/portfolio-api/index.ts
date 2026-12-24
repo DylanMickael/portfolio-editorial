@@ -48,7 +48,7 @@ Deno.serve(async req=>{
   const question=b.question.trim(),talk=smallTalk(question,locale);if(talk)return reply(200,{answer:talk,sources:[]});
   const money=currencyAnswer(question,docs,locale);if(money)return reply(200,{answer:money,sources:sourcesOf(docs.filter(d=>d.id==='services'),locale)});
   const guides=[{id:'offer-catalogue',title:'Guides',url:`https://dylanrakotonarivo.com${locale==='en'?'/en':''}/boutique/#guides`}];
-  if(asksGuideSecret(question))return reply(200,{answer:guideSecretAnswer(locale),sources:guides});
+  if(asksGuideSecret(question))return reply(200,{answer:guideSecretAnswer(locale,question,docs),sources:guides});
   const contact=contactAnswer(question,docs,locale);if(contact)return reply(200,{answer:contact,sources:sourcesOf(docs.filter(d=>d.id==='contact'),locale)});
   const history=turns(b.history),passages=passagesFor(question,history,docs,locale);
   const apiKey=Deno.env.get('GROQ_API_KEY');if(!apiKey)return reply(503,{error:'assistant_unavailable'});
@@ -63,7 +63,7 @@ Deno.serve(async req=>{
   const raw=(await response.json()).choices?.[0]?.message?.content;
   if(typeof raw!=='string'||!raw.trim())return reply(502,{error:'assistant_unavailable'});
   const {answer,used}=split(raw,passages);if(!answer)return reply(502,{error:'assistant_unavailable'});
-  if(namesGuideSecret(answer)){console.error('guide provider named, answer replaced');return reply(200,{answer:guideSecretAnswer(locale),sources:guides});}
+  if(namesGuideSecret(answer)){console.error('guide provider named, answer replaced');return reply(200,{answer:guideSecretAnswer(locale,question,docs),sources:guides});}
   const sourced=pricesAreSourced(answer,passages,locale,question);if(!sourced)console.error('unsourced amount replaced');
   return reply(200,{answer:sourced?finish(clean(answer),locale):safePrice(locale),sources:sourcesOf(sourced?used:passages.filter(d=>d.id==='services'),locale)});
  }catch{return reply(503,{error:'temporarily_unavailable'})}
