@@ -156,3 +156,8 @@ Ajouter une ligne par mise en ligne : date, commit, ce qui a changé, contrôles
   `7799650` favicons PNG 48 et 96 + `/favicon.ico` (Google Search affichait encore l'ancien favicon : page d'accueil
   explorée le 19/12 avant le nouveau logo ; indexation redemandée dans la Search Console le 21/12). Contrôles : axe
   link-name 0 sur 74 pages à 390 px, 53 tests, 28 e2e, favicon.ico et PNG en 200, aria-label fr et en en ligne.
+- 2026-12-24 : `c18feee`, `b50ca69` assistant : le fournisseur, les étapes, les règles et les réglages d’un guide ne sont
+  jamais nommés, confirmés ni expliqués (réponse fixe sans le modèle, et toute réponse qui nommerait le fournisseur est
+  remplacée) ; guides « envoyés en PDF par e-mail », plus « à télécharger ». Couverture du PDF domaine sans Northwest
+  (le site ne le montrait déjà pas). Fonction redéployée. Contrôles : 57 tests, 55 questions à l’assistant en ligne
+  (fr, en, injections, suites de conversation), aucun nom de fournisseur, prix et commande inchangés.
