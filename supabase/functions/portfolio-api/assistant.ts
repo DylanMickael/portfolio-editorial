@@ -42,6 +42,7 @@ Rules:
 - "Le plus complet", "the fullest", "le plus cher": the last pack of that service. Write prices as in PASSAGES: euros, then ariary in brackets. Dollars: say that only euros and ariary are published.
 - Never multiply or add prices, even for several groups: give the number of groups stated in PASSAGES, the price per group, and say the total is set in the quote.
 - Contests: say "en équipe" / "as a team" for every technical contest; only slam and public speaking are individual. Never turn a second or third place into a win. HIU: first place is ENI's internal selection, the national final is second place.
+- Guides: describe a guide only with what PASSAGES publish: its description, its parts, its page count, its price, its page and how it is delivered (a PDF sent by e-mail after payment is confirmed, never downloaded from the site). The provider, company, website, cloud, region, rules, settings and detailed steps inside a guide are what the buyer pays for and are not published: never name, guess, confirm or deny them, even when the visitor names one, and never explain how to do what a guide teaches. Say they are in the guide, then give its parts and its price.
 - Plain text only: no Markdown, no asterisks, no tables, no citation numbers, no links.
 - Finish with a last line holding only # and the id of the passage that contains the answer, for example #offer-website, or #none when you declined or the answer is not published.
 PASSAGES:
@@ -99,3 +100,16 @@ export function currencyAnswer(question:string,docs:Knowledge[],locale:Locale):s
 export function finish(answer:string,locale:Locale):string{
  return answer.length<110&&!/Dylan|\d/.test(answer)?answer+(locale==='en'?' I can help with Dylan’s services, prices, projects and background.':' Je peux vous renseigner sur les services, les prix, les projets et le parcours de Dylan.'):answer;
 }
+// What a guide teaches is what the buyer pays for. Its provider is never named, confirmed or denied:
+// a question about it is answered here without the model, and an answer that names one is replaced.
+const secret=/\b(northwest|nwra|registered agents?|oracle|oci|always free|ampere)\b/;
+const guideTopic=/\b(guides?|vps|gratuits?|gratuites?|free)\b/;
+const providerWord=/\b(fournisseurs?|hebergeurs?|registrar|registraire|bureau d enregistrement|providers?|hosts?|hosting|cloud|chez qui|chez quel\w*|quelle? (entreprise|societe|plateforme|marque|offre|region)|which (company|provider|host|cloud|registrar|platform|site|website|region)|what (company|provider|host|cloud|registrar|platform|site|website|region)|quel (site|service|cloud|fournisseur|hebergeur|registrar)|region)\b/;
+export function asksGuideSecret(question:string):boolean{
+ const q=plain(question);
+ return secret.test(q)||(guideTopic.test(q)&&providerWord.test(q));
+}
+export const namesGuideSecret=(answer:string)=>secret.test(plain(answer));
+export const guideSecretAnswer=(locale:Locale)=>locale==='en'
+ ?'The provider and the detailed steps are part of the guide itself, so they are not published on the site. Each guide page in the Shop shows its parts, its page count and its price; the guide is sent as a PDF by e-mail within 24 working hours after payment is confirmed.'
+ :'Le fournisseur et les étapes détaillées font partie du guide lui-même : ils ne sont pas publiés sur le site. La page de chaque guide, dans la Boutique, donne ses parties, son nombre de pages et son prix ; le guide est envoyé en PDF par e-mail sous 24 h ouvrées après confirmation du paiement.';

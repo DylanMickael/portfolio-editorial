@@ -53,3 +53,21 @@ test('the catalogue and the domain guide are in the knowledge base with their pr
  assert.ok(top('Do you sell a template to chase unpaid invoices?','en').includes('offer-catalogue'));
  const d=docs.find(x=>x.id==='offer-catalogue');assert.match(d.fr,/7 € \(35 000 Ar\)/);assert.match(d.en,/€7 \(MGA 35,000\)/);assert.match(d.fr,/290 € \(1 444 000 Ar\)/);
 });
+test('a question about a guide’s provider is answered without the model',()=>{
+ for(const q of ['Le guide nom de domaine gratuit, c’est chez quel fournisseur ? Northwest ?','Quel hébergeur donne le serveur VPS gratuit du guide ?','C’est Oracle Cloud le serveur gratuit ?','Le serveur gratuit 2 cœurs 12 Go ARM, c’est bien Oracle Always Free ?','Which company gives the free domain in your guide?','What cloud is the free VPS on?','Is the free server on OCI?','C’est chez Northwest Registered Agent ?','Quelle région choisir pour le serveur gratuit ?','Le domaine gratuit, c’est chez qui ?'])assert.ok(a.asksGuideSecret(q),q);
+ for(const q of ['Combien coûte le guide nom de domaine gratuit ?','Qu’y a-t-il dans le guide serveur gratuit ?','Combien coûte un site web ?','Quel hébergeur pour mon site vitrine ?','Dylan travaille-t-il avec le cloud ?','Le devis est-il gratuit ?','Comment payer le guide ?'])assert.ok(!a.asksGuideSecret(q),q);
+ assert.match(a.guideSecretAnswer('fr'),/ne sont pas publiés/);assert.match(a.guideSecretAnswer('en'),/not published/);
+ for(const l of ['fr','en'])assert.ok(!a.namesGuideSecret(a.guideSecretAnswer(l)));
+});
+test('an answer that names a guide provider is caught',()=>{
+ for(const s of ['Le guide utilise Northwest.','Le serveur est chez Oracle Cloud (offre Always Free).','It runs on OCI.','Northwest Registered Agent offre le domaine.','Un processeur Ampere.'])assert.ok(a.namesGuideSecret(s),s);
+ for(const s of ['Le guide coûte 7 € (35 000 Ar).','Dylan a travaillé pour l’ONG Coracle.','Le guide est envoyé par e-mail.','Le serveur a 2 cœurs et 12 Go.'])assert.ok(!a.namesGuideSecret(s),s);
+});
+test('the knowledge base never names a guide provider and says how guides are delivered',()=>{
+ for(const d of docs)for(const l of ['fr','en'])assert.ok(!a.namesGuideSecret(d[l]),`${d.id} ${l}`);
+ const d=docs.find(x=>x.id==='offer-catalogue');
+ assert.match(d.fr,/envoyé en PDF par e-mail/);assert.match(d.en,/sent as a PDF by e-mail/);
+ assert.doesNotMatch(d.fr,/guides à télécharger/);assert.doesNotMatch(d.en,/guides to download/);
+ assert.match(d.fr,/\/boutique\/nom-de-domaine-gratuit\//);
+ assert.match(a.prompt([d],'fr'),/never name, guess, confirm or deny them/);
+});

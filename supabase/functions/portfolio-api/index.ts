@@ -1,5 +1,5 @@
 import docs from './knowledge.json' with {type:'json'};
-import {smallTalk,turns,passagesFor,prompt,clean,pricesAreSourced,safePrice,split,sourcesOf,contactAnswer,currencyAnswer,finish} from './assistant.ts';
+import {smallTalk,turns,passagesFor,prompt,clean,pricesAreSourced,safePrice,split,sourcesOf,contactAnswer,currencyAnswer,finish,asksGuideSecret,namesGuideSecret,guideSecretAnswer} from './assistant.ts';
 import {notify} from './notify.ts';
 import {sendProspect} from './prospect.ts';
 const allowed=new Set(['https://dylanrakotonarivo.com','https://www.dylanrakotonarivo.com','https://lemuria.dylanrakotonarivo.com','http://localhost:4173','http://127.0.0.1:4174']);
@@ -47,6 +47,8 @@ Deno.serve(async req=>{
   if(!await database('rpc/consume_request',{p_key:'chat:daily',p_seconds:86400,p_limit:400}))return reply(429,{error:'daily_limit'});
   const question=b.question.trim(),talk=smallTalk(question,locale);if(talk)return reply(200,{answer:talk,sources:[]});
   const money=currencyAnswer(question,docs,locale);if(money)return reply(200,{answer:money,sources:sourcesOf(docs.filter(d=>d.id==='services'),locale)});
+  const guides=[{id:'offer-catalogue',title:'Guides',url:`https://dylanrakotonarivo.com${locale==='en'?'/en':''}/boutique/#guides`}];
+  if(asksGuideSecret(question))return reply(200,{answer:guideSecretAnswer(locale),sources:guides});
   const contact=contactAnswer(question,docs,locale);if(contact)return reply(200,{answer:contact,sources:sourcesOf(docs.filter(d=>d.id==='contact'),locale)});
   const history=turns(b.history),passages=passagesFor(question,history,docs,locale);
   const apiKey=Deno.env.get('GROQ_API_KEY');if(!apiKey)return reply(503,{error:'assistant_unavailable'});
@@ -61,6 +63,7 @@ Deno.serve(async req=>{
   const raw=(await response.json()).choices?.[0]?.message?.content;
   if(typeof raw!=='string'||!raw.trim())return reply(502,{error:'assistant_unavailable'});
   const {answer,used}=split(raw,passages);if(!answer)return reply(502,{error:'assistant_unavailable'});
+  if(namesGuideSecret(answer)){console.error('guide provider named, answer replaced');return reply(200,{answer:guideSecretAnswer(locale),sources:guides});}
   const sourced=pricesAreSourced(answer,passages,locale,question);if(!sourced)console.error('unsourced amount replaced');
   return reply(200,{answer:sourced?finish(clean(answer),locale):safePrice(locale),sources:sourcesOf(sourced?used:passages.filter(d=>d.id==='services'),locale)});
  }catch{return reply(503,{error:'temporarily_unavailable'})}
