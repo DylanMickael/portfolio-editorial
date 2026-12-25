@@ -47,3 +47,8 @@ Les captures ADES proviennent du mémoire de Dylan. `memoire/build/captures/READ
 
 - `public/brand/mark.svg` : le logo (D en pointillés sur carré orange arrondi), seule source.
 - `public/favicon.svg`, `assets/icon-180.png`, `icon-192.png`, `icon-512.png` : produits depuis le logo par `node scripts/icons.mjs`. Les icônes d'app sont opaques (iOS peint la transparence en noir), et le D est réduit à 72 % pour rester à l'écart des coins arrondis par le téléphone. Avant cette date, ces icônes étaient un ancien D orange plein sur fond noir.
+
+## Guide « Générer une vidéo publicitaire avec l’IA », 26 décembre 2026
+
+- `assets/cover-video-publicitaire-ia.webp` : première page du PDF du guide (rendu `pdftoppm`, 600 × 849), comme les autres couvertures de guides.
+- `assets/og-video-publicitaire-ia.jpg` : image de partage produite par `node scripts/og-images.mjs`.

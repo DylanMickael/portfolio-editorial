@@ -161,3 +161,4 @@ Ajouter une ligne par mise en ligne : date, commit, ce qui a changé, contrôles
   remplacée) ; guides « envoyés en PDF par e-mail », plus « à télécharger ». Couverture du PDF domaine sans Northwest
   (le site ne le montrait déjà pas). Fonction redéployée. Contrôles : 57 tests, 55 questions à l’assistant en ligne
   (fr, en, injections, suites de conversation), aucun nom de fournisseur, prix et commande inchangés.
+- 2026-12-26 : guide gratuit « Générer une vidéo publicitaire avec l’IA » (0 €, 12 € barré, e-mail seul : parcours de commande sans paiement), mis en avant (bandeau « Nouveau · gratuit », vitrine de la boutique) ; « Créer des vidéos marketing pro avec Claude » passe de 19 € à 9 € (règle : aucun guide au-dessus de 15 €). Fonction de l’assistant redéployée. Contrôles : 57 tests, 28 e2e, commande gratuite testée, pages à 390 et 1440 px.

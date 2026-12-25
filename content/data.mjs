@@ -36,12 +36,13 @@ export const FORMATIONS = [
   { slug: 'pitch-presentation', hours: 6, glow: '#ffcf87' },
 ];
 
-// Shop: guides and automation templates, euros. `was`: crossed-out price of a promotion. Guides show their cover only: the content is sold. Templates: [DIY, turnkey].
+// Shop: guides and automation templates, euros. `was`: crossed-out price of a promotion. price 0: free guide, e-mail only (no payment step). isNew: shown first with the « Nouveau » badge and in the banner. Guides show their cover only: the content is sold. Templates: [DIY, turnkey].
 export const GUIDES = [
+  { slug: 'video-publicitaire-ia', price: 0, was: 12, pages: 25, glow: '#ffb48c', cover: '/assets/cover-video-publicitaire-ia.webp', isNew: true },
   { slug: 'nom-de-domaine-gratuit', price: 7, was: 12, pages: 15, glow: '#8cbcff', cover: '/assets/cover-nom-de-domaine-gratuit.webp' },
   { slug: 'pack-domaine-serveur', price: 12, was: 14, pages: 29, glow: '#ffcf87', cover: '/assets/cover-pack-domaine-serveur.webp' },
   { slug: 'serveur-gratuit', price: 7, pages: 14, glow: '#bda8ff', cover: '/assets/cover-serveur-gratuit.webp' },
-  { slug: 'video-marketing-claude', price: 19, pages: 28, glow: '#ffb48c', cover: '/assets/cover-video-marketing-claude.webp' },
+  { slug: 'video-marketing-claude', price: 9, pages: 28, glow: '#ffb48c', cover: '/assets/cover-video-marketing-claude.webp' },
 ];
 export const TEMPLATES = [
   { slug: 'clients-google-maps', price: [49, 349], cat: 'sales', glow: '#8cbcff', shot: '/assets/wf-clients-google-maps.webp' },
@@ -66,7 +67,7 @@ export const WORKS = [
 // Everything that can be put in the basket. id = "<kind>:<slug>:<option>".
 export function catalogItems() {
   const items = [];
-  for (const g of GUIDES) items.push({ id: `guide:${g.slug}:0`, kind: 'guide', slug: g.slug, option: 0, eur: g.price, payNow: true, api: 'training' });
+  for (const g of GUIDES) items.push({ id: `guide:${g.slug}:0`, kind: 'guide', slug: g.slug, option: 0, eur: g.price, payNow: g.price > 0, free: g.price === 0, api: 'training' });
   for (const t of TEMPLATES) t.price.forEach((p, o) => items.push({ id: `template:${t.slug}:${o}`, kind: 'template', slug: t.slug, option: o, eur: p, payNow: o === 0, api: 'automation' }));
   for (const f of FORMATIONS) FORMATION_PACKS.forEach((ar, o) => items.push({ id: `formation:${f.slug}:${o}`, kind: 'formation', slug: f.slug, option: o, ar, eur: eurFromAr(ar), payNow: o === 0, api: 'training' }));
   return items.map(i => ({ ...i, ar: i.ar ?? arFromEur(i.eur) }));

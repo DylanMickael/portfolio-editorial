@@ -6,10 +6,13 @@ import Motion from './Motion';
 import { Sprite } from '@/components/ui/icons';
 import { JsonLd } from '@/lib/seo';
 import { href, load, LOCALES } from '@/lib/i18n';
+import { GUIDES } from '@/content/data.mjs';
 
 export default function Shell({ l, path, nav = '', jsonld = [], children }) {
   const { t } = load(l);
-  const banner = path.includes('nom-de-domaine-gratuit') ? null : { ...t.v5.banner, href: href(l, '/boutique/nom-de-domaine-gratuit/'), close: t.v5.close };
+  // The banner promotes the newest guide (isNew in data.mjs), else the domain-name guide; never on the page it links to.
+  const fresh = GUIDES.find(g => g.isNew), target = fresh ? fresh.slug : 'nom-de-domaine-gratuit';
+  const banner = path.includes(target) ? null : { ...(fresh ? t.v5.bannerNew : t.v5.banner), href: href(l, `/boutique/${target}/`), close: t.v5.close };
   return (
     <>
       {jsonld.length > 0 && <JsonLd graph={jsonld} />}

@@ -40,7 +40,8 @@ function OrderForm({ l, K, js, item, onPlaced }) {
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const submitLabel = item.payNow ? fill(K.submitPay, { amount: item.arTxt }) : K.submitRequest;
+  // Free guide: e-mail only, no payment step; the order goes straight to « done ».
+  const submitLabel = item.free ? K.submitFree : item.payNow ? fill(K.submitPay, { amount: item.arTxt }) : K.submitRequest;
 
   async function submit(e) {
     e.preventDefault();
@@ -49,8 +50,8 @@ function OrderForm({ l, K, js, item, onPlaced }) {
     if (Object.keys(found).length) return;
     const v = Object.fromEntries(new FormData(f)), id = uuid(), ref = refOf(id);
     setBusy(true);
-    const order = { ref, id: item.id, name: item.name, option: item.option, eurTxt: item.eurTxt, arTxt: item.arTxt, payNow: item.payNow, method: item.payNow ? method : '', email: v.email, at: Date.now(), state: 'pay', offline: false };
-    const brief = `Réf. ${ref} — Commande : ${item.name} — ${item.option} — ${item.eurTxt} (${item.arTxt}) — Paiement : ${order.method || 'après date'} — Langue : ${l}${v.waiver ? ' — Renonciation rétractation acceptée ' + new Date().toISOString() : ''}`;
+    const order = { ref, id: item.id, name: item.name, option: item.option, eurTxt: item.eurTxt, arTxt: item.arTxt, payNow: item.payNow, free: !!item.free, method: item.payNow ? method : '', email: v.email, at: Date.now(), state: item.free ? 'done' : 'pay', offline: false };
+    const brief = `Réf. ${ref} — Commande : ${item.name} — ${item.option} — ${item.eurTxt} (${item.arTxt}) — Paiement : ${item.free ? 'gratuit, envoyer le guide par e-mail' : order.method || 'après date'} — Langue : ${l}${v.waiver ? ' — Renonciation rétractation acceptée ' + new Date().toISOString() : ''}`;
     try {
       await sendEnquiry({ requestId: id, name: v.name, email: v.email, phone: v.phone, website: v.website, service: item.api, brief }, l);
     } catch (err) {
@@ -76,7 +77,7 @@ function OrderForm({ l, K, js, item, onPlaced }) {
         <Honeypot />
         <label className="check"><input type="checkbox" name="terms" required {...invalid('terms')} /><span><Rich text={K.terms} l={l} /></span>{err('terms')}</label>
         <label className="check" id="c-waiver" hidden={!item.digital}><input type="checkbox" name="waiver" required {...invalid('waiver')} /><span>{K.waiver}</span>{err('waiver')}</label>
-        <div><button className="btn p" type="submit" id="c-submit" disabled={busy}>{busy ? js.sending : submitLabel}</button><p className="note" id="c-note">{item.payNow ? K.noCharge : K.requestNote}</p></div>
+        <div><button className="btn p" type="submit" id="c-submit" disabled={busy}>{busy ? js.sending : submitLabel}</button><p className="note" id="c-note">{item.free ? K.freeNote : item.payNow ? K.noCharge : K.requestNote}</p></div>
         <p className="alert" id="c-msg" role="status" hidden={!message}>{message}</p>
       </form>
       <aside className="sumc"><h3>{K.summary}</h3>
@@ -144,7 +145,7 @@ export default function Checkout({ l, K, js, items, contact, payee, shop }) {
 
   const name = view?.name;
   const at = { pay: 1, done: 2 }[name] ?? 0;
-  const title = name === 'empty' ? K.emptyTitle : name === 'pay' ? fill(view.order.payNow ? K.createdTitle : K.requestTitle, { ref: view.order.ref }) : name === 'done' ? K.doneTitle : K.formTitle;
+  const title = name === 'empty' ? K.emptyTitle : name === 'pay' ? fill(view.order.payNow ? K.createdTitle : K.requestTitle, { ref: view.order.ref }) : name === 'done' ? (view.order.free ? K.freeDoneTitle : K.doneTitle) : K.formTitle;
   const o = view?.order;
   return (
     <>
@@ -165,8 +166,8 @@ export default function Checkout({ l, K, js, items, contact, payee, shop }) {
         {name === 'form' && <OrderForm l={l} K={K} js={js} item={view.item} onPlaced={order => go({ ref: order.ref })} />}
         {name === 'pay' && <Payment K={K} js={js} contact={contact} payee={payee} order={o} onDone={() => go({ ref: o.ref })} />}
         <div id="co-done" hidden={name !== 'done'}>
-          <p className="sub" id="d-text">{o && name === 'done' && `${o.ref} · ${o.name}, ${o.option}. ${o.payNow ? K.doneText : K.requestText}`}</p>
-          <div className="cta"><Button href={shop.href}>{K.doneShop}</Button><Button href={shop.pay} kind="s">{shop.payLabel}</Button></div>
+          <p className="sub" id="d-text">{o && name === 'done' && `${o.ref} · ${o.name}, ${o.option}. ${o.free ? K.freeDoneText : o.payNow ? K.doneText : K.requestText}`}</p>
+          <div className="cta"><Button href={shop.href}>{K.doneShop}</Button>{!o?.free && <Button href={shop.pay} kind="s">{shop.payLabel}</Button>}</div>
         </div>
       </div></section>
     </>

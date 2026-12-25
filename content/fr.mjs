@@ -65,6 +65,7 @@ export default {
   },
   v5: {
     banner: { tag: 'Promotion de lancement', text: 'Guide : un nom de domaine gratuit et une adresse e-mail pro, en un après-midi.', cta: 'Voir le guide' },
+    bannerNew: { tag: 'Nouveau · gratuit', text: 'Guide : générer une vidéo publicitaire avec l’IA, sans tournage.', cta: 'Recevoir le guide' },
     h1: 'Soyez trouvé.<br>Soyez choisi.<br><span class="t">Gagnez du temps.</span>',
     sub: 'Ingénieur logiciel, formateur et orateur. Je construis ce qu’il vous faut, je l’explique sans jargon, et tout reste à vous. En français ou en anglais, où que vous soyez.',
     photoAlt: 'Dylan Rakotonarivo, bras croisés, souriant', roles: ['Ingénieur logiciel', 'Formateur', 'Orateur'],
@@ -201,8 +202,17 @@ export default {
     formatLabel: 'Format', deliveryLabel: 'Livraison', delivery: 'Par e-mail, sous 24 h ouvrées après vérification du paiement', turnkeyDelivery: 'Date d’installation fixée avec vous à la commande',
     hostingNote: 'Hébergement n8n et abonnements aux outils à votre charge.',
     sellerTitle: 'Créé par Dylan Rakotonarivo', sellerText: 'Ingénieur logiciel. Chaque produit est utilisé et testé avant d’être vendu.',
-    related: 'Autres produits', buyCta: 'Acheter', orderCta: 'Commander',
+    related: 'Autres produits', buyCta: 'Acheter', orderCta: 'Commander', freeCta: 'Recevoir gratuitement', newFree: 'Nouveau · gratuit', freeDelivery: 'Par e-mail, sous 24 h ouvrées, sans paiement', freeFine: 'Gratuit : seule votre adresse e-mail est demandée, pour vous envoyer le guide.',
     guides: {
+    'video-publicitaire-ia': {
+      name: 'Générer une vidéo publicitaire avec l’IA',
+      short: 'Vidéo publicitaire avec l’IA',
+      description: 'La méthode complète de notre vidéo de Noël 2026, réutilisable pour toute pub où vous apparaissez : des décors où vous apparaissez, votre voix clonée, une face caméra qui parle et un montage animé, sans tournage ni studio. Prompts, réglages et kit de montage inclus.',
+      result: 'Une vidéo verticale de 30 à 45 secondes avec votre visage et votre voix, prête pour LinkedIn, et le kit pour en refaire d’autres.',
+      who: 'Indépendants, entrepreneurs, créateurs et équipes marketing qui veulent une vidéo qui marque, sans tournage ni studio.',
+      parts: [['Le script', 'Le schéma des publicités de fêtes des grandes marques, et notre script complet.'], ['Les images', 'Vos décors avec Gemini, puis deux plans animés, avec nos prompts exacts.'], ['La voix', 'Nettoyer, cloner et faire parler votre voix, sans accent ni effet micro.'], ['La face caméra', 'Un plan où vous parlez à l’objectif, synchronisé sur votre voix.'], ['Le montage', 'Un kit Remotion prêt à l’emploi : vous ne remplissez qu’un fichier.'], ['La publication', 'Le son, l’export et le post LinkedIn.']],
+      faq: [['Le guide est-il vraiment gratuit ?', 'Oui. Laissez votre e-mail : le guide (PDF de 25 pages) et le kit de montage vous sont envoyés sous 24 h ouvrées.'], ['Les outils sont-ils gratuits ?', 'La plupart ont une offre gratuite suffisante. Le guide dit, outil par outil, ce qui est gratuit et où un abonnement peut être demandé, notamment pour le clonage de voix.'], ['Faut-il savoir monter une vidéo ?', 'Non. Le montage est fait par un kit prêt à l’emploi. Une seule étape se fait dans un terminal, et chaque commande est donnée.']],
+    },
     'nom-de-domaine-gratuit': {
       name: 'Nom de domaine gratuit et adresse e-mail pro',
       short: 'Nom de domaine gratuit',
@@ -315,7 +325,7 @@ export default {
     method: 'Moyen de paiement', methods: { mvola: 'MVola', orange: 'Orange Money', taptap: 'Taptap Send', bank: 'Virement' },
     terms: 'J’ai lu et j’accepte les [conditions générales de vente](/cgv/).',
     waiver: 'Je demande la livraison du contenu numérique dès le paiement vérifié et je reconnais perdre mon droit de rétractation de 14 jours à la livraison.',
-    submitPay: 'Commander, {amount} à payer', submitRequest: 'Envoyer la demande', noCharge: 'Rien n’est débité ici. Vous recevez une référence et les instructions de paiement.',
+    submitPay: 'Commander, {amount} à payer', submitRequest: 'Envoyer la demande', submitFree: 'Recevoir le guide gratuitement', freeNote: 'Gratuit, sans paiement. Le guide et son kit arrivent par e-mail sous 24 h ouvrées.', freeDoneTitle: 'C’est noté. Le guide arrive par e-mail.', freeDoneText: 'Vous le recevez à l’adresse indiquée sous 24 h ouvrées. Pensez à regarder dans les courriers indésirables.', noCharge: 'Rien n’est débité ici. Vous recevez une référence et les instructions de paiement.',
     requestNote: 'Pas de paiement maintenant : la date est fixée avec vous d’abord, puis vous recevez le montant à payer.',
     summary: 'Récapitulatif', option: 'Formule', total: 'Total', change: 'Modifier',
     createdTitle: 'Commande {ref} créée. Il reste à payer.', createdText: 'Gardez cette page ouverte ou notez la référence : elle permet de retrouver votre paiement.',

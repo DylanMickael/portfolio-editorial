@@ -34,9 +34,9 @@ export function ShopHub({ l }) {
         <PageHead l={l} crumbs={[[t.common.home, href(l, '/')], [sh.label]]} label={sh.label} title={sh.title} sub={sh.sub} aside={<ShelfFilter options={sh.filters.map((f, i) => [SHELVES[i], f])} />} />
         <section className="sec t0 lx-s"><div className="w">
           <MagicCard href={href(l, `/boutique/${g0.slug}/`)} className="lx">
-            <span className="vb-new">{V.launch}</span>
+            <span className="vb-new">{g0.isNew ? sh.newFree : V.launch}</span>
             <div className="vb-v cvr lx-v" style={{ '--g': g0.glow }}><img src={g0.cover} width="600" height="849" alt="" loading="lazy" /></div>
-            <div className="lx-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h2>{G0.name}</h2><p>{G0.description}</p><div className="vb-f"><Money l={l} was={g0.was} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{V.banner.cta}<Icon id="ar" /></span></div></div>
+            <div className="lx-x"><span className="vb-k">{sh.guideKind} · {fill(sh.pagesLabel, { n: g0.pages })}</span><h2>{G0.name}</h2><p>{G0.description}</p><div className="vb-f"><Money l={l} was={g0.was} eur={g0.price} ar={arFromEur(g0.price)} /><span className="btn p">{g0.price === 0 ? sh.freeCta : V.banner.cta}<Icon id="ar" /></span></div></div>
           </MagicCard>
         </div></section>
         {shelf('formations', sh.formationsLabel, sh.formationsSub, 'formation')}
@@ -85,7 +85,7 @@ function ProductPage({ l, t, path, shelf, shelfLabel, jsonld, buy, children, aft
 const option = (l, o) => ({ ...o, eurText: eur(l, o.eur), arText: ar(o.ar), wasText: o.was ? eur(l, o.was) : '' });
 const productLd = (l, name, description, path, offers) => ({ '@type': 'Product', name, description, image: `${SITE}assets/og-${path.split('/')[2]}.jpg`, url: pageUrl(l, path), brand: { '@id': SITE + '#dylan' }, offers: offers.map(o => ({ '@type': 'Offer', name: o.name, price: o.eur, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' })) });
 
-const guideOptions = (t, g) => [{ id: `guide:${g.slug}:0`, name: t.shop.guideKind, text: fill(t.shop.pagesLabel, { n: g.pages }), eur: g.price, was: g.was, ar: arFromEur(g.price), cta: t.shop.buyCta }];
+const guideOptions = (t, g) => [{ id: `guide:${g.slug}:0`, name: t.shop.guideKind, text: fill(t.shop.pagesLabel, { n: g.pages }), eur: g.price, was: g.was, ar: arFromEur(g.price), cta: g.price === 0 ? t.shop.freeCta : t.shop.buyCta, note: g.price === 0 ? t.shop.freeDelivery : undefined }];
 
 function GuidePage({ l, slug }) {
   const { t, cat } = load(l);
@@ -93,7 +93,7 @@ function GuidePage({ l, slug }) {
   return (
     <ProductPage l={l} t={t} path={path} shelf="guides" shelfLabel={sh.guidesLabel}
       jsonld={[breadcrumbs(l, t, [sh.label, '/boutique/'], [G.short, path]), productLd(l, G.name, G.description, path, opts)]}
-      buy={{ options: opts.map(o => option(l, o)), lines: [sh.delivery, fill(sh.pagesLabel, { n: g.pages }) + ' · PDF'], fine: `${t.common.payLine} ${t.common.refundLine}` }}
+      buy={{ options: opts.map(o => option(l, o)), lines: [g.price === 0 ? sh.freeDelivery : sh.delivery, fill(sh.pagesLabel, { n: g.pages }) + ' · PDF'], fine: g.price === 0 ? sh.freeFine : `${t.common.payLine} ${t.common.refundLine}` }}
       after={<><Faq l={l} label={t.common.faqLabel} title={G.short} items={G.faq.concat(sh.faq.slice(0, 2))} /><Related l={l} t={t} cat={cat} slug={slug} /></>}>
       <Cover kicker={`${sh.guideKind} · ${fill(sh.pagesLabel, { n: g.pages })}`} title={G.name} glow={g.glow} img={g.cover} />
       <ProductTitle>{G.name}</ProductTitle><p className="sub mt-[22px]">{G.description}</p>

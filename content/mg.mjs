@@ -65,6 +65,7 @@ export default {
   },
   v5: {
     banner: { tag: 'Promotion de lancement', text: 'Guide : un nom de domaine gratuit et une adresse e-mail pro, en un après-midi.', cta: 'Voir le guide' },
+    bannerNew: { tag: 'Nouveau · gratuit', text: 'Guide : générer une vidéo publicitaire avec l’IA, sans tournage.', cta: 'Recevoir le guide' },
     h1: 'Soyez trouvé.<br>Soyez choisi.<br><span class="t">Gagnez du temps.</span>',
     sub: 'Ingénieur logiciel, formateur et orateur. Je construis ce qu’il vous faut, je l’explique sans jargon, et tout reste à vous. En français ou en anglais, où que vous soyez.',
     photoAlt: 'Dylan Rakotonarivo mitsiky', roles: ['Ingénieur logiciel', 'Formateur', 'Orateur'],
@@ -201,8 +202,17 @@ export default {
     formatLabel: 'Endrika', deliveryLabel: 'Fanaterana', delivery: 'Amin’ny e-mail, ao anatin’ny 24 ora iasana aorian’ny fanamarinana ny fandoavam-bola', turnkeyDelivery: 'Ifanarahana aminao amin’ny fanafarana ny daty fametrahana',
     hostingNote: 'Anao ny saran’ny hébergement n8n sy ny abonnement amin’ny fitaovana.',
     sellerTitle: 'Noforonin’i Dylan Rakotonarivo', sellerText: 'Injeniera lojisialy any Antananarivo. Ampiasaina sy andramana avokoa ny vokatra tsirairay alohan’ny hamidiana azy.',
-    related: 'Vokatra hafa', buyCta: 'Hividy', orderCta: 'Hanafatra',
+    related: 'Vokatra hafa', buyCta: 'Hividy', orderCta: 'Hanafatra', freeCta: 'Raiso maimaimpoana', newFree: 'Vaovao · maimaimpoana', freeDelivery: 'Amin’ny mailaka, ao anatin’ny 24 ora fiasana, tsy misy fandoavana', freeFine: 'Maimaimpoana : ny adiresy mailakao ihany no angatahina, handefasana ny torolalana.',
     guides: {
+    'video-publicitaire-ia': {
+      name: 'Générer une vidéo publicitaire avec l’IA',
+      short: 'Vidéo publicitaire avec l’IA',
+      description: 'La méthode complète de notre vidéo de Noël 2026, réutilisable pour toute pub où vous apparaissez : des décors où vous apparaissez, votre voix clonée, une face caméra qui parle et un montage animé, sans tournage ni studio. Prompts, réglages et kit de montage inclus.',
+      result: 'Une vidéo verticale de 30 à 45 secondes avec votre visage et votre voix, prête pour LinkedIn, et le kit pour en refaire d’autres.',
+      who: 'Indépendants, entrepreneurs, créateurs et équipes marketing qui veulent une vidéo qui marque, sans tournage ni studio.',
+      parts: [['Le script', 'Le schéma des publicités de fêtes des grandes marques, et notre script complet.'], ['Les images', 'Vos décors avec Gemini, puis deux plans animés, avec nos prompts exacts.'], ['La voix', 'Nettoyer, cloner et faire parler votre voix, sans accent ni effet micro.'], ['La face caméra', 'Un plan où vous parlez à l’objectif, synchronisé sur votre voix.'], ['Le montage', 'Un kit Remotion prêt à l’emploi : vous ne remplissez qu’un fichier.'], ['La publication', 'Le son, l’export et le post LinkedIn.']],
+      faq: [['Le guide est-il vraiment gratuit ?', 'Oui. Laissez votre e-mail : le guide (PDF de 25 pages) et le kit de montage vous sont envoyés sous 24 h ouvrées.'], ['Les outils sont-ils gratuits ?', 'La plupart ont une offre gratuite suffisante. Le guide dit, outil par outil, ce qui est gratuit et où un abonnement peut être demandé, notamment pour le clonage de voix.'], ['Faut-il savoir monter une vidéo ?', 'Non. Le montage est fait par un kit prêt à l’emploi. Une seule étape se fait dans un terminal, et chaque commande est donnée.']],
+    },
     'nom-de-domaine-gratuit': {
       name: 'Nom de domaine maimaimpoana sy adiresy e-mail matihanina',
       short: 'Nom de domaine maimaimpoana',
@@ -315,7 +325,7 @@ export default {
     method: 'Fomba fandoavana', methods: { mvola: 'MVola', orange: 'Orange Money', taptap: 'Taptap Send', bank: 'Virement' },
     terms: 'Novakiako sy ekeko ny [fepetra ankapobeny amin’ny fivarotana](/cgv/).',
     waiver: 'Angatahiko ny hanaterana ny votoaty nomerika avy hatrany rehefa voamarina ny fandoavam-bola, ary ekeko fa very ny zoko hanafoana ao anatin’ny 14 andro rehefa voatolotra izy.',
-    submitPay: 'Hanafatra, {amount} haloa', submitRequest: 'Alefa ny fangatahana', noCharge: 'Tsy misy vola alaina eto. Mahazo référence sy torolalana momba ny fandoavam-bola ianao.',
+    submitPay: 'Hanafatra, {amount} haloa', submitRequest: 'Alefa ny fangatahana', submitFree: 'Raiso maimaimpoana ny torolalana', freeNote: 'Maimaimpoana, tsy misy fandoavana. Tonga amin’ny mailaka ao anatin’ny 24 ora fiasana ny torolalana sy ny kit.', freeDoneTitle: 'Voaray. Ho tonga amin’ny mailaka ny torolalana.', freeDoneText: 'Ho voarainao amin’ny adiresy nomenao ao anatin’ny 24 ora fiasana izy. Jereo koa ny spam.', noCharge: 'Tsy misy vola alaina eto. Mahazo référence sy torolalana momba ny fandoavam-bola ianao.',
     requestNote: 'Tsy mandoa izao: ifanarahana aminao aloha ny daty, avy eo omena anao ny vola haloa.',
     summary: 'Famintinana', option: 'Fonosana', total: 'Totaliny', change: 'Hanova',
     createdTitle: 'Voaforona ny kaomandy {ref}. Mbola tsy maintsy aloa.', createdText: 'Avelao hisokatra ity pejy ity na soraty ny référence: io no hahitana ny fandoavam-bolanao.',

@@ -65,6 +65,7 @@ export default {
   },
   v5: {
     banner: { tag: 'Launch offer', text: 'Guide: a free domain name and a professional e-mail address, in one afternoon.', cta: 'See the guide' },
+    bannerNew: { tag: 'New · free', text: 'Guide: generate an ad video with AI, with no shoot.', cta: 'Get the guide' },
     h1: 'Get found.<br>Get chosen.<br><span class="t">Get time back.</span>',
     sub: 'Software engineer, trainer and speaker. I build what you need, explain it without jargon, and everything stays yours. In English or French, wherever you are.',
     photoAlt: 'Dylan Rakotonarivo, arms crossed, smiling', roles: ['Software engineer', 'Trainer', 'Speaker'],
@@ -201,8 +202,17 @@ export default {
     formatLabel: 'Format', deliveryLabel: 'Delivery', delivery: 'By e-mail, within 24 working hours after payment is verified', turnkeyDelivery: 'Installation date set with you when you order',
     hostingNote: 'n8n hosting and tool subscriptions are at your expense.',
     sellerTitle: 'Created by Dylan Rakotonarivo', sellerText: 'Software engineer. Every product is used and tested before it is sold.',
-    related: 'Other products', buyCta: 'Buy', orderCta: 'Order',
+    related: 'Other products', buyCta: 'Buy', orderCta: 'Order', freeCta: 'Get it free', newFree: 'New · free', freeDelivery: 'By e-mail, within one business day, no payment', freeFine: 'Free: only your e-mail address is asked for, to send you the guide.',
     guides: {
+    'video-publicitaire-ia': {
+      name: 'Generate an ad video with AI',
+      short: 'Ad video with AI',
+      description: 'The full method behind our Christmas 2026 video, reusable for any ad you appear in: scenes you appear in, your cloned voice, a talking face-cam shot and an animated edit, with no shoot and no studio. Prompts, settings and editing kit included.',
+      result: 'A 30 to 45 second vertical video with your face and voice, ready for LinkedIn, and the kit to make more.',
+      who: 'Freelancers, founders, creators and marketing teams who want a video that stands out, with no shoot and no studio.',
+      parts: [['The script', 'The structure big brands use for holiday ads, and our full script.'], ['The images', 'Your scenes with Gemini, then two animated shots, with our exact prompts.'], ['The voice', 'Clean, clone and voice your own speech, with no accent and no mic effect.'], ['The face-cam', 'A shot where you talk to the camera, synced to your voice.'], ['The edit', 'A ready-to-use Remotion kit: you fill in a single file.'], ['Publishing', 'Sound, export and the LinkedIn post.']],
+      faq: [['Is the guide really free?', 'Yes. Leave your e-mail: the guide (a 25-page PDF, in French) and the editing kit are sent within one business day.'], ['Are the tools free?', 'Most have a free tier that is enough. The guide says, tool by tool, what is free and where a subscription may be required, voice cloning in particular.'], ['Do I need video editing skills?', 'No. The edit is done by a ready-to-use kit. Only one step uses a terminal, and every command is given.']],
+    },
     'nom-de-domaine-gratuit': {
       name: 'Free domain name and professional e-mail address',
       short: 'Free domain name',
@@ -315,7 +325,7 @@ export default {
     method: 'Payment method', methods: { mvola: 'MVola', orange: 'Orange Money', taptap: 'Taptap Send', bank: 'Bank transfer' },
     terms: 'I have read and accept the [terms of sale](/cgv/).',
     waiver: 'I request delivery of the digital content as soon as payment is verified and acknowledge that I lose my 14-day right of withdrawal upon delivery.',
-    submitPay: 'Order, {amount} to pay', submitRequest: 'Send the request', noCharge: 'Nothing is charged here. You receive a reference and payment instructions.',
+    submitPay: 'Order, {amount} to pay', submitRequest: 'Send the request', submitFree: 'Get the guide for free', freeNote: 'Free, no payment. The guide and its kit arrive by e-mail within one business day.', freeDoneTitle: 'Done. The guide is on its way by e-mail.', freeDoneText: 'You will receive it at the address you gave within one business day. Check your spam folder too.', noCharge: 'Nothing is charged here. You receive a reference and payment instructions.',
     requestNote: 'No payment now: the date is set with you first, then you receive the amount to pay.',
     summary: 'Summary', option: 'Package', total: 'Total', change: 'Change',
     createdTitle: 'Order {ref} created. Payment remaining.', createdText: 'Keep this page open or note the reference: it is used to match your payment.',
