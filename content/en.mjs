@@ -7,6 +7,8 @@ export default {
     homeTitle: 'Dylan Rakotonarivo · Tech, AI and guidance',
     homeDesc: 'Dylan Rakotonarivo, software engineer, trainer and speaker: get found online, win clients, get time back. Custom services, training, guides and ready-to-use workflows.',
     jobTitle: 'Software & AI engineer',
+    identity: 'Dylan Rakotonarivo is a software and AI engineer based in Antananarivo, Madagascar. He builds websites, business apps and n8n automations with AI agents, trains teams, and sells ready-to-use guides and workflows.',
+    knowsAbout: ['Website development', 'Business management apps', 'n8n automation', 'AI agents', 'WordPress', 'Claude Code', 'AI training'],
   },
   langNames: { fr: 'Français', en: 'English', mg: 'Malagasy' },
   nav: {
@@ -67,7 +69,7 @@ export default {
     banner: { tag: 'Launch offer', text: 'Guide: a free domain name and a professional e-mail address, in one afternoon.', cta: 'See the guide' },
     bannerNew: { tag: 'New · free', text: 'Guide: generate an ad video with AI, with no shoot.', cta: 'Get the guide' },
     h1: 'Get found.<br>Get chosen.<br><span class="t">Get time back.</span>',
-    sub: 'Software engineer, trainer and speaker. I build what you need, explain it without jargon, and everything stays yours. In English or French, wherever you are.',
+    sub: 'Dylan Rakotonarivo, software engineer and trainer in Antananarivo, Madagascar. I build websites, business apps and AI automations, without jargon, and everything stays yours. In English or French.',
     photoAlt: 'Dylan Rakotonarivo, arms crossed, smiling', roles: ['Software engineer', 'Trainer', 'Speaker'],
     cta1: 'Tell me about your project', cta2: 'Browse the shop',
     stats: [[4, 'client projects live'], [8, 'competition awards'], [3, 'working languages']],

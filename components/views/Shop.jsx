@@ -8,7 +8,7 @@ import { MagicCard, Shelf, ShelfFilter, Shelves } from '@/components/ui/interact
 import { SITE, FORMATIONS, FORMATION_PACKS, GUIDES, TEMPLATES, eurFromAr, arFromEur } from '@/content/data.mjs';
 import { ar, eur, fill, href, load } from '@/lib/i18n';
 import { products } from '@/lib/products';
-import { breadcrumbs, metadata, pageUrl, person } from '@/lib/seo';
+import { breadcrumbs, metadata, pageUrl, sellerRef } from '@/lib/seo';
 
 const SHELVES = ['', 'formations', 'guides', 'automatisations'];
 
@@ -21,7 +21,7 @@ export const shopMeta = l => { const { t } = load(l); return metadata(l, '/bouti
 export function ShopHub({ l }) {
   const { t, cat } = load(l);
   const sh = t.shop, V = t.v5, list = products(t, cat), g0 = GUIDES[0], G0 = sh.guides[g0.slug];
-  const jsonld = [person(t), breadcrumbs(l, t, [sh.label, '/boutique/']), { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: pageUrl(l, `/boutique/${p.slug}/`), name: p.name })) }];
+  const jsonld = [breadcrumbs(l, t, [sh.label, '/boutique/']), { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: pageUrl(l, `/boutique/${p.slug}/`), name: p.name })) }];
   const shelf = (id, label, sub, kind) => (
     <Shelf id={id}><div className="w">
       <div className="hz-head"><Label>{label}</Label>{sub && <p>{sub}</p>}</div>
@@ -83,7 +83,7 @@ function ProductPage({ l, t, path, shelf, shelfLabel, jsonld, buy, children, aft
 }
 
 const option = (l, o) => ({ ...o, eurText: eur(l, o.eur), arText: ar(o.ar), wasText: o.was ? eur(l, o.was) : '' });
-const productLd = (l, name, description, path, offers) => ({ '@type': 'Product', name, description, image: `${SITE}assets/og-${path.split('/')[2]}.jpg`, url: pageUrl(l, path), brand: { '@id': SITE + '#dylan' }, offers: offers.map(o => ({ '@type': 'Offer', name: o.name, price: o.eur, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' })) });
+const productLd = (l, name, description, path, offers) => ({ '@type': 'Product', name, description, image: `${SITE}assets/og-${path.split('/')[2]}.jpg`, url: pageUrl(l, path), brand: { '@type': 'Brand', name: 'Dylan Rakotonarivo' }, offers: offers.map(o => ({ '@type': 'Offer', name: o.name, price: o.eur, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', seller: sellerRef })) });
 
 const guideOptions = (t, g) => [{ id: `guide:${g.slug}:0`, name: t.shop.guideKind, text: fill(t.shop.pagesLabel, { n: g.pages }), eur: g.price, was: g.was, ar: arFromEur(g.price), cta: g.price === 0 ? t.shop.freeCta : t.shop.buyCta, note: g.price === 0 ? t.shop.freeDelivery : undefined }];
 
@@ -133,7 +133,7 @@ const formationOptions = (t, f) => FORMATION_PACKS.map((a, i) => ({ id: `formati
 function FormationPage({ l, slug }) {
   const { t, cat } = load(l);
   const sh = t.shop, fo = t.formations, f = FORMATIONS.find(x => x.slug === slug), F = fo.items[slug], path = `/boutique/${slug}/`, opts = formationOptions(t, f);
-  const jsonld = [breadcrumbs(l, t, [sh.label, '/boutique/'], [F.name, path]), { '@type': 'Course', name: F.name, description: F.promise, image: `${SITE}assets/og-${slug}.jpg`, provider: { '@id': SITE + '#dylan' }, inLanguage: l, offers: opts.map(o => ({ '@type': 'Offer', name: o.name, price: o.ar, priceCurrency: 'MGA', category: 'Paid' })) }];
+  const jsonld = [breadcrumbs(l, t, [sh.label, '/boutique/'], [F.name, path]), { '@type': 'Course', name: F.name, description: F.promise, image: `${SITE}assets/og-${slug}.jpg`, provider: sellerRef, inLanguage: l, offers: opts.map(o => ({ '@type': 'Offer', name: o.name, price: o.ar, priceCurrency: 'MGA', category: 'Paid', seller: sellerRef })) }];
   return (
     <ProductPage l={l} t={t} path={path} shelf="formations" shelfLabel={sh.formationsLabel} jsonld={jsonld}
       buy={{ options: opts.map(o => option(l, o)), lines: [fo.packs[0][2][2], fo.packs[1][2][2]], fine: `${fo.packs[0][2][0]}. ${t.common.payLine}` }}

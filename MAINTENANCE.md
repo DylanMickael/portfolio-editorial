@@ -33,6 +33,8 @@ git switch -c <sujet> origin/main     # toujours depuis origin/main : c'est la p
 | Une image | `assets/` + sa provenance dans [ASSETS.md](ASSETS.md) |
 | Le logo, le favicon, les icônes d'app | `public/brand/mark.svg` puis `node scripts/icons.mjs` (régénère `public/favicon.svg`, `public/favicon.ico`, `assets/favicon-48/96.png`, `assets/icon-180/192/512.png`) |
 | Les images de partage | `node scripts/og-images.mjs` |
+| Les dates du sitemap et des données structurées | `npm run build:updated` avant chaque mise en ligne (régénère `content/updated.json` depuis l’historique git : dernière vraie modification de chaque page) |
+| `/llms.txt` (résumé du site pour les assistants IA) | rien : généré au build par `app/llms.txt/route.js` depuis `content/` et les prix de `content/data.mjs` |
 
 Les pages (`components/views/`) ne contiennent aucun texte en dur : si un texte n'est pas dans `content/`, chercher avant
 d'en ajouter un.
@@ -70,6 +72,7 @@ l'assistant affichait même « 9 EUR », un prix oublié depuis le 15/12.
 ## 4. Contrôles locaux (tous, à chaque fois)
 
 ```sh
+npm run build:updated             # après le dernier commit de contenu, puis committer content/updated.json
 npm run build && npm test          # même commande que Cloudflare : si elle échoue, la production ne bouge pas
 npx playwright test                # 28 parcours : pages fr/en sans erreur ni débordement, commande, devis, langue
 ```

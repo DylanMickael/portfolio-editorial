@@ -7,6 +7,9 @@ export default {
     homeTitle: 'Dylan Rakotonarivo · Site web, application ary automatisation eto Madagasikara',
     homeDesc: 'Injeniera lojisialy any Antananarivo: site web, application ho an’ny orinasa, automatisation amin’ny IA, fiofanana, torolalana ary modely vonona hampiasaina. Fandoavam-bola amin’ny MVola, Orange Money na avy any ivelany.',
     jobTitle: 'Injeniera lojisialy',
+    // Draft locale: English until translated.
+    identity: 'Dylan Rakotonarivo is a software and AI engineer based in Antananarivo, Madagascar. He builds websites, business apps and n8n automations with AI agents, trains teams, and sells ready-to-use guides and workflows.',
+    knowsAbout: ['Website development', 'Business management apps', 'n8n automation', 'AI agents', 'WordPress', 'Claude Code', 'AI training'],
   },
   langNames: { fr: 'Français', en: 'English', mg: 'Malagasy' },
   nav: {

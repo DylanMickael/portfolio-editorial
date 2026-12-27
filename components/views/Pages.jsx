@@ -10,7 +10,7 @@ import { Carousel, CopyButton } from '@/components/ui/interactive';
 import { TimelineRows } from './Services';
 import { SITE, CONTACT, catalogItems } from '@/content/data.mjs';
 import { ar, eur, href, labelled, load, whatsapp } from '@/lib/i18n';
-import { breadcrumbs, metadata, person } from '@/lib/seo';
+import { breadcrumbs, metadata } from '@/lib/seo';
 
 const crumbs = (l, t, label) => [[t.common.home, href(l, '/')], [label]];
 
@@ -24,7 +24,7 @@ export function About({ l }) {
   const { t } = load(l);
   const A = t.about, H = t.home;
   return (
-    <Shell l={l} path="/a-propos/" nav="a-propos" jsonld={[person(t), breadcrumbs(l, t, [A.label, '/a-propos/']), { '@type': 'ProfilePage', mainEntity: { '@id': SITE + '#dylan' } }]}>
+    <Shell l={l} path="/a-propos/" nav="a-propos" jsonld={[breadcrumbs(l, t, [A.label, '/a-propos/']), { '@type': 'ProfilePage', mainEntity: { '@id': SITE + '#dylan' } }]}>
       <PageHead l={l} crumbs={crumbs(l, t, A.label)} label={A.label} title={A.title} sub={A.sub} />
       <section className="sec t0"><div className="w">
         <div className="hg items-center">
@@ -65,7 +65,7 @@ export function Contact({ l }) {
   const { t } = load(l);
   const C = t.contact;
   return (
-    <Shell l={l} path="/contact/" nav="contact" jsonld={[person(t), breadcrumbs(l, t, [C.label, '/contact/']), { '@type': 'ContactPage' }]}>
+    <Shell l={l} path="/contact/" nav="contact" jsonld={[breadcrumbs(l, t, [C.label, '/contact/']), { '@type': 'ContactPage' }]}>
       <PageHead l={l} crumbs={crumbs(l, t, C.label)} label={C.label} title={C.title} sub={C.sub} />
       <section className="sec t0"><div className="w co">
         <QuoteForm l={l} C={C} js={t.js} done={{ title: t.js.sentTitle, text: t.js.sentText }} contactEmail="contact@dylanrakotonarivo.com" />

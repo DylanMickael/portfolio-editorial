@@ -9,7 +9,7 @@ import { SITE, CONTACT, SERVICES, GUIDES, TEMPLATES, WORKS, eurFromAr, arFromEur
 import { href, fill, load } from '@/lib/i18n';
 import { products } from '@/lib/products';
 import { cx } from '@/lib/cx';
-import { metadata, person } from '@/lib/seo';
+import { metadata } from '@/lib/seo';
 import HeroPhoto from '@/components/ui/HeroPhoto';
 
 // Hero portrait: Dylan arms crossed, a studio shot for the dark theme, the white-shirt shot for the light one.
@@ -60,7 +60,7 @@ export default function Home({ l }) {
     const D = V.doors[d.key];
     return { ...d, tag: D.tag, q: D.q, a: D.a, gets: D.gets, price: <Money l={l} eur={d.price[0]} ar={d.price[1]} pre={V.from} />, more: <ArrowLink href={href(l, d.to)}>{D.more}</ArrowLink> };
   });
-  const jsonld = [person(t), { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: t.meta.siteName, inLanguage: l, publisher: { '@id': SITE + '#dylan' } }, { '@type': 'ProfessionalService', name: t.meta.siteName, url: SITE, areaServed: 'Worldwide', founder: { '@id': SITE + '#dylan' }, email: CONTACT.email }];
+  const jsonld = []; // person, business, site and page: added by Shell
 
   return (
     <Shell l={l} path="/" jsonld={jsonld}>

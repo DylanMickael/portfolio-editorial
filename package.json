@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build-next.mjs",
     "build:knowledge": "node scripts/build-knowledge.mjs",
+    "build:updated": "node scripts/build-updated.mjs",
     "dev": "next dev",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:e2e": "playwright test",

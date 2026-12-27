@@ -3,7 +3,7 @@ import Shell from '@/components/shell/Shell';
 import { ArrowLink, Button, EndCta, FactRows, Label, Mockup, PageHead, Pilot, Tags } from '@/components/ui/blocks';
 import { SITE, WORKS } from '@/content/data.mjs';
 import { href, labelled, load } from '@/lib/i18n';
-import { breadcrumbs, metadata, person } from '@/lib/seo';
+import { breadcrumbs, metadata } from '@/lib/seo';
 
 export const worksMeta = l => { const { t } = load(l); return metadata(l, '/realisations/', { title: t.works.title, description: t.works.desc }); };
 
@@ -11,7 +11,7 @@ export function WorksHub({ l }) {
   const { t } = load(l);
   const wk = t.works;
   return (
-    <Shell l={l} path="/realisations/" nav="realisations" jsonld={[person(t), breadcrumbs(l, t, [wk.label, '/realisations/'])]}>
+    <Shell l={l} path="/realisations/" nav="realisations" jsonld={[breadcrumbs(l, t, [wk.label, '/realisations/'])]}>
       <PageHead l={l} crumbs={[[t.common.home, href(l, '/')], [wk.label]]} label={wk.label} title={wk.title} sub={wk.sub} />
       <section className="sec t0"><div className="w">
         {WORKS.map(w => {

@@ -4,7 +4,8 @@ import Footer from './Footer';
 import Chat from './Chat';
 import Motion from './Motion';
 import { Sprite } from '@/components/ui/icons';
-import { JsonLd } from '@/lib/seo';
+import { JsonLd, pageGraph } from '@/lib/seo';
+import UPDATED from '@/content/updated.json';
 import { href, load, LOCALES } from '@/lib/i18n';
 import { GUIDES } from '@/content/data.mjs';
 
@@ -15,7 +16,7 @@ export default function Shell({ l, path, nav = '', jsonld = [], children }) {
   const banner = path.includes(target) ? null : { ...(fresh ? t.v5.bannerNew : t.v5.banner), href: href(l, `/boutique/${target}/`), close: t.v5.close };
   return (
     <>
-      {jsonld.length > 0 && <JsonLd graph={jsonld} />}
+      {path in UPDATED && <JsonLd graph={pageGraph(l, t, path, jsonld, UPDATED[path])} />}
       <Sprite />
       <a className="skip" href="#main">{t.nav.skip}</a>
       <Header

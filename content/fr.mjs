@@ -7,6 +7,9 @@ export default {
     homeTitle: 'Dylan Rakotonarivo · Tech, IA et accompagnement',
     homeDesc: 'Dylan Rakotonarivo, ingénieur logiciel, formateur et orateur : être trouvé en ligne, gagner des clients, gagner du temps. Services sur devis, formations, guides et workflows prêts à l’emploi.',
     jobTitle: 'Ingénieur logiciel et IA',
+    // Who, what, where, in one sentence: the JSON-LD description of the person and the business, and llms.txt.
+    identity: 'Dylan Rakotonarivo est ingénieur logiciel et IA à Antananarivo (Madagascar). Il crée des sites web, des applications de gestion et des automatisations n8n avec agents IA pour les entreprises, forme les équipes et vend des guides et des workflows prêts à l’emploi.',
+    knowsAbout: ['Création de sites web', 'Applications de gestion', 'Automatisation n8n', 'Agents IA', 'WordPress', 'Claude Code', 'Formation à l’IA'],
   },
   langNames: { fr: 'Français', en: 'English', mg: 'Malagasy' },
   nav: {
@@ -67,7 +70,7 @@ export default {
     banner: { tag: 'Promotion de lancement', text: 'Guide : un nom de domaine gratuit et une adresse e-mail pro, en un après-midi.', cta: 'Voir le guide' },
     bannerNew: { tag: 'Nouveau · gratuit', text: 'Guide : générer une vidéo publicitaire avec l’IA, sans tournage.', cta: 'Recevoir le guide' },
     h1: 'Soyez trouvé.<br>Soyez choisi.<br><span class="t">Gagnez du temps.</span>',
-    sub: 'Ingénieur logiciel, formateur et orateur. Je construis ce qu’il vous faut, je l’explique sans jargon, et tout reste à vous. En français ou en anglais, où que vous soyez.',
+    sub: 'Dylan Rakotonarivo, ingénieur logiciel et formateur à Antananarivo, Madagascar. Je crée des sites web, des applications et des automatisations IA, sans jargon, et tout reste à vous. En français ou en anglais.',
     photoAlt: 'Dylan Rakotonarivo, bras croisés, souriant', roles: ['Ingénieur logiciel', 'Formateur', 'Orateur'],
     cta1: 'Racontez-moi votre projet', cta2: 'Voir la boutique',
     stats: [[4, 'projets clients en ligne'], [8, 'distinctions en concours'], [3, 'langues de travail']],

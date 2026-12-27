@@ -5,7 +5,7 @@ import { Rich } from '@/components/ui/text';
 import Faq from '@/components/ui/Faq';
 import { SITE, SERVICES, WORKS, eurFromAr } from '@/content/data.mjs';
 import { ar, eur, href, load } from '@/lib/i18n';
-import { breadcrumbs, metadata, person } from '@/lib/seo';
+import { AREA, breadcrumbs, metadata, sellerRef } from '@/lib/seo';
 
 /** Timeline rows: time, step with detail, and a tag. */
 export const TimelineRows = ({ rows, tagClass = 'g', l }) => (
@@ -30,7 +30,7 @@ export function ServicesHub({ l }) {
   const { t } = load(l);
   const sv = t.services;
   return (
-    <Shell l={l} path="/services/" nav="services" jsonld={[person(t), breadcrumbs(l, t, [sv.hubLabel, '/services/'])]}>
+    <Shell l={l} path="/services/" nav="services" jsonld={[breadcrumbs(l, t, [sv.hubLabel, '/services/'])]}>
       <PageHead l={l} crumbs={[[t.common.home, href(l, '/')], [sv.hubLabel]]} label={sv.hubLabel} title={sv.hubTitle} sub={sv.hubSub} actions={<Button href={href(l, '/contact/')}>{t.common.quote}</Button>} />
       <section className="sec t0"><div className="w">
         <Label>{sv.hubListLabel}</Label>
@@ -57,7 +57,8 @@ export function ServicePage({ l, slug }) {
   const sv = t.services, wk = t.works, s = service(slug), it = sv.items[slug], path = `/services/${slug}/`;
   const packs = it.packs.map(([name, who, items], i) => ({ name, who, priceLabel: t.common.from, price: eur(l, eurFromAr(s.packs[i])), unit: '', alt: ar(s.packs[i]), items, rec: i === 1 ? sv.recommended : '', cta: sv.choose, href: href(l, `/contact/?service=${s.key}&pack=${i}`) }));
   const shown = WORKS.find(x => x.slug === s.works[0]);
-  const jsonld = [person(t), breadcrumbs(l, t, [sv.hubLabel, '/services/'], [it.name, path]), { '@type': 'Service', name: it.name, description: it.lead, provider: { '@id': SITE + '#dylan' }, areaServed: 'MG', offers: s.packs.map((p, i) => ({ '@type': 'Offer', name: it.packs[i][0], price: p, priceCurrency: 'MGA' })) }];
+  // Pack prices are starting prices (« dès »): a minimum, the firm price comes with the quote.
+  const jsonld = [breadcrumbs(l, t, [sv.hubLabel, '/services/'], [it.name, path]), { '@type': 'Service', name: it.name, description: it.lead, provider: sellerRef, areaServed: AREA, offers: s.packs.map((p, i) => ({ '@type': 'Offer', name: it.packs[i][0], priceSpecification: { '@type': 'PriceSpecification', minPrice: p, priceCurrency: 'MGA' }, seller: sellerRef })) }];
   const quote = href(l, `/contact/?service=${s.key}`);
   return (
     <Shell l={l} path={path} nav="services" jsonld={jsonld}>
